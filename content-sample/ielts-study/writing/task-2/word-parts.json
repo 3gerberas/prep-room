@@ -1,0 +1,295 @@
+{
+  "source": "Written for the sample library of Prep Room.",
+  "words": {
+    "assess": {
+      "parts": {
+        "verb": [
+          "assessed",
+          "assesses",
+          "assessing"
+        ],
+        "noun": [
+          "assessment",
+          "assessments"
+        ]
+      },
+      "head": [
+        "verb"
+      ],
+      "rows": [
+        {
+          "part": "verb",
+          "items": [
+            {
+              "form": "assess"
+            },
+            {
+              "form": "assesses",
+              "role": "-s form"
+            },
+            {
+              "form": "assessed",
+              "role": "past tense"
+            },
+            {
+              "form": "assessing",
+              "role": "-ing form"
+            }
+          ]
+        },
+        {
+          "part": "noun",
+          "items": [
+            {
+              "form": "assessment"
+            },
+            {
+              "form": "assessments",
+              "role": "plural"
+            }
+          ]
+        }
+      ]
+    },
+    "benefit": {
+      "parts": {
+        "noun": [
+          "benefits"
+        ],
+        "verb": [
+          "benefited",
+          "benefiting",
+          "benefits"
+        ],
+        "adjective": [
+          "beneficial"
+        ]
+      },
+      "head": [
+        "noun",
+        "verb"
+      ],
+      "rows": [
+        {
+          "part": "verb",
+          "items": [
+            {
+              "form": "benefit"
+            },
+            {
+              "form": "benefits",
+              "role": "-s form"
+            },
+            {
+              "form": "benefited",
+              "role": "past tense"
+            },
+            {
+              "form": "benefiting",
+              "role": "-ing form"
+            }
+          ]
+        },
+        {
+          "part": "noun",
+          "items": [
+            {
+              "form": "benefit"
+            },
+            {
+              "form": "benefits",
+              "role": "plural"
+            }
+          ]
+        },
+        {
+          "part": "adjective",
+          "items": [
+            {
+              "form": "beneficial"
+            }
+          ]
+        }
+      ]
+    },
+    "create": {
+      "parts": {
+        "verb": [
+          "created",
+          "creates",
+          "creating"
+        ],
+        "noun": [
+          "creation"
+        ],
+        "adjective": [
+          "creative"
+        ],
+        "adverb": [
+          "creatively"
+        ]
+      },
+      "head": [
+        "verb"
+      ],
+      "rows": [
+        {
+          "part": "verb",
+          "items": [
+            {
+              "form": "create"
+            },
+            {
+              "form": "creates",
+              "role": "-s form"
+            },
+            {
+              "form": "created",
+              "role": "past tense"
+            },
+            {
+              "form": "creating",
+              "role": "-ing form"
+            }
+          ]
+        },
+        {
+          "part": "noun",
+          "items": [
+            {
+              "form": "creation"
+            }
+          ]
+        },
+        {
+          "part": "adjective",
+          "items": [
+            {
+              "form": "creative"
+            }
+          ]
+        },
+        {
+          "part": "adverb",
+          "items": [
+            {
+              "form": "creatively"
+            }
+          ]
+        }
+      ]
+    },
+    "achieve": {
+      "parts": {
+        "verb": [
+          "achieved",
+          "achieves",
+          "achieving"
+        ],
+        "noun": [
+          "achievement",
+          "achievements"
+        ],
+        "adjective": [
+          "achievable",
+          "unachievable"
+        ]
+      },
+      "head": [
+        "verb"
+      ],
+      "rows": [
+        {
+          "part": "verb",
+          "items": [
+            {
+              "form": "achieve"
+            },
+            {
+              "form": "achieves",
+              "role": "-s form"
+            },
+            {
+              "form": "achieved",
+              "role": "past tense"
+            },
+            {
+              "form": "achieving",
+              "role": "-ing form"
+            }
+          ]
+        },
+        {
+          "part": "noun",
+          "items": [
+            {
+              "form": "achievement"
+            },
+            {
+              "form": "achievements",
+              "role": "plural"
+            }
+          ]
+        },
+        {
+          "part": "adjective",
+          "items": [
+            {
+              "form": "achievable"
+            },
+            {
+              "form": "unachievable",
+              "role": "opposite",
+              "of": "achievable"
+            }
+          ]
+        }
+      ]
+    },
+    "maintain": {
+      "parts": {
+        "verb": [
+          "maintained",
+          "maintaining",
+          "maintains"
+        ],
+        "noun": [
+          "maintenance"
+        ]
+      },
+      "head": [
+        "verb"
+      ],
+      "rows": [
+        {
+          "part": "verb",
+          "items": [
+            {
+              "form": "maintain"
+            },
+            {
+              "form": "maintains",
+              "role": "-s form"
+            },
+            {
+              "form": "maintained",
+              "role": "past tense"
+            },
+            {
+              "form": "maintaining",
+              "role": "-ing form"
+            }
+          ]
+        },
+        {
+          "part": "noun",
+          "items": [
+            {
+              "form": "maintenance"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

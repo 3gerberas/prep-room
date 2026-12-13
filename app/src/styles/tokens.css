@@ -1,0 +1,36 @@
+:root {
+  --paper: #f2f4f6;
+  --surface: #ffffff;
+  --ink: #1b2230;
+  --ink-2: #434d5e;
+  --ink-3: #5c6778;
+  --line: #d9dee5;
+  --line-strong: #b4bdc9;
+  --pen: #2342a6;
+  --pen-strong: #1a3485;
+  --pen-tint: #e8edf9;
+  --hi: #ffe24a;
+  --hi-edge: #c9aa00;
+  --ok: #1e7a4c;
+  --ok-tint: #e3f2e9;
+  --bad: #b23a2e;
+  --bad-tint: #fbe9e6;
+  --focus: #2342a6;
+  --tier-easy: #5fa384;
+  --tier-medium: #5b75bd;
+  --tier-hard: #8a4f9e;
+
+  --serif: "Iowan Old Style", "Charter", "Source Serif 4", "Palatino Linotype", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Space the iPhone keeps for its home bar and rounded corners; 0 elsewhere. */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --radius: 10px;
+  --radius-sm: 7px;
+  --shadow-lift: 0 6px 18px rgb(27 34 48 / 0.28);
+  --tabbar-h: 56px; /* the phone tab bar's own height; the iOS home-bar space is added below it */
+  --shadow: 0 1px 2px rgb(27 34 48 / 0.06), 0 8px 24px rgb(27 34 48 / 0.06);
+}

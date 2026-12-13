@@ -1,0 +1,616 @@
+/* IELTS Tests by Skill: a row per test, a column per skill, then the picked cell's setup and its Start bar in the same card. */
+.ielts-board { padding: 22px 24px 24px; margin-top: 0; }
+.ielts-board .book-pick { margin-bottom: 18px; }
+.ielts-board .book-pick .toggle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }   /* the three books in three equal columns at every width (the user, 2026-11-23); the names are short ("IELTS 21"), so they always fit */
+.ielts-board .book-pick .toggle button { padding-inline: 6px; white-space: nowrap; }
+.skills-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+.skills-grid .col-head { display: flex; flex-direction: column; gap: 1px; padding: 0 4px 2px; font-weight: 650; }
+.skills-grid .row-head { display: flex; align-items: center; font-family: var(--serif); font-size: 1.1875rem; font-weight: 600; }
+.cell { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 84px; padding: 12px 14px; text-align: left;
+  background: var(--surface); border: 1.5px solid var(--line-strong); border-left-width: 5px; border-radius: var(--radius-sm); }
+.cell:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--paper); }
+.cell .skill { display: none; font-size: 0.8125rem; font-weight: 650; color: var(--ink-3); }
+.cell .state { font-weight: 600; }
+.cell .detail { font-size: 0.8125rem; color: var(--ink-2); }
+.cell.new { border-style: dashed; border-left-style: solid; border-left-color: var(--line-strong); }
+.cell.new .state { color: var(--ink-3); font-weight: 500; }
+.cell.always { border-left-color: var(--ink-3); }
+.cell[aria-pressed="true"] { background: var(--pen-tint); border-color: var(--pen); border-style: solid; box-shadow: 0 0 0 1px var(--pen); }
+.cell.waits { border-style: dashed; border-left-style: solid; border-left-color: var(--line); background: var(--paper); color: var(--ink-3); }
+.cell.waits.block { grid-column: 2 / span 2; grid-row: 2 / span 4; align-items: center; justify-content: center; text-align: center; gap: 6px; }
+.cell.waits.block .state { font-size: 1.0625rem; color: var(--ink-2); font-weight: 550; }
+.cell.waits.block .detail { max-width: 22rem; }
+
+.setup-pane { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); container: setup / inline-size; }
+/* The parts or passages on one line (the user, 2026-12-06): "Whole" alone, and "Psg 1" or "Pt 1" only where the full names would wrap. */
+@container setup (max-width: 25rem) {
+  .setup-pane .mode-row > .field:first-child .toggle { flex-wrap: nowrap; }
+  .setup-pane .mode-row > .field:first-child .toggle button { padding-inline: 10px; white-space: nowrap; }
+  .setup-pane .mode-row > .field:first-child .opt-long { display: none; }
+  .setup-pane .mode-row > .field:first-child .opt-short { display: inline; }
+}
+@container setup (max-width: 19.5rem) {   /* the narrowest phones: "Pt. 1" kept whole, a little smaller, so five still fit */
+  .setup-pane .mode-row > .field:first-child .toggle { gap: 4px; }
+  .setup-pane .mode-row > .field:first-child .toggle button { padding-inline: 6px; font-size: 0.875rem; }
+}
+.setup-pane .mode-row { margin-top: 0; align-items: flex-start; }
+.setup-pane .choice-note { margin: 12px 0 0; max-width: 44rem; color: var(--ink-2); font-size: 0.9375rem; }
+.setup-pane .choice-note b { color: var(--ink); font-weight: 600; }
+.ielts-board .start-bar { margin-top: 20px; }
+
+@media (max-width: 600px) {
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-grid > * { grid-row: auto !important; grid-column: auto !important; }
+  .skills-grid > .row-head, .skills-grid > .cell.waits.block { grid-column: 1 / -1 !important; }
+  .skills-grid .col-head, .skills-grid .corner { display: none; }
+  .skills-grid .row-head { margin-top: 10px; }
+  .cell .skill { display: block; }
+  .cell.waits.block { min-height: 0; }
+  .ielts-board { padding: 16px; }
+}
+
+/* The Reading screen: the GRE question screen's frame, with a whole passage's questions in the right column as the book sets them. */
+.ielts-reading .passage-kicker { margin: 0 0 6px; font: 600 0.875rem var(--sans); color: var(--ink-3); }
+.ielts-reading .desk-passage h2 { font-family: var(--serif); font-size: 1.625rem; font-weight: 600; margin: 0 0 10px; }
+.ielts-reading .standfirst { font-style: italic; color: var(--ink-2); }
+.ielts-reading .desk-passage .rich p { margin: 0 0 1em; text-align: justify; text-justify: inter-word; hyphens: auto; }   /* justified like a printed page; hyphenation keeps the gaps between words even */
+.ielts-reading .fn { font: 600 0.6875rem var(--sans); color: var(--ink-3); margin-left: 1px; }
+.ielts-reading .footnotes { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); font: 0.875rem/1.5 var(--sans); color: var(--ink-3); }
+.ielts-reading .footnotes p { margin: 0 0 4px; }
+.ielts-reading .footnotes .fn { margin: 0 4px 0 0; }
+/* The GRE highlighter's yellow (`.user-hl`), drawn by the browser's highlight registry (`useHighlighter.ts`). */
+.ielts-reading ::highlight(user-hl) { background-color: var(--hi); color: var(--ink); }
+
+/* The question count and Mark for Review stay in sight while the question column scrolls. */
+.ielts-reading .desk-head .desk-type { text-transform: none; }
+.ielts-reading .desk-main.split .desk-question > .desk-head { position: sticky; top: -32px; z-index: 1; margin: -32px -36px 20px; padding: 18px 36px 8px; background: var(--paper); }
+.ielts-reading .ielts-questions { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ielts-reading .group { margin: 0 0 34px; }
+.ielts-reading .group-head { margin: 0 0 4px; font: 650 1rem var(--sans); }
+.ielts-reading .instruction { margin: 0 0 14px; color: var(--ink-2); font-size: 0.9375rem; max-width: 40rem; }
+.ielts-reading .notes { padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.ielts-reading .notes h3 { margin: 0 0 10px; text-align: center; font-family: var(--serif); font-size: 1.1875rem; font-weight: 600; }
+.ielts-reading .notes h4 { margin: 16px 0 6px; font: 650 0.9375rem var(--sans); }
+.ielts-reading .notes ul { margin: 0; padding-left: 1.1em; }
+.ielts-reading .notes li { margin: 0 0 8px; font: 1.0625rem/1.9 var(--serif); }
+.ielts-reading .gap { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 2px; }
+/* A question number is plain bold type, no box, left-aligned: the same width in every statement so the texts line up, tight against the blank in running text. */
+.ielts-reading .qno { flex: none; min-width: 1.7em; font: 700 1rem/1.2 var(--sans); font-variant-numeric: tabular-nums; text-align: left; color: var(--ink); }
+.ielts-reading .gap .qno { min-width: 0; margin-right: -1px; }
+.ielts-reading .gap input { width: 9.5ch; padding: 2px 4px; border: 0; border-bottom: 2px solid var(--ink-3); border-radius: 0; background: var(--paper); font: 600 1rem var(--sans); color: var(--pen-strong); }
+.ielts-reading .gap input:focus { outline: none; border-bottom-color: var(--pen); background: var(--pen-tint); }
+.ielts-reading .key { margin: 0 0 14px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 0.875rem; color: var(--ink-2); display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; }
+.ielts-reading .key b { color: var(--ink); }
+.ielts-reading .stmts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ielts-reading .stmt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }   /* number, text, answer box: the box has its own fixed column at the right, so the text never needs a second row */
+.ielts-reading .stmt-text { min-width: 0; }
+.ielts-reading .stmt-text .ielts-key { display: block; margin-top: 4px; }
+.ielts-reading .stmt p { margin: 0; font: 1.0625rem/1.55 var(--serif); }
+.ielts-reading .match-blank { width: 3.75rem; min-width: 3.75rem; min-height: 2rem; padding: 0 1.6em 0 0.4em; text-align: center; }   /* an answer is one or two letters, so the box is small and always the same size; the arrow keeps its own room at the right */
+.ielts-reading .gap .match-blank { height: 1.65rem; min-height: 1.65rem; line-height: 1.2; }   /* in running text the box is the height of a typed gap, so its line sits just under the words */
+
+/* Further question kinds: summaries and flow-charts, word lists, tables, multiple choice, and lettered sections in the passage. */
+.ielts-reading .notes p { margin: 0 0 10px; font: 1.0625rem/1.9 var(--serif); }
+.ielts-reading .notes .flow-steps { list-style: none; margin: 0; padding: 0; }
+.ielts-reading .notes .flow-steps li { position: relative; margin: 0 0 22px; padding: 10px 14px; text-align: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.ielts-reading .notes .flow-steps li + li::before { content: "↓"; position: absolute; top: -21px; left: 50%; transform: translateX(-50%); color: var(--ink-3); font: 600 1rem var(--sans); }
+.ielts-reading .notes ul.sub { margin: 6px 0 0; padding-left: 1.4em; list-style: "– "; }
+.ielts-reading .notes ul.sub li { margin: 0 0 4px; }
+.ielts-reading .word-list { margin: 0 0 14px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.ielts-reading .word-list h4 { margin: 0 0 8px; font: 650 0.9375rem var(--sans); }
+.ielts-reading .word-list ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 4px 18px; }
+.ielts-reading .word-list li { display: flex; gap: 8px; font-size: 0.9375rem; }
+.ielts-reading .word-list b { flex: none; min-width: 1.4em; color: var(--ink-2); }
+.ielts-reading .stmts + .word-list { margin: 14px 0 0; }
+.ielts-reading .mcq { margin: 0 0 24px; padding: 0; border: 0; min-width: 0; }
+.ielts-reading .mcq legend { display: flex; gap: 10px; align-items: baseline; margin: 0 0 8px; color: var(--ink); font: 400 1.0625rem/1.55 var(--serif); }
+.ielts-reading .mcq .qno { flex: none; min-width: 1.7em; }
+.ielts-reading .mcq .choice { align-items: center; margin: 8px 0; padding: 10px 14px; }   /* the letter is centred against its text, one line or two */
+.ielts-reading .mcq .choice .rich { position: relative; }   /* above the row's invisible radio button, so the option's words can be selected to highlight them; a click on them still ticks */
+.ielts-reading .mcq .ielts-key { display: block; margin-top: 6px; }
+.ielts-reading .table-scroll { overflow-x: auto; }
+.ielts-reading .ielts-table .gap input { width: 100%; max-width: 9.5ch; min-width: 5ch; }   /* in a narrow table a gap's box gives way, so a table with a gap in every column still fits (IELTS 20 Listening Test 1 at 820 px) */
+.ielts-reading .ielts-table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.9375rem; }
+.ielts-reading .ielts-table caption { padding: 10px 12px; border: 1px solid var(--line-strong); border-bottom: 0; font: 600 1.1875rem var(--serif); }
+.ielts-reading .ielts-table th, .ielts-reading .ielts-table td { padding: 10px 12px; border: 1px solid var(--line-strong); text-align: left; vertical-align: top; }
+.ielts-reading .ielts-table th { font-weight: 650; }
+.ielts-reading .ielts-table td p { margin: 0 0 6px; }
+.ielts-reading .ielts-table td ul { margin: 0; padding-left: 1.1em; }
+.ielts-reading .ielts-table td li { margin: 0 0 6px; }
+.ielts-reading .para.lettered { display: grid; grid-template-columns: 1.8em minmax(0, 1fr); align-items: baseline; }   /* a section's letter, smaller than the text, stands on its paragraph's first line */
+.ielts-reading .para-label { font: 700 1.0625rem var(--sans); color: var(--ink); }
+
+/* After submitting: the right ones in green, the wrong ones in red with the book's answer. */
+.ielts-reading .gap.is-key input, .ielts-reading .stmt.is-key .match-blank { color: var(--ok); background: var(--ok-tint); border-bottom-color: var(--ok); }
+.ielts-reading .gap.is-wrong input, .ielts-reading .stmt.is-wrong .match-blank { color: var(--bad); background: var(--bad-tint); border-bottom-color: var(--bad); }
+.ielts-reading .ielts-key { font: 600 0.875rem var(--sans); color: var(--ok); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .ielts-reading .desk-main.split .desk-question > .desk-head { position: static; margin: 0 0 20px; padding: 0; border: 0; background: none; }
+}
+/* Half a screen (641 to 1000 px): the passage and the questions stay side by side and scroll on their own, so the passage stays in place while the questions scroll
+   (the shared desk stacks them below 1000 px, which carries the passage away with the page). */
+@media (min-width: 641px) and (max-width: 1000px) {
+  .ielts-reading .desk-main.split { display: grid; overflow: hidden; padding: 0; }
+  .ielts-reading .desk-passage { max-height: none; margin: 0; padding: 24px 22px 32px; border: 0; border-right: 1px solid var(--line); border-radius: 0; }
+  .ielts-reading .desk-main.split .desk-question { overflow-y: auto; padding: 24px 22px 32px; max-width: none; margin: 0; }
+  .ielts-reading .desk-main.split .desk-question > .desk-head { margin: -24px -22px 20px; padding: 14px 22px 8px; top: -24px; }
+}
+
+/* Grid cells with a session: a finished passage in green with its raw score, one in progress tinted blue. */
+.cell.done { border-left-color: var(--ok); }
+.cell.going { border-left-color: var(--pen); background: var(--pen-tint); }
+.cell .score { font-family: var(--serif); font-size: 1.625rem; font-weight: 600; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+.cell .score small { font-size: 1rem; color: var(--ink-3); font-weight: 500; }
+
+/* Whole test: the passage tabs, a gap on the strip between passages, and the results. */
+.ielts-reading .passage-tabs { position: sticky; top: -32px; z-index: 1; display: flex; gap: 6px; margin: -32px -36px 18px; padding: 12px 36px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.ielts-reading .passage-tabs button { flex: 1; white-space: nowrap; display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 6px 10px; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--ink-2); font: 600 0.875rem var(--sans); }
+.ielts-reading .passage-tabs button small { font-weight: 500; color: var(--ink-3); }
+.ielts-reading .passage-tabs button[aria-current="true"] { background: var(--pen-tint); border-color: var(--pen); color: var(--pen-strong); }
+@media (min-width: 641px) and (max-width: 1000px) { .ielts-reading .passage-tabs { top: -24px; margin: -24px -22px 16px; padding: 10px 22px; } .ielts-reading .passage-tabs button small { display: none; } }   /* the narrow pane keeps just the names */
+.ielts-reading .strip-nums button.part-start { margin-left: 20px; }
+.ielts-reading .strip-nums button.part-start::before { content: ""; position: absolute; left: -13px; top: -3px; bottom: -3px; width: 2px; border-radius: 1px; background: var(--ink-3); }   /* a bar where the next passage's questions begin */
+.ielts-reading .results { margin: 14px 0 20px; }
+.ielts-reading .results-dialog { width: min(40rem, calc(100vw - 32px)); }
+.ielts-reading .results-score { display: flex; align-items: baseline; gap: 10px; }
+.ielts-reading .results-score strong { font: 600 3rem/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.ielts-reading .results-score span { color: var(--ink-3); font-size: 1.0625rem; }
+.ielts-reading .results-note { margin: 6px 0 14px; color: var(--ink-3); font-size: 0.875rem; }
+.ielts-reading .results-ranges { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.ielts-reading .results-ranges li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-left-width: 5px; border-radius: var(--radius-sm); color: var(--ink-2); font-size: 0.9375rem; line-height: 1.5; }
+.ielts-reading .results-ranges b { font: 700 1rem var(--sans); color: var(--ink); }
+.ielts-reading .results-ranges b small { display: block; font: 600 0.75rem var(--sans); color: var(--pen-strong); }
+.ielts-reading .results-ranges li.reached { background: var(--pen-tint); border-color: var(--pen); }
+.ielts-reading .results-parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--parts), minmax(0, 1fr)); gap: 10px; }   /* one even column per part (four in Listening, three in Reading) */
+.ielts-reading .results-parts li { display: grid; gap: 2px; padding: 8px 10px; color: var(--ink-2); font-size: 0.875rem; background: var(--paper); border-radius: var(--radius); }
+.ielts-reading .results-parts b { color: var(--ink); font-size: 1rem; }
+
+/* Pick up where you left off: the same card and list as the GRE Practice page. */
+.ielts-hub > .continue { margin: 0 0 20px; padding: 14px 18px; }
+.ielts-hub .page-heading { margin-top: 32px; }
+.ielts-hub .see-all { display: block; width: 100%; margin-top: 24px; text-align: center; }   /* as on the GRE page, whose column stretches it: full width, centred, 24 px under the list */
+
+/* The button beside the IELTS title, and the Band Descriptors page it opens: one centred column, a card for each criterion. */
+.ielts-title { justify-content: flex-start; column-gap: 18px; }
+/* Study and Band Descriptors: two tiles over the books' panel, Study filled navy (the main way in), Band Descriptors white with a navy edge. */
+.ielts-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 20px; }   /* one row at every width */
+.extra-tile { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 16px; text-align: left; border: 1.5px solid var(--pen); border-radius: var(--radius); background: var(--surface); color: var(--pen-strong); }
+.extra-tile .tile-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--pen-tint); }
+.extra-tile .tile-icon svg { width: 19px; height: 19px; }
+.extra-tile .tile-text { display: grid; gap: 1px; min-width: 0; }
+.extra-tile strong { font-family: var(--serif); font-size: 1.1875rem; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.extra-tile small { overflow: hidden; font-size: 0.8125rem; font-weight: 500; line-height: 1.4; color: var(--ink-2); white-space: nowrap; text-overflow: ellipsis; }   /* one line, so the tile stays low */
+.extra-tile:hover { background: var(--pen-tint); }
+@media (max-width: 640px) {   /* a phone: the icon at the left of the name, no line of description, still side by side, a little taller (the user, 2026-12-05) */
+  .ielts-extras { gap: 8px; }
+  .extra-tile { gap: 9px; min-height: 60px; padding: 10px 10px; }
+  .extra-tile small { display: none; }
+  .extra-tile .tile-icon { width: 32px; height: 32px; }
+  .extra-tile strong { font-size: 1.0625rem; }
+}
+@media (max-width: 460px) { .extra-tile strong { font-size: 1rem; } .extra-tile .tile-icon { width: 30px; height: 30px; } .extra-tile .tile-icon svg { width: 17px; height: 17px; } }
+.bands-page { max-width: 46rem; margin: 0 auto; }
+.bands-page .back { min-height: 42px; margin: 0 0 6px -4px; }
+.bands-page h1 { margin-bottom: 18px; }
+.skill-pick { margin-bottom: 16px; }
+.bands-card { padding: 28px 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.task-pick { max-width: 15rem; margin-bottom: 22px; }
+.task-pick .speak-seg { height: 2.375rem; }   /* smaller than the skill choice above it (the user, 2026-12-06) */
+.task-pick .speak-seg button { font-size: 0.875rem; }
+.bands-card .field-label { display: block; margin-bottom: 10px; }
+.band-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+.band-row button { width: 3.75rem; height: 2.25rem; padding: 0; border-radius: var(--radius); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.band-row button[aria-checked="true"], .band-row button[aria-checked="true"]:hover:not(:disabled) { color: #fff; background: var(--pen); border-color: var(--pen); font-weight: 650; }
+.criteria { display: grid; gap: 16px; }
+.criterion { --dot: var(--pen); padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); }
+.criterion:nth-child(2) { --dot: var(--ok); }
+.criterion:nth-child(3) { --dot: var(--hi-edge); }
+.criterion:nth-child(4) { --dot: var(--tier-hard); }
+.criterion h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 1.0625rem; }
+.criterion h2::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--dot); }
+.criterion ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; color: var(--ink-2); }
+.criterion li { position: relative; padding-left: 16px; }
+.criterion li::before { content: ""; position: absolute; left: 1px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+.bands-card .source { margin: 22px 0 0; color: var(--ink-3); font-size: 0.875rem; }
+.convert { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.convert th, .convert td { padding: 11px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+.convert thead th { font-size: 0.9375rem; font-weight: 600; color: var(--ink-2); border-bottom-color: var(--line-strong); }
+.convert tbody th { width: 38%; font-weight: 650; }
+.convert tbody tr:nth-child(even) { background: var(--paper); }
+@media (max-width: 640px) {
+  .bands-card { padding: 18px 16px; border-radius: 14px; }
+  .task-pick { max-width: none; margin-bottom: 18px; }   /* the whole card's width, two equal halves (the user, 2026-12-08) */
+  .band-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
+  .band-row button { width: auto; }
+  .criterion { padding: 16px; }
+  .convert th, .convert td { padding: 10px 12px; }
+}
+@media (max-width: 380px) { .ielts-title { column-gap: 12px; } .skill-pick .speak-seg button { padding: 0 4px; font-size: 0.875rem; } }
+
+/* Writing: the task and its picture on the left, the answer box on the right, in the Reading screen's frame. */
+.ielts-writing .writing-prompt p { margin: 0 0 1em; }
+.ielts-writing .writing-prompt .task-time { color: var(--ink-2); font-weight: 600; }
+.ielts-writing .writing-prompt .task-words { font-weight: 700; }
+/* The answer box is as long as the GRE's (the user, 2026-11-23): it takes the rest of its pane, at least 45% of the window's height; once submitted the box is short, so the book's samples come into view under it. */
+.ielts-writing .desk-question.essay { min-height: 100%; }
+.ielts-writing .desk-question textarea:read-only { flex: none; height: 24rem; min-height: 14rem; }
+.ielts-writing .word-count.met { color: var(--ok); font-weight: 700; }
+.ielts-writing .samples p { margin: 0 0 0.9em; line-height: 1.7; }
+/* A Writing task's picture is shown as wide as the pane, however tall (a plan stacked over a plan); the pane scrolls, so the labels stay readable. */
+.ielts-writing .writing-prompt .figure-frame.is-vector img { max-height: none; }
+@media (max-width: 640px) { .ielts-writing .desk-passage { max-height: 56dvh; } }   /* stacked above the answer: tall enough that Task 1's chart shows under its text (side by side, from 641 px, the pane takes the whole height) */
+
+/* Speaking: a window of its own. The question is hidden under a highlighter stroke until it is revealed; below it the examiner's voice and the recording. */
+.ielts-speaking .speak-stage, .ielts-listening .speak-stage { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; align-content: safe center; justify-items: center; gap: 22px; padding: 28px 22px 36px; }   /* centred, but never cut off at the top when it is taller than the window */
+.speak-window, .speak-panel { width: min(46rem, 100%); box-sizing: border-box; }
+.speak-window { display: grid; gap: 6px; padding: 18px 26px 28px; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow); }
+.speak-number { margin: 0; text-align: center; font-size: 1.0625rem; font-weight: 700; color: var(--ink); }
+/* the part: above the card, big and centred */
+.speak-where { margin: 0; text-align: center; font: 700 2.25rem/1.2 var(--serif); color: var(--ink); }
+.speak-q { display: grid; align-items: center; justify-items: center; width: 100%; min-height: 10rem; padding: 0 8px; box-sizing: border-box; text-align: center; }
+.speak-text-block { display: grid; justify-items: center; gap: 10px; width: 100%; animation: speak-fade 0.2s ease-out; }
+.speak-category { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--ink-2); }
+.speak-question { margin: 0; font: 600 2.25rem/1.35 var(--serif); text-wrap: balance; }
+.speak-cue { display: grid; justify-items: start; gap: 2px; margin: 10px auto 0; text-align: left; font: 1.1875rem/1.7 var(--serif); }
+.speak-cue .speak-question { font-size: 1.75rem; }
+.speak-say { margin: 4px 0 0; font: 700 1rem var(--sans); }
+.speak-cue ul { margin: 0; padding-left: 1.4rem; }
+.speak-closing { margin: 6px 0 0; }
+.speak-mask { display: grid; place-content: center; justify-items: center; gap: 8px; width: 100%; min-height: 9rem; cursor: pointer; user-select: none; color: color-mix(in srgb, var(--pen) 55%, transparent); border: 1.5px solid color-mix(in srgb, var(--pen) 22%, var(--surface)); border-radius: var(--radius-sm);
+  background: repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in srgb, var(--pen) 9%, transparent) 9px 10.5px), var(--pen-tint); animation: speak-fade 0.2s ease-out; }
+.speak-cover-hint { font-size: 0.9375rem; font-weight: 600; color: color-mix(in srgb, var(--pen) 70%, transparent); }
+.speak-mask:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.speak-text-block { user-select: none; }
+@keyframes speak-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .speak-text-block, .speak-mask { animation: none; } }
+.speak-panel { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; text-align: center; }
+.speak-panel .hint { margin: 0; }
+.ielts-speaking .speak-actions { display: flex; flex-wrap: wrap; gap: 10px; }   /* Try Saving Again and Discard Recording, side by side with air between */
+.speak-controls { display: flex; justify-content: center; gap: clamp(2rem, 9vw, 5rem); }
+.speak-round { display: grid; justify-items: center; gap: 8px; padding: 0; min-width: 7.5rem; font: inherit; color: var(--ink); background: none; border: 0; box-shadow: none; }
+.speak-disc { display: grid; place-items: center; width: 4.75rem; height: 4.75rem; color: var(--pen); background: var(--surface); border: 2px solid var(--line-strong); border-radius: 50%; }
+.speak-round:hover:not(:disabled) .speak-disc { border-color: var(--pen); }
+.speak-round.record .speak-disc { color: var(--bad); }
+.speak-round[aria-pressed="true"] .speak-disc { color: #fff; background: var(--pen); border-color: var(--pen); }
+.speak-round.record[aria-pressed="true"] .speak-disc, .speak-round.record:disabled .speak-disc { color: var(--bad); background: var(--surface); }
+.speak-round:disabled { opacity: 0.45; }
+.speak-label { font-size: 0.9375rem; font-weight: 600; }
+.speak-clock { display: flex; align-items: baseline; justify-content: center; gap: 12px; }
+/* the two buttons are level and the same size (the user, 2026-11-22: the clock beside one of them made the pair lopsided); the clock is centred under the pair */
+.speak-slot { position: relative; }
+.speak-slot .speak-clock { position: absolute; top: 2.375rem; left: calc(50% + 3.4rem); transform: translateY(-50%); gap: 8px; white-space: nowrap; }   /* on a computer: beside the record button, hung off the disc's right edge at the disc's height, without moving the buttons */
+.speak-slot .speak-clock strong { font-size: 2rem; }
+.speak-clock strong { font: 700 2.5rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+.speak-clock span { color: var(--ink-2); font-weight: 600; }
+.speak-clock.recording strong { color: var(--bad); }
+.speak-notes { display: grid; gap: 6px; width: 100%; text-align: left; }
+.speak-notes textarea { min-height: 7rem; resize: vertical; padding: 12px 14px; font: 1.0625rem/1.6 var(--serif); color: var(--ink); background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius); }
+/* Previous and Next live in a bar of their own at the bottom of the window: it never scrolls and its buttons never move, whatever the card shows */
+.speak-foot { flex: none; padding: 12px 22px calc(12px + var(--safe-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+.speak-nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: min(46rem, 100%); margin: 0 auto; }
+.speak-nav button { flex: none; min-height: 42px; }
+@media (max-width: 480px) {   /* a phone: the two buttons share the bar equally, and below 400 px they drop the word Question (their names still say it) */
+  .speak-foot { padding-inline: 16px; }
+  .speak-nav { gap: 10px; }
+  .speak-nav:not(.single) button { flex: 1 1 0; min-width: 0; padding-inline: 8px; }
+}
+@media (max-width: 400px) { .speak-nav-q { display: none; } }
+.speak-keys { margin: 0; text-align: center; white-space: nowrap; font-size: 0.8125rem; }
+/* The Cards and Voice windows: small, with a round close button */
+.speak-dialog { width: min(25.5rem, calc(100vw - 32px)); max-height: calc(100dvh - 64px); padding: 16px 18px 18px; border: 1.5px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lift); }
+.speak-dialog::backdrop { background: rgba(20, 28, 44, 0.45); }
+.speak-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.speak-dialog h2 { margin: 0; font-size: 1.125rem; }
+.speak-close { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; color: var(--ink-2); background: var(--surface); border: 2px solid var(--line-strong); border-radius: 50%; }
+.speak-close:hover:not(:disabled) { color: var(--ink); border-color: var(--pen); background: var(--pen-tint); }
+/* Cards: a row per part of round numbered buttons */
+.speak-library { display: grid; gap: 12px; }
+.speak-group { display: grid; grid-template-columns: 3.6rem 1fr; align-items: center; gap: 10px; }
+.speak-part { font-size: 0.9375rem; font-weight: 700; color: var(--ink-2); }
+.speak-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.speak-chip { position: relative; display: grid; place-items: center; min-width: 2.5rem; height: 2.5rem; padding: 0; font: 700 0.9375rem var(--sans); font-variant-numeric: tabular-nums; color: var(--ink); background: var(--surface); border: 2px solid var(--line-strong); border-radius: 999px; }
+.speak-chip.wide { padding: 0 14px; }
+.speak-chip:hover:not(:disabled) { border-color: var(--pen); background: var(--pen-tint); }
+.speak-chip[aria-current="true"] { color: #fff; background: var(--pen); border-color: var(--pen); }
+.speak-tick { position: absolute; top: -3px; right: -3px; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--ok); border: 2px solid var(--surface); }
+.speak-tick.key { position: static; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 4px; border: 0; vertical-align: -1px; }
+.speak-library .hint { margin: 2px 0 0; font-size: 0.8125rem; }
+/* Voice: a segmented pill, a slider and a switch, in the app's navy */
+/* every row is a label on the left and a control in one column of one width on the right: the same height, the same right edge */
+.speak-settings { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }   /* a track that can shrink: the rows never push a narrow card wider than the screen */
+.voice-panel .speak-settings { max-width: 34rem; margin-top: 4px; }   /* Settings, General: the voice rows keep the Voice window's width, so each name stays near its control */
+.speak-setting { display: grid; grid-template-columns: 1fr 13rem; align-items: center; gap: 12px; min-height: 2.75rem; font-size: 0.9375rem; font-weight: 600; color: var(--ink-2); }
+.speak-setting > :nth-child(2) { justify-self: end; }
+.speak-setting:not(.wide) { grid-template-columns: minmax(0, 1fr) auto; }   /* a switch is small: its row needs no 13rem column, which a narrow phone could not hold */
+/* the voice menu draws its own arrow, centred with the same space either side, and a round button beside it plays a sample */
+.speak-voicepick { display: flex; align-items: center; gap: 8px; width: 100%; }
+.speak-selectwrap { position: relative; flex: 1; min-width: 0; }
+.speak-selectwrap::after { content: ""; position: absolute; top: 50%; right: 18px; width: 7px; height: 7px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: translateY(-75%) rotate(45deg); pointer-events: none; }
+.speak-select { box-sizing: border-box; width: 100%; height: 2.75rem; padding: 0 38px; text-align: center; text-align-last: center; font: 600 0.9375rem var(--sans); color: var(--ink); background: var(--surface); border: 2px solid var(--line-strong); border-radius: 999px; -webkit-appearance: none; appearance: none; text-overflow: ellipsis; cursor: pointer; }
+.speak-select:hover, .speak-selectwrap.open .speak-select { border-color: var(--pen); }
+.speak-selectwrap::after { transition: transform 0.12s; }
+.speak-selectwrap.open::after { transform: translateY(-25%) rotate(225deg); }
+/* An open voice list is a drop-down in the strict sense: the pill's width, hanging from its bottom edge, the two one blue outline (the pill gives up its lower corners and its lower edge turns to a hairline); standing on its top edge instead when there is more room above. */
+.speak-selectwrap.open .speak-select { border-radius: 1.375rem 1.375rem 0 0; border-bottom-color: var(--line); }
+.speak-selectwrap.open.up .speak-select { border-radius: 0 0 1.375rem 1.375rem; border-bottom-color: var(--pen); border-top-color: var(--line); }
+.voice-menu { position: fixed; z-index: 60; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 2.1rem; padding-bottom: 4px; outline: 0; font: 600 0.9375rem var(--sans); background: var(--surface); border: 2px solid var(--pen); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow-lift); animation: voice-open 0.12s ease-out; }
+.voice-menu.up { border-top: 2px solid var(--pen); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
+@keyframes voice-open { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .voice-menu { animation: none; } }
+.voice-group-title { position: sticky; top: 0; z-index: 1; padding: 8px 14px 6px; font: 700 0.8125rem var(--sans); color: var(--ink-3); background: var(--paper); border-bottom: 1px solid var(--line); }
+.voice-group + .voice-group .voice-group-title { border-top: 1px solid var(--line); }
+.voice-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; padding: 0 14px; color: var(--ink); cursor: pointer; }
+.voice-option.active { background: var(--paper); }
+.voice-option.selected { color: var(--pen-strong); background: var(--pen-tint); }
+.voice-option span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.voice-option svg { flex: none; color: var(--pen); }
+@media (pointer: coarse) { .voice-option { min-height: 44px; } }
+.speak-sample { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; color: var(--pen); background: var(--surface); border: 2px solid var(--line-strong); border-radius: 50%; box-shadow: none; }
+.speak-sample:hover:not(:disabled) { border-color: var(--pen); background: var(--pen-tint); }
+.speak-sample[aria-pressed="true"], .speak-sample[aria-pressed="true"]:hover:not(:disabled) { color: #fff; background: var(--pen); border-color: var(--pen); }
+.speak-seg { box-sizing: border-box; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; width: 100%; height: 2.75rem; padding: 3px; background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: 999px; }
+.speak-seg button { min-height: 0; padding: 0 12px; font: 600 0.9375rem var(--sans); color: var(--ink-2); background: none; border: 0; border-radius: 999px; box-shadow: none; }
+.speak-seg button[aria-checked="false"]:hover:not(:disabled) { color: var(--ink); background: none; }
+.speak-seg button[aria-checked="true"], .speak-seg button[aria-checked="true"]:hover:not(:disabled) { color: #fff; background: var(--pen); }
+.speak-switch { flex: none; position: relative; width: 3rem; height: 1.75rem; padding: 0; background: var(--line-strong); border: 0; border-radius: 999px; box-shadow: none; }
+.speak-switch[aria-checked="true"] { background: var(--pen); }
+.speak-knob { position: absolute; top: 3px; left: 3px; width: 1.375rem; height: 1.375rem; background: #fff; border-radius: 50%; box-shadow: 0 1px 2px rgba(20, 28, 44, 0.35); transition: transform 0.15s; }
+.speak-switch[aria-checked="true"] .speak-knob { transform: translateX(1.25rem); }
+@media (prefers-reduced-motion: reduce) { .speak-knob { transition: none; } }
+@media (max-width: 820px) { .speak-keys { display: none; } }
+@media (max-width: 640px) { .speak-where { font-size: 1.75rem; } .speak-question { font-size: 1.75rem; } .speak-window { padding: 14px 16px 20px; } }
+/* On a phone only (the user, 2026-11-22; a computer keeps the clock beside the record button): the two buttons are level and the same size, in two columns of one width, and the clock is one line centred under the pair. */
+@media (max-width: 640px) {
+  .speak-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 8rem)); justify-content: center; column-gap: clamp(1rem, 6vw, 4rem); align-items: start; }
+  .speak-controls .speak-round { width: 100%; min-width: 0; }
+  .speak-controls > .speak-round { grid-column: 1; grid-row: 1; }
+  .speak-slot { display: contents; }
+  .speak-slot > .speak-round { grid-column: 2; grid-row: 1; }
+  .speak-controls { row-gap: 10px; }   /* the computer layout's 35 px row gap pushed the clock far below the labels */
+  .speak-slot .speak-clock { position: static; transform: none; grid-column: 1 / -1; grid-row: 2; justify-self: center; flex-direction: column; align-items: center; gap: 2px; margin-top: 0; }   /* the digits sit exactly on the middle line between the two buttons, with the word under them */
+  .speak-slot .speak-clock strong { font-size: 1.75rem; line-height: 1; }
+  .speak-slot .speak-clock span { font-size: 0.8125rem; line-height: 1.2; }
+}
+.speak-round, .speak-round:hover:not(:disabled), .speak-round[aria-pressed="true"], .speak-round:active:not(:disabled) { background: none; border: 0; box-shadow: none; }
+
+/* The replay of a recording: play, a thin draggable track, the time, and a trash can. */
+.speak-player { display: flex; align-items: center; gap: 12px; width: min(30rem, 100%); box-sizing: border-box; padding: 6px; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 999px; box-shadow: var(--shadow); }
+.speak-play, .speak-delete, .speak-tool { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%; }
+.speak-play { color: #fff; background: var(--pen); border: 0; }
+.speak-play:hover:not(:disabled) { background: var(--pen-strong); }
+.speak-delete { color: var(--ink-2); background: var(--surface); border: 2px solid var(--line-strong); }   /* the same outlined round as Play Question and Record Answer */
+.speak-delete:hover:not(:disabled) { color: var(--bad); border-color: var(--bad); background: var(--bad-tint); }
+.speak-tool { color: var(--ink-2); background: var(--surface); border: 2px solid var(--line-strong); }   /* the same outlined round as the delete button, in the pen colour when pointed at */
+.speak-tool:hover:not(:disabled) { color: var(--pen); border-color: var(--pen); background: var(--pen-tint); }
+.speak-tool.busy { color: var(--pen); border-color: var(--pen); }
+.speak-tool.busy svg { animation: speak-turn 1s linear infinite; }
+@keyframes speak-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .speak-tool.busy svg { animation: none; } }
+.speak-seek { flex: 1; min-width: 0; height: 1.5rem; margin: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.speak-seek::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--pen) var(--p), var(--line) var(--p)); }
+.speak-seek::-moz-range-track { height: 6px; border-radius: 999px; background: var(--line); }
+.speak-seek::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--pen); }
+.speak-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -4px; border-radius: 50%; background: var(--pen); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--pen); }
+.speak-seek::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--pen); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--pen); }
+.speak-time { flex: none; min-width: 5.6rem; text-align: center; font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+@media (max-width: 640px) { .speak-time { min-width: 4.6rem; font-size: 0.8125rem; } .speak-player { gap: 8px; } }
+@media (max-width: 360px) { .speak-time { min-width: 0; } .speak-player { gap: 6px; } }   /* with the transcribe button too, the track keeps some room at 320 px */
+
+/* The Timed Speaking Test: the same window, with a ring that runs down and one fixed button */
+.speak-nav.single { justify-content: center; }
+.timed-body { display: grid; place-content: center; justify-items: center; gap: 16px; width: 100%; min-height: 15rem; padding: 6px 8px 10px; box-sizing: border-box; text-align: center; }
+.timed-status { margin: 0; font: 600 1.125rem var(--sans); color: var(--ink-2); }
+.timed-speaker { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; color: var(--pen); background: var(--surface); border: 2px solid var(--line-strong); border-radius: 50%; }
+.timed-ring { position: relative; display: grid; place-items: center; width: 9.5rem; height: 9.5rem; }
+.timed-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.timed-ring .track { fill: none; stroke: var(--line); stroke-width: 8; }
+.timed-ring .arc { fill: none; stroke: var(--pen); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.2s linear; }
+.timed-ring.answer .arc { stroke: var(--bad); }
+.timed-ring strong { position: relative; font: 700 2.25rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+.timed-ring.answer strong { color: var(--bad); }
+@media (prefers-reduced-motion: reduce) { .timed-ring .arc { transition: none; } }
+.timed-prep { display: grid; justify-items: center; gap: 14px; width: 100%; }
+.timed-answers { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; width: min(46rem, 100%); }
+.timed-row { display: grid; gap: 8px; padding: 14px 18px; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius); }
+.timed-which { margin: 0; font-size: 0.9375rem; color: var(--ink-2); }
+.timed-which b { margin-left: 0.3em; color: var(--ink); }
+.timed-q { margin: 0; font: 1.125rem/1.5 var(--serif); }
+.timed-row .speak-player { width: 100%; box-shadow: none; }
+@media (max-width: 640px) { .timed-ring { width: 8rem; height: 8rem; } .timed-ring strong { font-size: 1.875rem; } }
+
+/* Listening: the recording in the left pane (the Reading screen's frame), then the audioscript once submitted. */
+.ielts-listening .desk-passage { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; }   /* the column is the pane's width, never its text's */
+.ielts-listening .passage-tabs { gap: 4px; }
+.ielts-listening .passage-tabs button { min-width: 0; padding-inline: 4px; }
+.ielts-listening .passage-tabs button small { display: none; }   /* the third-width pane has no room for the question ranges; the strip shows them */
+.ielts-listening .listen-heading { margin: 0; font: 700 1.75rem/1.2 var(--serif); color: var(--ink); }
+.ielts-listening .desk-passage .speak-player { width: 100%; }
+.ielts-listening .desk-passage .hint { margin: 0; max-width: 34rem; }
+.ielts-listening .desk-passage .primary { justify-self: start; }
+.listen-meter { width: 100%; max-width: 34rem; height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.listen-meter span { display: block; height: 100%; background: var(--pen); }
+.listen-where { margin: 0; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.transcript h3 { margin: 6px 0 4px; font: 700 1.25rem var(--serif); }
+.transcript-note { margin: 0 0 12px; color: var(--ink-2); font-size: 0.9375rem; }
+.transcript .tx { margin: 0 0 12px; line-height: 1.6; }
+.tx-speaker { margin-right: 4px; }
+/* The live audioscript (2026-11-24): the word being said is underlined as the recording plays; the narrator's lines come from the recording, not the book, so they are grey. */
+.transcript .tx-w { cursor: pointer; }
+.transcript .tx-w.now { text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.transcript .tx-narrator { padding-left: 12px; border-left: 3px solid var(--line-strong); color: var(--ink-2); }
+.transcript .tx-narrator .tx-speaker { font-weight: 600; }
+.transcript .tx-proof { font-weight: 700; }   /* the book's underlined proof (the user, 2026-11-24: bold, so it is easy to recognise) */
+@media (prefers-reduced-motion: no-preference) { .transcript .tx-w { transition: text-decoration-color 80ms; } }
+.tx-mark { display: inline-block; min-width: 1.4rem; margin: 0 2px; padding: 0 5px; border-radius: 999px; background: var(--pen-tint); color: var(--pen); font: 700 0.75rem/1.5 var(--sans); text-align: center; vertical-align: baseline; }
+/* Listening question groups: a heading over the items, plain lines in notes. */
+.items-title { margin: 14px 0 6px; font: 700 1rem var(--sans); color: var(--ink); }
+.notes .notes-intro { margin: 8px 0 4px; }
+.ielts-listening .group .figure-frame.is-vector img { max-height: none; }   /* a map is shown as wide as the pane, as a Writing picture is */
+/* Listening: the recording takes a third of the window and the questions two thirds, so a table or a map has room (the stacked layout below 641 px is unchanged). */
+.ielts-listening .desk-main.split { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+/* Half a screen (641 to 1000 px; the user, 2026-11-22: the third-width pane held only a player while the questions were squeezed): the recording is a strip above
+   the questions, which get the full width. The strip never takes more than 40% of the height; a long audioscript scrolls inside it. */
+@media (min-width: 641px) and (max-width: 1000px) and (min-height: 560px) {   /* a phone held sideways is too short for it: there the column stays */
+  .ielts-listening .desk-main.split { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .ielts-listening .desk-passage { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; max-height: 40dvh; padding: 12px 22px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .ielts-listening .desk-passage > * { min-width: 0; }
+  .ielts-listening .desk-passage > .passage-tabs { flex: 1 1 100%; position: static; margin: -12px -22px 4px; padding: 10px 22px; }
+  .ielts-listening .desk-passage > .passage-kicker { flex: 1 1 100%; margin: 0; }
+  .ielts-listening .desk-passage > .listen-heading { flex: 0 0 auto; }
+  .ielts-listening .desk-passage > .hint { flex: 1 1 16rem; max-width: none; }
+  .ielts-listening .desk-passage > .speak-player { flex: 1 1 24rem; width: auto; }
+  .ielts-listening .desk-passage .speak-seek { order: 0; flex: 1 1 auto; }
+  .ielts-listening .desk-passage .speak-time { margin-left: 0; }
+  .ielts-listening .desk-passage > .listen-meter, .ielts-listening .desk-passage > .listen-where { flex: 1 1 14rem; }
+  .ielts-listening .desk-passage > .transcript-note, .ielts-listening .desk-passage > .transcript, .ielts-listening .desk-passage > .transcript-head, .ielts-listening .desk-passage > h3 { flex: 1 1 100%; }
+}
+
+/* The Full Test (Listening, Reading and Writing back to back): its column on the grid, its setup, the screen between sections and its results. */
+.cell.full .score { font-size: 1.5rem; }
+.full-steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; counter-reset: step; }
+.full-steps li { position: relative; display: grid; gap: 2px; padding: 12px 14px 12px 46px; background: var(--paper); border-radius: var(--radius); counter-increment: step; color: var(--ink-3); font-size: 0.8125rem; }
+.full-steps li::before { content: counter(step); position: absolute; left: 14px; top: 12px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--pen); color: var(--surface); font: 700 0.75rem var(--sans); }
+.full-steps b { font-size: 0.9375rem; color: var(--ink); }
+.setup-pane .choice-note + .mode-row { margin-top: 16px; }
+.ielts-full { overflow-y: auto; }
+.ielts-full .between { max-width: 36rem; margin: 48px auto; padding: 0 16px; text-align: center; }
+.ielts-full .track { list-style: none; display: flex; justify-content: center; margin: 0 0 26px; padding: 0; }
+.ielts-full .track li { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--ink-3); font-weight: 600; }
+.ielts-full .track li + li::before { content: ""; width: 44px; height: 2px; background: var(--line-strong); margin: 0 10px; }
+.ielts-full .track i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 0.75rem; border: 2px solid var(--line-strong); }
+.ielts-full .track div { display: contents; }
+.ielts-full .track b { font: inherit; }
+.ielts-full .track span { display: none; }   /* the status lines belong to the phone's vertical list */
+.ielts-full .track .done i { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.ielts-full .track .next { color: var(--ink); }
+.ielts-full .track .next i { border-color: var(--pen); color: var(--pen); }
+.ielts-full .between h2 { font: 600 1.75rem var(--serif); margin: 0 0 10px; }
+.ielts-full .between p { color: var(--ink-2); margin: 0 0 22px; }
+.ielts-full .full-results { width: min(44rem, calc(100% - 32px)); margin: 40px auto; }
+.full-results table { width: 100%; border-collapse: collapse; }
+.full-results td, .full-results th { padding: 14px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.full-results th { font-weight: 600; width: 7rem; }
+.full-results .num { font: 600 1.5rem var(--serif); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.full-results .num small { font: 500 0.875rem var(--sans); color: var(--ink-3); }
+.full-results .words { font-weight: 600; white-space: nowrap; line-height: 1.6; }
+.full-results .why { color: var(--ink-2); font-size: 0.875rem; }
+.full-results td:last-child { text-align: right; white-space: nowrap; }
+@media (max-width: 700px) {
+  .cell.full .score { font-size: 1.0625rem; }
+  .full-steps { grid-template-columns: minmax(0, 1fr); }
+  .full-results tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name action" "score action" "why why"; column-gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .full-results td, .full-results th { padding: 2px 0; border: 0; width: auto; }
+  .full-results th { grid-area: name; }
+  .full-results .num, .full-results .words { grid-area: score; }
+  .full-results .why { grid-area: why; }
+  .full-results td:last-child { grid-area: action; align-self: center; }
+}
+@media (max-width: 600px) {
+  .skills-grid > .cell.full { grid-column: 1 / -1 !important; margin-top: 10px; }
+}
+.ielts-listening .desk-passage p.hint { text-align: justify; text-justify: inter-word; hyphens: auto; }   /* the recording pane's notes, justified like the Reading passage */
+.full-steps li { align-content: start; text-wrap: pretty; }   /* each step's lines start at the top, so the three boxes line up */
+
+/* Phone fixes from the Codex audit and the phone screenshots (the user, 2026-11-22, lifting the phone freeze for them). */
+.speak-mask, .speak-text-block { touch-action: manipulation; }   /* a double-tap reveals the question; it must not zoom the page */
+@media (max-width: 400px) {
+  .speak-setting.wide { grid-template-columns: minmax(0, 1fr); gap: 6px; align-items: start; }   /* the voice and speed controls get the whole row (F3) */
+  .speak-setting.wide > :nth-child(2) { justify-self: stretch; }
+}
+.table-edges { position: relative; }
+.table-edges::before, .table-edges::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22px; pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 1; }
+.table-edges::before { left: 0; background: linear-gradient(to right, color-mix(in srgb, var(--ink) 22%, transparent), transparent); }
+.table-edges::after { right: 0; background: linear-gradient(to left, color-mix(in srgb, var(--ink) 22%, transparent), transparent); }
+.table-edges.more-left::before, .table-edges.more-right::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .table-edges::before, .table-edges::after { transition: none; } }
+@media (max-width: 640px) {
+  .ielts-reading .passage-tabs { top: -18px; gap: 4px; margin: -18px -20px 14px; padding: 10px 20px; border-radius: var(--radius) var(--radius) 0 0; }   /* the bar sits flush inside the card, not over its edge (the card has 18 and 20 px of padding) */
+  .ielts-reading .passage-tabs button { padding-inline: 6px; }
+  .ielts-reading .passage-tabs button small { display: none; }   /* the three passages fit a phone; the strip below shows the question ranges */
+  .ielts-full .between { width: 100%; box-sizing: border-box; margin: 32px 0; display: flex; flex-direction: column; align-items: center; }   /* the text wraps inside the screen */
+  /* On a phone only: the title and sentence first, then the three sections top to bottom as a list joined by a line, then the button (a computer keeps the horizontal steps above the title). */
+  .ielts-full .between h2 { order: 1; } .ielts-full .between p { order: 2; } .ielts-full .track { order: 3; } .ielts-full .between > .primary { order: 4; }
+  .ielts-full .between .next-info { display: none; }
+  .ielts-full .track { display: grid; gap: 0; width: min(22rem, 100%); margin: 4px auto 26px; text-align: left; }
+  .ielts-full .track li { position: relative; align-items: flex-start; gap: 14px; padding: 0 0 22px; font-weight: inherit; }
+  .ielts-full .track li + li::before { content: none; }
+  .ielts-full .track li:last-child { padding-bottom: 0; }
+  .ielts-full .track li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 2px; background: var(--line-strong); }
+  .ielts-full .track li.done:not(:last-child)::after { background: var(--ok); }
+  .ielts-full .track i { flex: none; width: 28px; height: 28px; font-size: 0.8125rem; font-weight: 700; }
+  .ielts-full .track div { display: grid; gap: 1px; padding-top: 2px; color: var(--ink-3); }
+  .ielts-full .track b { font-size: 1rem; font-weight: 700; }
+  .ielts-full .track span { display: block; font-size: 0.875rem; font-weight: 500; }
+  .ielts-full .track .done div { color: var(--ink-2); }
+  .ielts-full .track .next div { color: var(--ink); }
+  .full-results .words { white-space: normal; }
+  .full-results tr { grid-template-areas: "name action" "score score" "why why"; }   /* on a phone the score and the word counts take the whole row, the button sits beside the name */
+}
+
+@media (min-width: 821px) and (max-width: 1000px) {   /* beside the sidebar the five columns are about 90 px each: tighter cells, so "Test 1" fits its own */
+  .skills-grid { gap: 8px; }
+  .cell { padding: 10px 9px; }
+  .cell .score { font-size: 1.25rem; }
+  .cell.full .score { font-size: 1.125rem; }
+  .cell .detail { font-size: 0.75rem; }
+}
+
+/* The answer check: two columns at every width, the question's number and the answer you gave (the user, 2026-11-22). */
+.finish-grid.answers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.finish-grid.answers button { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.finish-grid.answers b { flex: none; min-width: 1.75ch; font-variant-numeric: tabular-nums; }
+.finish-grid.answers .given, .finish-grid.answers .none { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.finish-grid.answers .given { color: var(--pen-strong); font-weight: 600; }
+.finish-grid.answers .none { color: var(--ink-3); font-weight: 500; }
+.finish-grid.answers i { flex: none; font-style: normal; color: var(--ink-2); }
+
+
+/* Questions and answers are justified like the passage (the user, 2026-11-22): the instruction above a group, each statement and each answer choice. Tables, notes and gaps keep their own alignment. */
+.ielts-reading .desk-question :is(.instruction, .stmt-text p, .mcq legend, .choice .rich p) { text-align: justify; text-justify: inter-word; hyphens: auto; }
+
+/* Phone only (640 px and narrower; the audit of 2026-11-22). */
+@media (max-width: 640px) {
+  .ielts-listening .desk-passage { max-height: 52dvh; }   /* the whole-recording pane is tall enough to show its Start Recording button whole */
+  .timed-body { display: flex; flex-direction: column; align-items: center; justify-content: center; }   /* the clock ring comes first, so it is never below the fold under the cue card */
+  .timed-prep { display: contents; }
+  .timed-body .timed-ring { order: -1; }
+  .timed-body .speak-notes { width: 100%; }
+}
+
+/* Back 10 Seconds is a soft blue disc at every size, not the solid blue of Play (the user, 2026-11-22). */
+.speak-play.speak-back { color: var(--pen); background: var(--pen-tint); }
+.speak-play.speak-back:hover:not(:disabled) { background: var(--pen-tint); box-shadow: inset 0 0 0 1.5px var(--pen); }
+
+/* The Listening player in the recording pane (the user, 2026-11-22): the same rounded rectangle of two lines at every size (it was a one-line pill, which left the position bar a stub): play, back 10 seconds and the time on one, the position bar across the whole width below. */
+.ielts-listening .desk-passage .speak-player { display: grid; grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "play back time" "seek seek seek"; align-items: center; gap: 12px 10px; padding: 14px 18px 12px; border-radius: var(--radius); }
+.ielts-listening .desk-passage .speak-play { grid-area: play; width: 2.75rem; height: 2.75rem; }
+.ielts-listening .desk-passage .speak-back { grid-area: back; }
+.ielts-listening .desk-passage .speak-time { grid-area: time; justify-self: end; min-width: 0; font-size: 0.9375rem; }
+.ielts-listening .desk-passage .speak-seek { grid-area: seek; width: 100%; height: 1.25rem; }
+.ielts-listening .desk-passage .speak-seek::-webkit-slider-runnable-track { height: 8px; }
+.ielts-listening .desk-passage .speak-seek::-moz-range-track, .ielts-listening .desk-passage .speak-seek::-moz-range-progress { height: 8px; }
+.ielts-listening .desk-passage .speak-seek::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -5px; }
+.ielts-listening .desk-passage .speak-seek::-moz-range-thumb { width: 14px; height: 14px; }
+
+/* Save Recordings to This Mac (the Cards window and the Timed Test's Your Answers page; the user, 2026-11-24) */
+.save-recordings { display: grid; gap: 4px; justify-items: start; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.timed-answers + .save-recordings { width: min(46rem, 100%); border-top: 0; }
+.save-recordings .hint { margin: 0; }
+.save-recordings .hint:empty { display: none; }
+.save-recordings .error-text { color: var(--bad); }
+
+/* The transcript under a Speaking answer's replay (the user, 2026-11-24): each word is a button that plays the recording from there */
+.answer-transcript { display: grid; gap: 8px; justify-items: start; width: 100%; margin-top: 10px; text-align: left; }
+.answer-transcript .hint { margin: 0; }
+.answer-transcript .hint:empty { display: none; }
+.at-text { margin: 0; font-size: 1.0625rem; line-height: 1.9; text-align: left; hyphens: none; }
+.at-w { all: unset; display: inline; cursor: pointer; border-radius: 3px; font: inherit; color: var(--ink); }   /* no padding: a highlight grows with a shadow, so the spaces stay normal */
+.at-w:hover { background: var(--pen-tint); box-shadow: 0 0 0 2px var(--pen-tint); }
+.at-w.now { text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 3px; text-underline-offset: 4px; }   /* the word being said, as in the Listening review */
+.at-w:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.at-filler { background: var(--hi); box-shadow: 0 0 0 2px var(--hi); }
+.at-repeat { background: var(--bad-tint); color: var(--bad); box-shadow: 0 0 0 2px var(--bad-tint); }
+.at-unsure { border-bottom: 2px dotted var(--bad); }
+.at-pause { color: var(--ink-3); font-size: 0.875rem; }
+.answers-actions { justify-content: center; margin-top: 12px; }

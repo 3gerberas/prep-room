@@ -1,0 +1,19 @@
+{
+  "id": "ielts-sample",
+  "label": "Sample IELTS",
+  "answerKey": true,
+  "note": "A small book written for the sample library of Prep Room; not from any Cambridge book.",
+  "tests": [
+    {
+      "number": 1,
+      "reading": [
+        "The Quiet Life of Moss"
+      ],
+      "writing": [
+        "a bar chart of library visitors by season",
+        "whether towns still need public libraries"
+      ],
+      "speaking": "A useful object"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+# Copyrighted material: local only, never in git (books, their audio and question data).
+/content/
+/books/
+/temp/
+/archive/
+/downloads/
+/app/mockups/
+/tools/data/ielts-listening-marks.json
+/tools/data/ielts-listening-fixes.json
+/tools/data/ielts-ocr-fixes.json
+*.pdf
+*.doc
+*.docx
+*.epub
+*.mp3
+*.mp4
+*.m4a
+*.ogg
+*.wav
+*.webm
+*.flac
+!/app/tests/browser/fixtures/*.mp3
+
+# Working documents: local only (they describe the owner's setup and the books).
+/CLAUDE.md
+/AGENTS.md
+/PLAN.md
+/CHANGELOG.md
+/AUDIT-PLAYBOOK.md
+/AUDIT-HANDOFF.md
+/SCREENSHOT-GUIDE.md
+/docs/
+/.claude/
+
+# Tests and tools that quote the books: listed in .git/info/exclude (local only, never published).
+
+# Notes, audits and backups quote book questions: local only.
+history/
+
+# Personal: progress, pairing code, keys, recordings, secrets.
+.sync/
+.phone-cert/
+speaking-recordings/
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+.env
+.env.*
+*.sqlite
+*.db
+
+# Generated.
+node_modules/
+dist/
+.offline-workers/
+.npm-cache/
+test-results/
+playwright-report/
+.venv/
+.playwright-browsers/
+__pycache__/
+*.local
+.DS_Store

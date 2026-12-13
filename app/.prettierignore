@@ -1,0 +1,18 @@
+# Generated, installed or local-only.
+node_modules/
+dist/
+test-results/
+playwright-report/
+.npm-cache/
+.offline-workers/
+.sync/
+.phone-cert/
+
+# Not app source: design mockups, static assets, and data (JSON, including the lock file).
+mockups/
+public/
+*.json
+
+# Stylesheets keep their compact one-line rules: Prettier would put every declaration on
+# its own line and turn about 2,900 lines of CSS into about 12,500.
+*.css

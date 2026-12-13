@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-test/test-1/verbal-1/passage-1": {
+      "id": "sample-test/test-1/verbal-1/passage-1",
+      "content": {
+        "html": "<p>The town reservoir was built in 1950 to store winter rain for the dry summer months. Since then the town has doubled in size, and engineers now argue that the reservoir should be enlarged.</p>",
+        "text": "The town reservoir was built in 1950 to store winter rain for the dry summer months. Since then the town has doubled in size, and engineers now argue that the reservoir should be enlarged."
+      }
+    }
+  }
+}

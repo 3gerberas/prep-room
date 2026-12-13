@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-test/test-1": {
+      "id": "sample-test/test-1",
+      "title": "Sample Guide Practice Test 1",
+      "format": "fixed",
+      "sectionIds": [
+        "sample-test/test-1/verbal-1",
+        "sample-test/test-1/quant-1"
+      ],
+      "flow": [
+        {
+          "kind": "writing",
+          "promptId": "sample-test/test-1/writing-issue",
+          "durationSeconds": 1800
+        },
+        {
+          "kind": "writing",
+          "promptId": "sample-test/test-1/writing-argument",
+          "durationSeconds": 1800
+        },
+        {
+          "kind": "section",
+          "sectionId": "sample-test/test-1/verbal-1"
+        },
+        {
+          "kind": "section",
+          "sectionId": "sample-test/test-1/quant-1"
+        }
+      ],
+      "durationSeconds": 4320,
+      "sectionDurationSeconds": {
+        "sample-test/test-1/verbal-1": 360,
+        "sample-test/test-1/quant-1": 360
+      }
+    }
+  }
+}

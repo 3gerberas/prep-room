@@ -1,0 +1,347 @@
+/* Focus screen: top bar, scrolling question desk, sticky question strip. */
+.focus { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--paper); }
+/* The screen between two stages of a test: the same bare layout as the questions, with the menu hidden, and the content in a centred column. */
+.between-page { flex: 1; min-height: 0; overflow-y: auto; padding: 24px 20px calc(40px + var(--safe-bottom)); }
+.between-page > * { max-width: 46rem; margin-inline: auto; }
+@media (max-width: 640px) { .between-page { padding: 16px 16px calc(32px + var(--safe-bottom)); } }
+
+.focus-bar {
+  flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "exit title actions";
+  align-items: center; gap: 6px 16px; padding: 10px 20px; background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.focus-bar > .text-button { grid-area: exit; white-space: nowrap; }
+.focus-title { grid-area: title; min-width: 0; display: flex; align-items: baseline; gap: 4px 12px; overflow: hidden; }
+.focus-title strong, .focus-sub { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.focus-title strong { flex: 0 1 auto; font-size: 1rem; }
+.focus-sub { flex: 0 1 auto; color: var(--ink-2); font-size: 0.9375rem; }
+.focus-title .badge { flex: none; }
+.focus-actions { grid-area: actions; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px 14px; min-width: 0; }
+.focus-actions > * { flex: none; }
+.score { font-size: 0.9375rem; color: var(--ink-2); white-space: nowrap; }
+.score b { font-size: 1.125rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 1400px) { .focus-actions .score-note { display: none; } }   /* in review, keep the test name readable instead of cutting it short */
+
+.desk { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* The desk only holds focus so the arrow and number keys work after a click. It is not a control, so it never draws a ring. */
+.desk:focus-visible { outline: none; }
+.desk-main { flex: 1; min-height: 0; overflow-y: auto; display: block; padding: 32px 24px 40px; }
+.desk-main.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding: 0; overflow: hidden; }
+.desk-passage {
+  overflow-y: auto; padding: 32px 36px 40px; background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+/* A scrollable passage shows a ring when the keyboard brought focus to it, drawn inside the panel (outside it the panel's edge cut the ring to a bar). Clicking it and scrolling with the arrows shows no box. */
+.desk-passage:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.desk-passage[data-pointer]:focus-visible { outline: none; }
+.desk-passage p { overflow-wrap: anywhere; }   /* a pasted prompt with no spaces, such as a link, wraps */
+.desk-passage .rich + .rich { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+.desk-main.split .desk-question { overflow-y: auto; padding: 32px 36px 40px; }
+.desk-question { width: 100%; max-width: 46rem; margin: 0 auto; min-width: 0; }
+.desk-main.split .desk-question { max-width: none; margin: 0; }
+
+.desk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.desk-count { font-size: 0.9375rem; font-family: var(--sans); font-weight: 650; color: var(--ink-2); letter-spacing: 0; }
+.desk-type { display: block; font-size: 0.8125rem; color: var(--ink-3); font-weight: 400; text-transform: capitalize; margin-top: 2px; }
+
+button.mark { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 0.875rem; }
+button.mark::before { content: ""; width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--hi-edge); background: transparent; }
+button.mark[aria-pressed="true"] { background: var(--hi); border-color: var(--hi-edge); color: #1b2230; }
+button.mark[aria-pressed="true"]:hover:not(:disabled) { background: var(--hi); border-color: var(--hi-edge); }
+button.mark[aria-pressed="true"]::before { background: #1b2230; border-color: #1b2230; }
+
+.status { font-size: 0.8125rem; font-weight: 650; text-transform: capitalize; border-radius: 999px; padding: 4px 12px; background: var(--bad-tint); color: var(--bad); }
+.status.correct { background: var(--ok-tint); color: var(--ok); }
+
+/* Question content */
+.rich { font-family: var(--serif); font-size: 1.1875rem; line-height: 1.65; overflow-wrap: anywhere; }
+.rich p { margin: 0 0 0.9em; }
+.rich > span > p:first-child { margin-top: 0; }
+.rich img {
+  display: block; max-width: 100%; height: auto; box-sizing: border-box; margin: 18px auto; padding: 12px;
+  background: #fff; border: 2px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 1px 3px rgb(27 34 48 / 0.1);
+}
+/* Every figure sits in one frame as wide as the question. Drawings zoom to fill it and pictures grow to it as far as their own pixels allow (nothing taller than 24rem).
+   The drawing is nudged to the middle of the frame (see figureCenter.ts); the art box clips the empty edge of the drawing's box, never any marks. The frame is a button that opens the figure enlarged. */
+.rich .figure-frame { position: relative; display: block; box-sizing: border-box; width: 100%; margin: 18px 0; padding: 12px; text-align: center; background: #fff; border: 2px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 1px 3px rgb(27 34 48 / 0.1); cursor: zoom-in; }
+.rich .figure-art { display: block; overflow: hidden; }
+.rich .figure-art > img, .rich .figure-art > svg { display: block; box-sizing: content-box; max-width: 100%; height: auto; margin: 0 auto; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.rich .figure-frame.is-vector img { width: 100%; max-height: 24rem; object-fit: contain; }
+.rich .figure-art > svg { max-height: 24rem; }
+.rich .figure-frame.is-picture img { width: auto; max-height: 24rem; }
+.rich .figure-frame:not([data-placed]) .figure-art > * { opacity: 0; }
+.rich .figure-frame::after { content: "Enlarge"; position: absolute; top: -12px; right: 14px; padding: 2px 11px; font: 600 0.75rem/18px var(--sans); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; pointer-events: none; }
+.rich .figure-frame:hover { border-color: var(--pen); }
+.rich .figure-frame:hover::after { color: var(--pen-strong); border-color: var(--pen); }
+.rich .figure-frame:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 640px) { .rich .figure-frame { padding: 8px; } }
+
+/* The enlarged figure: a window over the page, full screen on a phone. */
+dialog.figure-zoom[open] { display: flex; flex-direction: column; --stage-h: calc(min(94dvh, 900px) - 62px - 24px); width: min(96vw, 1240px); max-width: none; height: min(94dvh, 900px); padding: 0; overflow: hidden; }
+.zoom-bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.zoom-bar button { min-width: 42px; min-height: 42px; padding: 6px 14px; font-size: 1.125rem; }
+.zoom-bar .zoom-level { min-width: 72px; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.zoom-bar .zoom-close { margin-left: auto; font-size: 1rem; }
+.zoom-stage { flex: 1; min-height: 0; display: flex; padding: 12px; overflow: auto; overscroll-behavior: contain; background: #fff; }
+.zoom-stage.can-pan { cursor: grab; }
+.zoom-stage:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.zoom-art { flex: none; margin: auto; overflow: hidden; width: calc(min(100%, var(--stage-h) * var(--aspect)) * var(--level)); }
+.zoom-art:not([data-placed]) > * { opacity: 0; }
+.zoom-art > img, .zoom-art > svg { display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; box-shadow: none; user-select: none; -webkit-user-drag: none; }
+@media (max-width: 640px) {
+  dialog.figure-zoom[open] { --stage-h: calc(100dvh - 62px - 24px - var(--safe-bottom)); width: 100vw; height: 100dvh; max-height: none; border-radius: 0; }
+  .zoom-stage { padding: 8px 8px calc(8px + var(--safe-bottom)); }
+}
+
+/* Inline math stays plain inline math: the browser puts it on the text baseline and nothing clips it. It must have no vertical padding, vertical margin or overflow:
+   iPhone Safari lifts a padded formula above the words around it (checked on an iPhone with a test page; Chromium does not show it).
+   Math on its own line is a scroll box (a long line can scroll on a phone) with a little room above and below, so italic f and g are not cut off and stacked lines do not touch. */
+.rich math { font-size: 1.1em; }
+.rich math[display="block"] { max-width: 100%; overflow-x: auto; padding-block: 0.5em; }
+.rich .math-scroll { display: block; max-width: 100%; overflow-x: auto; margin-block: -0.15em; }   /* the same breathing room as before, now on the box; WebKit scrolls here */
+.rich table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.9375rem; }
+.rich td, .rich th { border: 1px solid var(--line-strong); padding: 8px 10px; }
+.rich th { background: var(--paper); }
+.rich td, .rich th { overflow-wrap: break-word; }
+@media (max-width: 640px) { .rich td, .rich th { padding: 6px; font-size: 0.875rem; } }
+
+/* GRE Verbal, Quantitative and Writing (the user, 2026-11-22): passages, question text and essay prompts are justified and hyphenated, as the IELTS passages are. The quantity boxes keep their centring; figures, tables and the answer rows keep their own alignment. */
+.focus:not(.ielts-reading) .desk-passage p, .focus:not(.ielts-reading) .desk-question .rich p, .focus:not(.ielts-reading) .match-text { text-align: justify; text-justify: inter-word; hyphens: auto; }
+.focus:not(.ielts-reading) .desk-question .quantities p, .focus:not(.ielts-reading) .desk-question .quantities .rich p, .focus:not(.ielts-reading) .rich .figure-frame p { text-align: center; hyphens: manual; }
+.quantities { display: grid; grid-template-columns: 1fr 1fr; margin: 24px 0; border: 1.5px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.quantities > div { padding: 18px; text-align: center; }
+.quantities > div + div { border-left: 1.5px solid var(--line-strong); }
+.quantities h3 { font-size: 0.875rem; color: var(--ink-2); margin-bottom: 8px; }
+
+fieldset { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
+.book-reference { margin: 0 0 10px; }
+legend { padding: 0; margin-bottom: 12px; font-size: 0.9375rem; color: var(--ink-2); font-weight: 600; }
+
+.choice {
+  position: relative; display: flex; align-items: flex-start; gap: 14px;
+  margin: 10px 0; padding: 14px 16px; background: var(--surface);
+  border: 1.5px solid var(--line-strong); border-radius: var(--radius); cursor: pointer;
+}
+.choice:hover { border-color: var(--pen); }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choice .rich { font-size: 1.0625rem; line-height: 1.55; flex: 1; min-width: 0; }
+.choice .rich p { margin: 0; }
+.letter {
+  flex: none; width: 30px; height: 30px; display: grid; place-items: center;
+  border: 1.5px solid var(--line-strong); border-radius: 50%; background: var(--surface);
+  font: 650 0.8125rem var(--sans); color: var(--ink-2);
+}
+.choice:has(input[type="checkbox"]) .letter { border-radius: 7px; }
+.choice:not(:has(.letter))::before {
+  content: ""; flex: none; width: 20px; height: 20px; margin-top: 3px; box-sizing: border-box;
+  border: 1.5px solid var(--line-strong); border-radius: 50%; background: var(--surface);
+}
+.choice:has(input:checked) { border-color: var(--pen); background: var(--pen-tint); }
+.choice:has(input:checked) .letter { background: var(--pen); border-color: var(--pen); color: #fff; }
+.choice:not(:has(.letter)):has(input:checked)::before { border: 6px solid var(--pen); }
+.choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+fieldset:disabled .choice { cursor: default; }
+fieldset:disabled .choice:hover { border-color: var(--line-strong); }
+fieldset:disabled .choice:has(input:checked):hover { border-color: var(--pen); }
+fieldset:disabled .choice input { cursor: default; }
+
+.choice.is-key, .choice.is-key:has(input:checked) { border-color: var(--ok); background: var(--ok-tint); }
+.choice.is-key .letter, .choice.is-key:has(input:checked) .letter { background: var(--ok); border-color: var(--ok); color: #fff; }
+.choice.is-wrong, .choice.is-wrong:has(input:checked) { border-color: var(--bad); background: var(--bad-tint); }
+.choice.is-wrong .letter, .choice.is-wrong:has(input:checked) .letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+.choice.is-key:not(:has(.letter))::before { border-color: var(--ok); }
+.choice.is-wrong:not(:has(.letter))::before { border-color: var(--bad); }
+.choice-tag { flex: none; align-self: center; font: 650 0.8125rem var(--sans); color: var(--ink-2); }
+.is-key .choice-tag { color: var(--ok); }
+.is-wrong .choice-tag { color: var(--bad); }
+
+.blanks { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; }
+.blanks fieldset { margin: 0; }
+.numeric { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 14px; }
+.numeric label span { display: block; margin-bottom: 6px; font-size: 0.875rem; color: var(--ink-2); font-weight: 600; }
+.numeric input {
+  width: 150px; max-width: 100%; padding: 12px 14px; font: 1.25rem var(--serif);
+  background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm);
+}
+.numeric input:disabled { background: var(--paper); }
+.numeric .unit { padding-bottom: 8px; font-size: 1.0625rem; color: var(--ink-2); }
+.numeric small { width: 100%; color: var(--ink-3); font-size: 0.875rem; }
+.numeric > span[aria-hidden] { font-size: 1.5rem; padding-bottom: 8px; }
+
+.explanation { margin-top: 36px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.explanation h3 { font-size: 0.9375rem; color: var(--ink-2); margin: 20px 0 8px; }
+.explanation h3:first-child { margin-top: 0; }
+.explanation p { color: var(--ink-2); }
+.video-link {
+  display: inline-flex; align-items: baseline; gap: 10px; margin-top: 16px; padding: 10px 14px;
+  border: 1.5px solid var(--pen); border-radius: var(--radius-sm); font-weight: 650; text-decoration: none;
+}
+.video-link small { font-weight: 400; color: var(--ink-3); }
+
+/* Strip: Back, numbered positions, Next */
+.desk-strip {
+  flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px 16px;
+  padding: 10px 20px calc(36px + var(--safe-bottom)); background: var(--surface); border-top: 1px solid var(--line);
+}
+.strip-nums { grid-column: 2; list-style: none; margin: 0; padding: 2px 2px 4px; min-width: 0; display: flex; flex-wrap: nowrap; justify-content: safe center; gap: 6px; overflow-x: auto; scrollbar-width: thin; } /* one row however many questions: long sets scroll sideways and keep the current number in view */
+.strip-nums button { flex: none; }
+.strip-nums button {
+  position: relative; min-width: 38px; height: 38px; padding: 0 6px;
+  font-size: 0.9375rem; font-variant-numeric: tabular-nums; font-weight: 600; border-radius: 8px;
+  border-color: var(--line-strong);
+}
+.strip-nums button.answered { background: var(--pen-tint); border-color: var(--pen); color: var(--pen-strong); }
+.strip-nums button.marked { background: var(--hi); border-color: var(--hi-edge); color: #1b2230; }
+.strip-nums button.current { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.strip-nums button.correct { background: var(--ok-tint); border-color: var(--ok); color: var(--ok); }
+.strip-nums button.incorrect, .strip-nums button.incomplete, .strip-nums button.invalid { background: var(--bad-tint); border-color: var(--bad); color: var(--bad); }
+.strip-nums button.unanswered.review { border-style: dashed; }
+.strip-nums sup { position: absolute; right: 2px; top: 1px; font-size: 0.5rem; line-height: 1; }
+.strip-note { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 0.8125rem; color: var(--ink-3); }
+
+/* Half a screen (641 to 1000 px): the bar stays one row, with the actions at its right end. It drops the actions to a second row, still at the right, only when the title and the actions no longer fit side by side. */
+@media (min-width: 641px) and (max-width: 1000px) {
+  .focus-bar { display: flex; flex-wrap: wrap; }
+  .focus-bar > .text-button { flex: none; }
+  .focus-title { flex: 1 1 auto; }   /* its natural width: the actions wrap to their own row before the title is ever cut short */
+  .focus-actions { flex: none; max-width: 100%; margin-left: auto; }
+  .focus-sub { display: none; }   /* the section name is the first thing to go, so the test name, its badge and the buttons share one row */
+}
+@media (max-width: 1000px) {
+  .desk-main.split { display: block; overflow-y: auto; padding: 20px 16px 32px; }
+  .desk-passage { max-height: 40dvh; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 20px; }
+  .desk-main.split .desk-question { padding: 0; overflow: visible; max-width: 46rem; margin: 0 auto; }
+}
+
+@media (max-width: 640px) {
+  .focus-bar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "exit title" "actions actions"; }   /* a review's score and filters (`.stack`) keep a second row */
+  .focus-actions { justify-content: flex-start; }
+  .focus-actions > .primary { margin-left: auto; }
+  /* Every test screen's top bar is one row on a phone (the user, 2026-11-22): Exit, the test name, the clock, the calculator icon and Submit. The name loses "Cambridge " and is cut with an ellipsis before anything wraps. */
+  .focus-bar:not(.stack) { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "exit title actions"; gap: 0 8px; }
+  .focus-bar:not(.stack) .focus-actions { flex-wrap: nowrap; justify-content: flex-end; gap: 6px; }
+  .focus-bar:not(.stack) .focus-actions > .primary { margin-left: 0; }
+  .focus-bar:not(.stack) .focus-title strong { font-size: 0.875rem; }
+  .focus-bar:not(.stack) .brand-long { display: none; }
+  .focus-bar:not(.stack) .focus-actions .clock { padding: 3px 9px; }
+  .focus-bar:not(.stack) .focus-actions .clock strong { font-size: 0.9375rem; }   /* the clock pill is slim, so the name keeps room */
+
+  .suggest { flex-wrap: wrap; padding: 8px 12px; }
+  .suggest button { margin-left: auto; }
+  .focus-bar { padding: 8px 12px; }
+  .focus-sub, .focus-title .badge, .focus-actions .score-note { display: none; }
+  .focus-actions { gap: 6px 10px; }
+  .focus-actions button { padding: 7px 12px; font-size: 0.875rem; }
+  .focus-bar:not(.stack) .focus-actions button:not(.calc-toggle) { padding: 6px 9px; font-size: 0.8125rem; white-space: nowrap; }
+  /* Touch targets: every control the thumb uses on a phone is at least 42 px tall. */
+  .focus-bar > .text-button, .focus-actions button, button.mark, .desk-strip > button, .suggest button, .match-blank { min-height: 42px; }
+  .strip-nums button { min-width: 42px; height: 42px; }
+  .desk-main { padding: 20px 16px 28px; }
+  .rich { font-size: 1.0625rem; }
+  .choice { padding: 12px; gap: 12px; }
+  .desk-strip { grid-template-columns: 1fr 1fr; padding: 8px 12px calc(8px + var(--safe-bottom)); }
+  .strip-nums { grid-column: 1 / -1; grid-row: 1; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 2px 2px 6px; }
+  .strip-nums button { flex: none; }
+  .desk-strip > button:first-child { grid-row: 2; }
+  .desk-strip > button:last-of-type { grid-row: 2; }
+  .strip-note { display: none; }
+  .quantities { grid-template-columns: 1fr; }
+  .quantities > div + div { border-left: 0; border-top: 1.5px solid var(--line-strong); }
+}
+
+.suggest { flex: none; display: flex; align-items: center; gap: 6px 16px; padding: 8px 20px; background: var(--pen-tint); border-bottom: 1px solid var(--line); }
+.suggest p { flex: 1 1 14rem; min-width: 0; margin: 0; font-size: 0.9375rem; line-height: 1.35; }
+.suggest button { flex: none; padding: 7px 14px; }
+
+.from { margin: 28px 0 -20px; color: var(--ink-3); font-size: 0.875rem; }
+.from strong { color: var(--ink-2); }
+
+/* Short windows: give the question the room. */
+@media (max-height: 640px) {
+  .suggest { padding-top: 5px; padding-bottom: 5px; }
+  .suggest p span { display: none; }
+  .strip-nums { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 2px; }
+  .focus-bar { padding-top: 6px; padding-bottom: 6px; gap: 4px 12px; }
+  .focus-actions button { padding-top: 5px; padding-bottom: 5px; }
+  .field.compact .toggle button { padding-top: 3px; padding-bottom: 3px; }
+  .desk-strip { padding-top: 6px; padding-bottom: calc(6px + var(--safe-bottom)); gap: 4px 12px; }
+  .strip-note { display: none; }
+  .desk-main, .desk-main.split { padding-top: 16px; padding-bottom: 20px; }
+  .desk-passage, .desk-main.split .desk-question { padding-top: 16px; padding-bottom: 20px; }
+}
+
+/* Every touch screen keeps 42 px controls in the top bar and the number strip, in portrait and in landscape. */
+@media (pointer: coarse) {
+  .focus-bar > .text-button, .focus-actions button, button.mark, .desk-strip > button, .suggest button, .match-blank, .calc-bar button { min-height: 42px; }
+  .strip-nums button { min-width: 42px; height: 42px; }
+}
+
+/* A short window with a mouse can have smaller number buttons; a touch screen keeps 42 px even when it is short. */
+@media (max-height: 640px) and (pointer: fine) {
+  .strip-nums button, .desk-strip > button { min-height: 34px; height: 34px; padding-top: 0; padding-bottom: 0; }
+}
+
+/* Practice tools: the keyword underline and the user's highlight. The source's own <mark> is only a pointer, so it stays plain. */
+.painted { display: contents; }
+.rich mark:not(.user-hl) { background: none; color: inherit; }
+.rich .kw { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.rich .user-hl { background: var(--hi); color: var(--ink); border-radius: 2px; padding: 0.04em 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Printed line numbers of a book passage: small, raised, not selectable, and not part of the highlight or underline text. */
+.rich .line-no { font-family: var(--sans); font-size: 0.6875rem; color: var(--ink-3); vertical-align: super; margin: 0 0.2em; user-select: none; -webkit-user-select: none; }
+
+.rich img.book-capture { padding: 0; border: 0; border-radius: 0; box-shadow: none; margin: 12px 0; }
+
+/* Match-each-item questions: the word goes into the sentence itself. */
+/* The prompt above already says this; the legend stays for screen readers. */
+.matching legend { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.word-bank { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 10px 0 6px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.word-bank li { padding: 2px 11px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 0.9375rem; color: var(--ink); background: var(--paper); }
+.word-bank li.used { color: var(--ink-3); background: transparent; border-color: var(--line); text-decoration: line-through; }
+.match-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.match-row { padding: 6px 0 8px; border-top: 1px solid var(--line); }
+.match-row:first-child { border-top: 0; }
+.match-text { margin: 0; font: 1.125rem/2.3 var(--serif); }
+.match-term { display: inline-block; min-width: 9rem; margin-right: 12px; font-weight: 600; }
+.match-blank {
+  position: relative; display: inline-block; min-width: 8.75rem; max-width: 100%; min-height: 2.25rem; margin: 0; padding: 0.1em 2.1em 0.15em 0.6em; text-align: left;
+  font: 650 1rem var(--sans); color: var(--ink-3); background: var(--surface); border: 0; border-bottom: 2px dashed var(--ink-3); border-radius: 0; cursor: pointer; vertical-align: baseline;
+}
+.match-blank::after { content: ''; position: absolute; right: 13px; top: 50%; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); transition: transform 0.12s; }
+.match-blank[aria-expanded="true"]::after { transform: translateY(-20%) rotate(225deg); }
+.match-blank:hover:not(:disabled) { border-bottom-color: var(--pen); }
+.match-blank:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.match-blank.filled { color: var(--pen-strong); background: var(--pen-tint); border-bottom: 2px solid var(--pen); }
+.match-row.is-key .match-blank { color: var(--ok); background: var(--ok-tint); border-bottom-color: var(--ok); }
+.match-row.is-wrong .match-blank { color: var(--bad); background: var(--bad-tint); border-bottom-color: var(--bad); }
+fieldset:disabled .match-blank { opacity: 1; cursor: default; padding-right: 0.6em; }
+fieldset:disabled .match-blank::after { display: none; }
+
+/* The open list hangs from its button as one shape: same edges, no gap, one hairline all round. */
+.match-pick { position: relative; display: inline-flex; margin: 0 0.1em; }
+.match-pick.open .match-blank { border-bottom: 2px solid var(--pen); box-shadow: -1px 0 0 var(--line-strong), 1px 0 0 var(--line-strong), 0 -1px 0 var(--line-strong); }
+.match-pick.open.up .match-blank { box-shadow: -1px 0 0 var(--line-strong), 1px 0 0 var(--line-strong); }
+.match-menu {
+  position: absolute; z-index: 30; left: 0; top: 100%; min-width: 100%; width: max-content; max-width: min(18rem, 86vw); max-height: min(17rem, 50vh); overflow-y: auto; outline: 0;
+  font: 600 0.9375rem var(--sans); background: var(--surface); border: 0;
+  box-shadow: -1px 0 0 var(--line-strong), 1px 0 0 var(--line-strong), 0 1px 0 var(--line-strong), var(--shadow-lift);
+}
+.match-menu.up { top: auto; bottom: 100%; border-bottom: 1px solid var(--line-strong); box-shadow: -1px 0 0 var(--line-strong), 1px 0 0 var(--line-strong), 0 -1px 0 var(--line-strong), var(--shadow-lift); }
+.match-option { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; padding: 0 14px; font-family: var(--sans); color: var(--ink); border-bottom: 1px solid var(--line); cursor: pointer; }
+.match-option:last-child { border-bottom: 0; }
+.match-option.active { background: var(--paper); }
+.match-option.selected { color: var(--pen-strong); background: var(--pen-tint); }
+.match-option.taken { color: var(--ink-3); font-weight: 500; }
+.match-option.clear { color: var(--ink-2); border-top: 1px solid var(--line-strong); }
+/* Synonym pairs: each word with its dropdown beside it, in two columns on a computer. */
+.match-list.pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 32px; }
+.pairs .match-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 9px 0; border-top: 0; }
+.pairs .match-term { flex: 0 1 9.5rem; min-width: 0; margin: 0; }
+.pairs .match-answer { flex: 1 0 100%; margin: 0; }
+.match-answer { margin: 0 0 2px; font-size: 0.9375rem; font-weight: 600; }
+.match-answer.is-key { color: var(--ok); }
+.match-answer.is-wrong { color: var(--bad); }
+@media (max-width: 640px) { .pairs .match-term { display: inline-block; margin: 0; } .match-text { font-size: 1.0625rem; line-height: 2.4; } .match-blank { min-width: 7.5rem; min-height: 42px; } .word-bank { gap: 5px 6px; padding: 10px 12px; } .word-bank li { padding: 1px 9px; font-size: 0.875rem; } }
+
+.focus-actions .calc-toggle, .calc-toggle { display: inline-grid; place-items: center; width: 42px; height: 42px; padding: 0; line-height: 0; }   /* the calculator is an icon, not the words "Calculator +"; no padding of the bar's other buttons, so the icon sits exactly in the middle */
+.calc-toggle svg { display: block; width: 26px; height: 26px; }
+.calc-toggle[aria-expanded="true"] { background: var(--pen-tint); border-color: var(--pen); color: var(--pen-strong); }

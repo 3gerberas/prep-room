@@ -1,0 +1,291 @@
+.library h1 { margin-bottom: 8px; }
+
+
+.setup-card { display: grid; gap: 18px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.setup-card > .field, .setup-card .field { align-content: start; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.tiles.few { grid-template-columns: repeat(auto-fill, minmax(170px, 230px)); }
+.test-sets { display: grid; gap: 14px; }
+.test-set { display: grid; gap: 6px; }
+.test-set-name { font-size: 0.875rem; font-weight: 600; color: var(--ink-2); }
+.tile { display: flex; flex-direction: column; gap: 5px; text-align: left; padding: 13px 14px; border: 1.5px solid var(--line-strong); border-left-width: 5px; border-radius: var(--radius-sm); font-weight: 400; }
+.tile strong { display: flex; align-items: center; gap: 8px; font-size: 1rem; }
+.tile-count { font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.tile-note { font-size: 0.8125rem; color: var(--ink-2); }
+.meter { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--pen); border-radius: 3px; }
+.tile[aria-pressed="true"] { background: var(--pen-tint); border-color: var(--pen); box-shadow: 0 0 0 1px var(--pen); }
+.tile.tier-easy { border-left-color: var(--tier-easy); }
+.tile.tier-medium { border-left-color: var(--tier-medium); }
+.tile.tier-hard { border-left-color: var(--tier-hard); }
+.tile.tier-mixed { border-left-color: var(--ink); }
+.tile.tier-unrated { border-left-color: var(--line-strong); border-style: dashed; border-left-style: solid; }
+.ramp { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.ramp i { display: block; width: 5px; background: var(--ink-3); border-radius: 1px; }
+.ramp i:nth-child(1) { height: 6px; } .ramp i:nth-child(2) { height: 10px; } .ramp i:nth-child(3) { height: 14px; }
+.tile[aria-pressed="true"] .ramp i { background: var(--pen); }
+
+/* Random Mix setup: one thin difficulty row, short notes, and (on a computer) each label beside its row. */
+.tier-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tier-chip { display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; border-left-width: 5px; border-radius: 8px; font-size: 0.9375rem; font-weight: 500; }
+.tier-chip .chip-count { font-weight: 400; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tier-chip .chip-count::before { content: "· "; }
+.tier-chip[aria-pressed="true"] { background: var(--pen-tint); border-color: var(--pen); box-shadow: 0 0 0 1px var(--pen); font-weight: 650; }
+.tier-chip.tier-easy { border-left-color: var(--tier-easy); }
+.tier-chip.tier-medium { border-left-color: var(--tier-medium); }
+.tier-chip.tier-hard { border-left-color: var(--tier-hard); }
+.tier-chip.tier-mixed { border-left-color: var(--ink); }
+.tier-chip.tier-unrated { border-left-color: var(--line-strong); border-top-style: dashed; border-right-style: dashed; border-bottom-style: dashed; }
+.tier-chip.tier-unrated[aria-pressed="true"] { border-left-color: var(--pen); }
+.tier-chip[aria-pressed="true"] .ramp i { background: var(--pen); }
+.note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin-top: 4px; }
+.note .hint { margin: 0; font-size: 0.875rem; }
+.note .more { padding: 2px 6px; font-size: 0.875rem; color: var(--pen); text-decoration: underline; text-underline-offset: 0.2em; }
+@media (min-width: 900px) {
+  .setup-card .field { grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 12px; }
+  .setup-card .field > .field-label { padding-top: 9px; }
+  .setup-card .field > :not(.field-label) { grid-column: 2; }
+}
+.count-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.custom-count { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 0.9375rem; }
+.custom-count input, .pace-card input, .own-prompt textarea { padding: 9px 12px; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); }
+.custom-count input { width: 9.5rem; }
+.check { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 0.9375rem; color: var(--ink); }
+.check input { width: 18px; height: 18px; accent-color: var(--pen); }
+.check em { font-style: normal; color: var(--ink-2); }
+.check.off { margin: 0; color: var(--ink-3); }
+
+.pace-card { padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.pace-card p { margin: 0; color: var(--ink-2); font-size: 0.9375rem; }
+.pace-card .pace-minutes { color: var(--ink); margin-bottom: 4px; }
+.pace-card .pace-minutes b { font: 700 1.75rem var(--serif); margin-right: 4px; }
+.pace-card label { display: grid; gap: 6px; max-width: 14rem; font-weight: 600; color: var(--ink-2); font-size: 0.9375rem; margin-bottom: 8px; }
+
+.prompt-preview { margin-top: 12px; max-height: 18rem; overflow-y: auto; padding: 14px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.prompt-preview .rich { font-size: 1.0625rem; }
+.own-prompt { display: grid; gap: 6px; margin-top: 12px; font-weight: 600; color: var(--ink-2); font-size: 0.9375rem; }
+.own-prompt textarea { font-family: var(--serif); font-size: 1.0625rem; resize: vertical; }
+.feedback-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 16px 18px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius-sm); }
+.feedback-row p { margin: 6px 0 0; color: var(--ink-2); font-size: 0.9375rem; max-width: 42rem; }
+
+.original { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 24px; }
+
+@media (max-width: 640px) {
+  .setup-card, .original { padding-left: 16px; padding-right: 16px; }
+  .setup-card { padding-top: 18px; padding-bottom: 18px; }
+  .feedback-row { flex-direction: column; }
+}
+
+/* The left edge says how far along a test is; blue is kept for "chosen", so a test in progress never looks chosen (amber, green, grey). */
+.test-tile.open { border-left-color: var(--hi-edge); }
+.test-tile.done { border-left-color: var(--ok); }
+.test-tile.new { border-left-color: var(--line-strong); }
+.test-tile.new[aria-pressed="true"] { border-left-color: var(--pen); }
+.test-tile.open:hover:not(:disabled) { border-left-color: var(--hi-edge); }   /* the shared button hover would turn every edge blue */
+.test-tile.done:hover:not(:disabled) { border-left-color: var(--ok); }
+.test-tile.new:hover:not(:disabled):not([aria-pressed="true"]) { border-left-color: var(--line-strong); }
+/* A tile you only point at is greyer than the chosen one (the shared button hover is the same blue as "chosen"); the edge colour stays. */
+.tile:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--paper); border-top-color: var(--ink-3); border-right-color: var(--ink-3); border-bottom-color: var(--ink-3); }
+.seeded { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 18px; background: var(--pen-tint); border: 1.5px solid var(--pen); border-radius: var(--radius-sm); }
+.seeded p { margin: 2px 0 0; color: var(--ink-2); font-size: 0.9375rem; }
+.exam-setup .test-set .tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }   /* the same column width in every set (three across on a computer), so a set of two leaves room at its end instead of stretching its tiles */
+.exam-setup > .field, .exam-setup > .start-bar, .exam-setup > .seeded { flex: 1 1 100%; min-width: 0; }   /* min-width: the bar must not grow past the card because of its single-line text */
+
+/* Page rhythm: every block in the library sits one step apart, so nothing touches. */
+.library { display: flex; flex-direction: column; gap: 24px; }
+.library > .page-top { margin: 0 0 -16px; }
+.library > .continue { margin: -8px 0 0; padding: 14px 18px; }
+.library > .lede, .library > h2 { margin: 0; }
+.library > .lede { max-width: 42rem; }
+.library .page-heading { margin-top: 12px; }
+.library .section-title { font-size: 1.25rem; }
+.library .field-label + .toggle { margin-top: 0; }
+
+/* Chapters and quizzes: a grid of cards, one action each. */
+.book { display: grid; gap: 14px; }
+.book-head { display: grid; }
+.book-head h2 { margin: 0; font-size: 1.25rem; }
+.book-head { gap: 8px; }
+.book-head p { margin: 0; max-width: 42rem; color: var(--ink-2); }
+.full-test-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.original > .full-test-link { margin-bottom: 14px; justify-content: space-between; align-items: flex-end; }
+.original > .test-sets { margin-bottom: 18px; }
+/* On a computer the board's Start bar keeps its buttons on the right of its text whatever the title's length: the text column wraps inside itself instead of pushing the buttons to a row of their own. Three buttons that cannot fit still wrap, and stay on the right. */
+@media (min-width: 901px) {
+  .original .start-bar > div:first-child { flex: 1 1 7rem; min-width: 0; }
+  .original .start-bar > .start-actions { margin-left: auto; justify-content: flex-end; }
+  .original .start-bar > div:first-child > strong { text-wrap: balance; }
+}
+/* The tests of a set sit in three equal columns at every width (the user, 2026-11-23): GregMat's three fill the row, a set of two leaves the third column empty, so every button is one width and lines up with the row above or below. A name that does not fit a narrow column wraps inside its button. */
+.test-set > .test-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+/* A test is an IELTS grid cell (`.cell` in ielts.css: dashed and grey when not started, blue when in progress, a green edge when done), lower, its name in the serif. */
+.cell.test-cell { min-height: 64px; padding: 9px 12px; }
+.cell.test-cell .score { font-size: 1.1875rem; line-height: 1.2; white-space: normal; text-wrap: balance; }   /* the general .score keeps one line; a narrow cell wraps "Practice Test 1" */
+.cell.test-cell .state { font-size: 0.875rem; }
+@media (max-width: 640px) { .cell.test-cell { padding: 8px 9px; } .cell.test-cell .score { font-size: 1.0625rem; } .cell.test-cell .state { font-size: 0.8125rem; } }
+@media (max-width: 360px) { .cell.test-cell { padding: 7px 6px; } .cell.test-cell .score { font-size: 0.9375rem; } .cell.test-cell .state { font-size: 0.75rem; } }
+.chapters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 8px; }
+.chapter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px 10px 14px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--line-strong); border-radius: var(--radius-sm); }
+.chapter.open { border-left-color: var(--pen); }
+.chapter.done { border-left-color: var(--ok); }
+.chapter p { margin: 1px 0 0; color: var(--ink-2); font-size: 0.875rem; }
+.chapter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 0 1 auto; max-width: 100%; }   /* the buttons may wrap, or they push a narrow screen sideways */
+.chapter-actions button { text-align: center; padding: 6px 14px; min-height: 36px; }
+@media (pointer: coarse) { .chapter-actions button { min-height: 42px; } }
+
+.next-up { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; background: var(--pen-tint); border: 1.5px solid var(--pen); border-radius: var(--radius); }
+.next-up strong { display: block; font-size: 1.0625rem; }
+.next-up p { margin: 2px 0 0; color: var(--ink-2); font-size: 0.875rem; }
+.family { margin: 8px 0 8px; font-size: 1rem; color: var(--ink-2); }
+.about > summary { cursor: pointer; width: fit-content; color: var(--pen-strong); font-size: 0.9375rem; }
+.about > p { margin-top: 6px; }
+/* Phone: one column of sets, comfortable tap targets, the Select button under the filters. */
+@media (max-width: 640px) {
+  .chapters { grid-template-columns: minmax(0, 1fr); }
+  .chapter-actions button { min-height: 42px; }
+  .full-test-link button { min-height: 42px; }
+  .toggle button { min-height: 42px; min-width: 42px; }
+  .mode-switch button { min-height: 42px; }
+  .note .more { min-height: 42px; }
+  .tier-chip { min-height: 42px; }
+  .tabs button { min-height: 42px; }
+  .select-toggle { margin-left: 0; }
+}
+
+/* The page shell: the source choice across the top, then one working area at full width. */
+.lib-body { display: flex; flex-direction: column; gap: 20px; }
+.lib-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.lib-main > .original { margin: 0; padding: 20px 24px 24px; }
+
+.source-nav { display: grid; gap: 10px; }
+.kind-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; border-bottom: 1.5px solid var(--line); }   /* the kinds, then Pick a Set / Random Mix at the row's end */
+.kind-tabs { display: flex; gap: 20px; align-self: flex-end; white-space: nowrap; }   /* the three kinds never wrap; when the switch has no room beside them it drops under them */
+.kind-tabs button { padding: 8px 2px 10px; margin-bottom: -1.5px; border: none; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; font-size: 1.0625rem; font-weight: 600; color: var(--ink-2); }
+.kind-tabs button:hover:not(:disabled):not([aria-pressed="true"]) { color: var(--ink); background: transparent; }
+.kind-tabs button[aria-pressed="true"] { border-bottom-color: var(--pen); color: var(--pen-strong); background: transparent; }
+.source-nav .source-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.source-nav .source-note { display: flex; align-items: center; height: 36px; margin: 0; color: var(--ink-3); font-size: 0.9375rem; }   /* as tall as the row of source buttons it stands for, which are set at 36 px too: from their padding, WebKit on a Retina screen drew the 1.5 px border whole and made them 37 */
+.source-nav .source-list button { height: 36px; padding: 0 14px; border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); font-weight: 500; }
+.source-nav .source-list button[aria-pressed="true"] { background: var(--pen-tint); border-color: var(--pen); color: var(--pen-strong); font-weight: 650; }
+
+.lib-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; }
+.lib-bar.with-tabs { border-bottom: 1.5px solid var(--line); }
+.kind-row .mode-switch { margin-bottom: 6px; }   /* Pick a Set / Random Mix: always at the end of the kinds' row */
+.lib-body > .mode-switch { display: grid; width: 100%; box-sizing: border-box; align-self: stretch; }   /* under the phone's source button: as wide as it is, the two halves equal (the user, 2026-11-22) */
+.lib-body > .mode-switch button { min-height: 44px; font-size: 1rem; text-align: center; }
+.lib-bar.with-tabs { container-type: inline-size; }   /* the tabs show as much as their row has room for */
+.area-tabs { display: flex; gap: 6px; }
+.area-tabs button { display: flex; align-items: baseline; gap: 10px; padding: 10px 16px 11px; margin-bottom: -1.5px; border: none; border-bottom: 3px solid transparent; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: transparent; font-weight: 400; }
+.area-tabs strong { font: 650 1.125rem var(--serif); letter-spacing: -0.01em; }
+.area-tabs span { color: var(--ink-3); font-size: 0.875rem; }
+.area-tabs button { flex: none; flex-wrap: wrap; align-content: center; min-width: 0; height: 3rem; box-sizing: border-box; white-space: nowrap; }   /* one line of one height at every width */
+@container (max-width: 899px) { .area-tabs em { display: none; } }   /* the answered count only with the row's full width */
+@container (max-width: 639px) { .area-tabs span { display: none; } .area-tabs { width: 100%; gap: 4px; } .area-tabs button { flex: 1 1 0; justify-content: center; padding: 0 8px; } }   /* a narrow row: the names alone, in equal thirds across the row */
+@container (max-width: 399px) { .area-tabs strong { font-size: 0.9375rem; } .area-tabs button { padding: 0 4px; } }   /* a phone: "Quantitative" still fits its third */
+.area-tabs button[aria-pressed="true"] { border-bottom-color: var(--pen); background: var(--pen-tint); }
+.area-tabs button[aria-pressed="true"] strong { color: var(--pen-strong); }
+
+.mode-switch { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; gap: 3px; background: var(--line); border-radius: var(--radius); }   /* both halves one width */
+.mode-switch.off { opacity: 0.62; }   /* where it does not apply it stays, dimmed */
+.mode-switch.off button { cursor: not-allowed; box-shadow: none; }
+.mode-switch.off button[aria-pressed="true"] { background: var(--surface); }
+.mode-switch button { padding: 7px 12px; font-size: 0.9375rem; border: none; border-radius: var(--radius-sm); background: transparent; font-weight: 600; color: var(--ink-2); }
+.mode-switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+
+@media (max-width: 820px) {
+  .lib-body { gap: 16px; }
+  /* Like the Study page's contents box (the user, 2026-12-06): "Source" small above the choice, the same arrow, the same rounded box. */
+  .source-pick { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .source-pick[open] { border-radius: 14px 14px 0 0; }
+  .source-pick > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 14px; cursor: pointer;   /* its text on the list's text, its arrow over the list's tick (the user, 2026-12-06) */ list-style: none; }
+  .source-pick .pick-text { display: grid; min-width: 0; text-align: left; }
+  .source-pick .pick-text .field-label { margin: 0; color: var(--ink-3); font-size: 0.8125rem; font-weight: 500; }
+  .source-pick .pick-text strong { font-size: 1.0625rem; }
+  .source-pick > summary svg { flex: none; width: 20px; height: 20px; color: var(--ink-3); transition: transform 0.15s ease; }
+  .source-pick[open] > summary svg { transform: rotate(180deg); }
+  .source-pick > summary::-webkit-details-marker { display: none; }
+  /* The list opens over the page as a flat sheet: square rows, hairlines between them, an accent bar on the chosen one. */
+  .source-pick .source-list { position: absolute; z-index: 20; left: -1px; right: -1px; top: 100%; display: block; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 0 0 14px 14px; box-shadow: var(--shadow-lift); overflow: hidden; }
+  .source-pick .source-list button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; text-align: left; font-weight: 500; color: var(--ink); }
+  .source-pick .source-list button:last-child { border-bottom: 0; }
+  .source-pick .source-list button[aria-pressed="true"] { background: var(--pen-tint); color: var(--pen-strong); font-weight: 650; }
+  .source-pick .source-list button[aria-pressed="true"]::after { content: ""; flex: none; width: 6px; height: 11px; border: solid var(--pen); border-width: 0 2px 2px 0; transform: rotate(45deg); margin-right: 6px; }
+  .lib-bar { flex-direction: column; align-items: stretch; }
+  .see-all { min-height: 42px; }
+  .lib-main > .original { padding: 16px; }
+  /* The Start bar: one slim row across the whole screen, pinned above the tab bar like the bar below it. */
+  .library.has-bar, .ielts-hub { padding-bottom: calc(var(--start-bar-room) + 1rem); }   /* the last row clears the pinned bar (the GRE and IELTS pages), with a little air */
+  .setup-card .start-bar, .original .start-bar { position: fixed; z-index: 4; left: 0; right: 0; bottom: calc(var(--tabbar-h) + var(--safe-bottom)); margin: 0; gap: 6px 12px; flex-wrap: wrap; padding: 8px max(16px, var(--safe-right)) 8px max(16px, var(--safe-left)); border-radius: 0; box-shadow: 0 -6px 16px rgb(27 34 48 / 0.16); }
+  .start-bar > div:first-child { flex: 1 1 8rem; min-width: 0; }
+  .start-bar strong, .start-bar p { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .start-bar strong { font-size: 0.9375rem; }
+  .start-bar p { margin: 0; font-size: 0.8125rem; }
+  /* The Full Tests card scrolls with the page, so its summary wraps and the duration is never cut off; only the pinned bars stay on one line. */
+  .exam-setup .start-bar strong, .exam-setup .start-bar p { overflow: visible; white-space: normal; text-overflow: clip; }
+  .start-bar button { min-height: 42px; padding: 6px 12px; }
+  .start-bar .start-actions { gap: 6px; justify-content: flex-end; }
+  .start-bar .start-actions, .start-bar .start-actions button { width: auto; }
+  /* Two buttons share the whole row, from the left edge of the text to the right edge, instead of leaving a gap or stacking on a narrow phone. */
+  .start-bar.two-up .start-actions { flex: 1 1 100%; }
+  .start-bar.two-up .start-actions > button { flex: 1 1 0; min-width: 0; padding-inline: 6px; font-size: 0.9375rem; }
+  /* With two buttons the bar has a row of its own for its text: the title and its detail share one line ("Test 1 · Quantitative 1  25 questions · untimed"), and the detail gives way first when the line is too long. With one button the text sits beside it, where two short lines fit better. */
+  .start-bar.two-up > div:first-child { display: flex; align-items: baseline; gap: 10px; }
+  .start-bar.two-up > div:first-child > strong { flex: 0 1 auto; min-width: 0; }
+  .start-bar.two-up > div:first-child > p { flex: 0 1000 auto; min-width: 6rem; }
+  /* The resume card: compact, with its text on the same line as the text inside the board card below it, and the button across the card. */
+  .library > .continue { gap: 10px; padding: 12px 14px 12px 13px; border-left-width: 4px; }
+  .library > .continue h2 { margin: 0; font-size: 1rem; line-height: 1.3; text-wrap: balance; }
+  .library > .continue p { margin: 2px 0 0; font-size: 0.8125rem; }
+  .library > .continue > button { width: 100%; }
+}
+
+/* Writing tab: the prompts, a place to paste your own, and your saved essays. Rows follow the session rows. */
+/* The panel is a grid with its own gap, so a margin on a child adds to it: children carry none, and the gap alone sets the rhythm.
+   8 px inside a group (heading and its text, label and its list), 24 px between groups. */
+.writing-panel { display: grid; gap: 8px; }
+.writing-panel > .page-heading, .writing-panel > .hint, .writing-panel .own-prompt { margin: 0; }
+.writing-panel h3.family { margin: 16px 0 0; }
+.writing-panel > .hint { max-width: 46rem; }
+.prompt-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.prompt-row { display: flex; align-items: center; gap: 16px; padding: 14px 20px; }
+.prompt-row + .prompt-row { border-top: 1px solid var(--line); }
+.prompt-row > div:first-child { flex: 1; min-width: 0; }
+.prompt-row p { margin: 4px 0 0; color: var(--ink-2); font-size: 0.9375rem; }
+.prompt-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.prompt-actions button { min-height: 42px; }
+.own-prompt { display: grid; gap: 8px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+/* The task first, then the prompt, then the Write buttons at the right, sized by the prompt list's own rules at every width (the user, 2026-12-06). */
+.own-prompt .own-text-label { margin-top: 10px; }
+.own-prompt-foot { display: flex; justify-content: flex-end; margin-top: 6px; font-size: 1rem; }   /* the card's smaller text would shrink the buttons */
+.own-prompt textarea { min-height: 5.5rem; padding: 10px 12px; font: inherit; font-weight: 400; line-height: 1.5; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); resize: vertical; }
+.essay-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 8px 0 4px; }
+.essay-actions button { min-height: 42px; }
+@media (max-width: 640px) {
+  .prompt-row { flex-wrap: wrap; gap: 10px 12px; }
+  .prompt-actions { width: 100%; }
+  .prompt-actions button { flex: 1 1 8rem; }
+}
+@media (max-width: 640px) {
+  .toggle.equal { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }   /* a pair or a short trio fills the row in equal columns */
+  .toggle.equal button { padding-inline: 8px; line-height: 1.25; }
+}
+/* A set's title takes the space that is left and wraps, so Start stays at the right edge. Several buttons go under the title instead. */
+.chapter > div:first-child { flex: 1 1 0; min-width: 0; }
+.chapter-actions { flex: none; }
+.chapter-actions:has(button + button) { flex: 1 1 100%; }
+
+/* The Full Test's choices as a ledger (the user, 2026-12-07): a row per choice, its name at the left, the buttons and their one line at the right, hairlines between. */
+.original > .full-test-link.practice-row { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); align-items: start; gap: 4px 20px; margin: 4px 0 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.practice-row .setup-name { padding-top: 7px; font-size: 0.9375rem; font-weight: 600; color: var(--ink-2); }
+.full-setup { margin: 0; }
+.full-setup .setup-row { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.full-setup .setup-name { padding-top: 7px; font-size: 0.9375rem; font-weight: 600; color: var(--ink-2); }
+.full-setup .setup-body { display: grid; gap: 10px; min-width: 0; }
+.full-setup .setup-choices { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 20px; }
+.full-setup .setup-choices.sub { padding-left: 14px; border-left: 2px solid var(--line-strong); }
+.full-setup .setup-hint { margin: 0; color: var(--ink-2); font-size: 0.9375rem; }
+.full-setup .setup-more { padding: 12px 0 2px; color: var(--ink-2); font-size: 0.9375rem; }
+.full-setup .setup-more summary { width: fit-content; cursor: pointer; font-weight: 600; color: var(--pen-strong); }
+.full-setup .setup-more p { margin: 8px 0 0; max-width: 46rem; }
+@media (max-width: 640px) { .full-setup .setup-row, .original > .full-test-link.practice-row { grid-template-columns: minmax(0, 1fr); } .full-setup .setup-name, .practice-row .setup-name { padding-top: 0; } }

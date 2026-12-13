@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-test": {
+      "id": "sample-test",
+      "title": "Sample Guide Test 1",
+      "label": "Sample Guide Test 1",
+      "order": 1,
+      "format": "practice",
+      "dataRoot": "content-sample/sample-test/data",
+      "assetRoot": "content-sample/sample-test",
+      "extras": {
+        "testDefinition": "content-sample/sample-test/test-definition.json",
+        "writingSamples": "content-sample/sample-test/writing-samples.json"
+      }
+    },
+    "sample-sets": {
+      "id": "sample-sets",
+      "title": "Sample question sets",
+      "label": "Sample Question Sets",
+      "order": 2,
+      "format": "practice",
+      "dataRoot": "content-sample/sample-sets/data",
+      "assetRoot": "content-sample/sample-sets"
+    }
+  },
+  "choices": [
+    {
+      "id": "sample-test",
+      "label": "Sample Guide Test 1",
+      "sourceId": "sample-test",
+      "kind": "Tests"
+    },
+    {
+      "id": "sample-sets",
+      "label": "Sample Question Sets",
+      "sourceId": "sample-sets",
+      "kind": "Quizzes"
+    }
+  ]
+}

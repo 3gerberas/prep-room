@@ -1,0 +1,36 @@
+{
+  "note": "Each trend word in a sentence, with the stretch to write.",
+  "gaps": {
+    "an increase (in)": {
+      "sentence": "There was an increase in sales in May.",
+      "gap": "increase"
+    },
+    "to grow": {
+      "sentence": "Sales grew in the spring.",
+      "gap": "grew"
+    },
+    "a fall (in)": {
+      "sentence": "A fall in prices followed in June.",
+      "gap": "fall"
+    },
+    "to drop": {
+      "sentence": "The number of visitors dropped in summer.",
+      "gap": "dropped"
+    },
+    "to level off": {
+      "sentence": "Prices levelled off in the autumn.",
+      "gap": "levelled off",
+      "also": [
+        "leveled off"
+      ]
+    },
+    "sharply": {
+      "sentence": "Sales rose sharply in May.",
+      "gap": "sharply"
+    },
+    "sharp": {
+      "sentence": "There was a sharp rise in May.",
+      "gap": "sharp"
+    }
+  }
+}

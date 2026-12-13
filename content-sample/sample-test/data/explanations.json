@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-test/test-1/verbal-1/q01/explanation": {
+      "id": "sample-test/test-1/verbal-1/q01/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-test/test-1/verbal-1/q02/explanation": {
+      "id": "sample-test/test-1/verbal-1/q02/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-test/test-1/verbal-1/q03/explanation": {
+      "id": "sample-test/test-1/verbal-1/q03/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-test/test-1/quant-1/q01/explanation": {
+      "id": "sample-test/test-1/quant-1/q01/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-test/test-1/quant-1/q02/explanation": {
+      "id": "sample-test/test-1/quant-1/q02/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-test/test-1/quant-1/q03/explanation": {
+      "id": "sample-test/test-1/quant-1/q03/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    }
+  }
+}

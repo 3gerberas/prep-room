@@ -1,0 +1,135 @@
+{
+  "note": "Meanings, synonyms and antonyms written for the sample library.",
+  "us": {},
+  "packs": {
+    "assess": {
+      "name": "assess",
+      "cards": [
+        {
+          "w": "assess",
+          "pos": "verb",
+          "def": "judge the worth or quality of something",
+          "also": [],
+          "syn": [
+            "evaluate"
+          ],
+          "ant": []
+        },
+        {
+          "w": "assessment",
+          "pos": "noun",
+          "def": "a judgement of how good something is",
+          "also": [],
+          "syn": [
+            "evaluation"
+          ],
+          "ant": []
+        }
+      ]
+    },
+    "benefit": {
+      "name": "benefit",
+      "cards": [
+        {
+          "w": "benefit",
+          "pos": "noun",
+          "def": "something that helps or gives an advantage",
+          "also": [],
+          "syn": [
+            "advantage"
+          ],
+          "ant": []
+        },
+        {
+          "w": "beneficial",
+          "pos": "adjective",
+          "def": "helpful or good for someone",
+          "also": [],
+          "syn": [
+            "helpful"
+          ],
+          "ant": [
+            "harmful"
+          ]
+        }
+      ]
+    },
+    "create": {
+      "name": "create",
+      "cards": [
+        {
+          "w": "create",
+          "pos": "verb",
+          "def": "bring something new into being",
+          "also": [],
+          "syn": [
+            "make"
+          ],
+          "ant": []
+        },
+        {
+          "w": "creative",
+          "pos": "adjective",
+          "def": "good at thinking of new ideas",
+          "also": [],
+          "syn": [
+            "inventive"
+          ],
+          "ant": []
+        }
+      ]
+    },
+    "achieve": {
+      "name": "achieve",
+      "cards": [
+        {
+          "w": "achieve",
+          "pos": "verb",
+          "def": "succeed in reaching a goal through effort",
+          "also": [],
+          "syn": [
+            "accomplish"
+          ],
+          "ant": []
+        },
+        {
+          "w": "achievable",
+          "pos": "adjective",
+          "def": "possible to reach or do",
+          "also": [],
+          "syn": [
+            "attainable"
+          ],
+          "ant": [
+            "unachievable"
+          ]
+        }
+      ]
+    },
+    "maintain": {
+      "name": "maintain",
+      "cards": [
+        {
+          "w": "maintain",
+          "pos": "verb",
+          "def": "keep something in good condition",
+          "also": [],
+          "syn": [
+            "preserve"
+          ],
+          "ant": []
+        },
+        {
+          "w": "maintenance",
+          "pos": "noun",
+          "def": "the work of keeping something in good condition",
+          "also": [],
+          "syn": [
+            "upkeep"
+          ],
+          "ant": []
+        }
+      ]
+    }
+  }
+}

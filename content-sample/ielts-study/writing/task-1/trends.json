@@ -1,0 +1,196 @@
+{
+  "source": [
+    "Written for the sample library of Prep Room."
+  ],
+  "groups": [
+    {
+      "shape": "up",
+      "name": "Going Up",
+      "parts": [
+        {
+          "name": "Nouns",
+          "words": [
+            {
+              "w": "an increase (in)",
+              "eg": [
+                "There was an increase in sales in May."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Verbs",
+          "words": [
+            {
+              "w": "to grow",
+              "eg": [
+                "Sales grew in the spring."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "down",
+      "name": "Going Down",
+      "parts": [
+        {
+          "name": "Nouns",
+          "words": [
+            {
+              "w": "a fall (in)",
+              "eg": [
+                "A fall in prices followed in June."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Verbs",
+          "words": [
+            {
+              "w": "to drop",
+              "eg": [
+                "The number of visitors dropped in summer."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "flat",
+      "name": "Staying the Same",
+      "parts": [
+        {
+          "name": "Verbs",
+          "words": [
+            {
+              "w": "to level off",
+              "eg": [
+                "Prices levelled off in the autumn."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "degree": [
+    {
+      "name": "Big Changes",
+      "shape": "steep",
+      "adverbs": [
+        {
+          "w": "sharply",
+          "eg": [
+            "Sales rose sharply in May."
+          ]
+        }
+      ],
+      "adjectives": [
+        {
+          "w": "sharp",
+          "eg": [
+            "There was a sharp rise in May."
+          ]
+        }
+      ],
+      "note": "Use these for a large change in a short time."
+    }
+  ],
+  "degreeNote": "An adverb goes with a verb, an adjective with a noun.",
+  "agreement": [
+    {
+      "right": "a sharp rise",
+      "wrong": "a sharply rise"
+    }
+  ],
+  "general": [
+    {
+      "w": "overall",
+      "eg": [
+        "Overall, sales went up."
+      ]
+    }
+  ],
+  "compare": {
+    "highLow": [
+      "the highest",
+      "the lowest"
+    ],
+    "comparing": [
+      "twice as many as"
+    ]
+  },
+  "patterns": [
+    {
+      "title": "Two Ways to Say It",
+      "cols": [
+        {
+          "head": "Noun",
+          "rows": [
+            "There was a rise in sales."
+          ]
+        },
+        {
+          "head": "Verb",
+          "rows": [
+            "Sales rose."
+          ]
+        }
+      ]
+    }
+  ],
+  "patternsNote": "Both patterns say the same thing.",
+  "charts": [
+    {
+      "title": "Sales of Umbrellas",
+      "axis": "Umbrellas sold",
+      "months": "MJJASONDJFMA",
+      "line": [
+        [
+          0,
+          100
+        ],
+        [
+          6,
+          180
+        ],
+        [
+          11,
+          150
+        ]
+      ],
+      "labels": [
+        [
+          0,
+          "100"
+        ],
+        [
+          6,
+          "180"
+        ],
+        [
+          11,
+          "150"
+        ]
+      ],
+      "says": "Sales rose from 100 in May to 180 in November, then fell to 150 by April.",
+      "more": []
+    }
+  ],
+  "chartsNote": "A sample chart.",
+  "meanings": [
+    [
+      "sharply",
+      "by a lot, quickly"
+    ],
+    [
+      "level off",
+      "stop rising or falling"
+    ]
+  ],
+  "fixes": []
+}

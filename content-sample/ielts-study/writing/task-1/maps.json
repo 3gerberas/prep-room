@@ -1,0 +1,47 @@
+{
+  "source": [
+    "Written for the sample library of Prep Room."
+  ],
+  "directions": [
+    "The school is **to the north of** the park.",
+    "A car park was built **to the south-east of** the station."
+  ],
+  "places": [
+    "The café is **next to** the library.",
+    "A bridge runs **across** the river."
+  ],
+  "placesNote": "The words of place are highlighted.",
+  "groups": [
+    {
+      "name": "Buildings",
+      "rows": [
+        {
+          "w": "built",
+          "eg": "A new school was built near the river."
+        },
+        {
+          "w": "constructed",
+          "eg": "A sports hall was constructed beside the school."
+        },
+        {
+          "w": "demolished",
+          "eg": "The old factory was demolished."
+        }
+      ]
+    },
+    {
+      "name": "Roads",
+      "rows": [
+        {
+          "w": "widened",
+          "eg": "The main road was widened."
+        },
+        {
+          "w": "extended",
+          "eg": "The railway line was extended to the coast."
+        }
+      ]
+    }
+  ],
+  "fixes": []
+}

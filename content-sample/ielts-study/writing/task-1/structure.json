@@ -1,0 +1,74 @@
+{
+  "source": [
+    "Written for the sample library of Prep Room."
+  ],
+  "budget": [
+    {
+      "name": "Introduction and Overview",
+      "words": "about 60 words",
+      "sentences": "about 3 sentences"
+    },
+    {
+      "name": "Body Paragraphs",
+      "words": "about 100 words",
+      "sentences": "about 5 sentences"
+    }
+  ],
+  "total": "about 160 words",
+  "totalSentences": "about 8 sentences",
+  "build": {
+    "Start": [
+      "The chart",
+      "The graph"
+    ],
+    "Presentation": [
+      "shows",
+      "compares"
+    ],
+    "Verb": [
+      "the number of",
+      "the share of"
+    ],
+    "Description": [
+      "visitors to a library",
+      "people who cycle to work"
+    ]
+  },
+  "steps": [
+    {
+      "title": "Introduction",
+      "text": "Say what the chart shows, in your own words.",
+      "build": true,
+      "examples": [
+        [
+          "Chart",
+          "The chart compares the number of visitors to a library in four seasons."
+        ]
+      ]
+    },
+    {
+      "title": "General Overview",
+      "text": "Give the main trend in one or two sentences.",
+      "chips": [
+        "Overall",
+        "In general"
+      ],
+      "instead": "In conclusion",
+      "write": "Overall"
+    },
+    {
+      "title": "First Body Paragraph",
+      "text": "Describe the highest figures and when they came."
+    },
+    {
+      "title": "Second Body Paragraph",
+      "text": "Describe the lowest figures and compare them with the highest."
+    },
+    {
+      "title": "No Conclusion",
+      "text": "A Task 1 report ends with the body paragraphs.",
+      "none": true
+    }
+  ],
+  "fixes": []
+}

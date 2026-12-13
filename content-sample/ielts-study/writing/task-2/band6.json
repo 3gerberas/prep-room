@@ -1,0 +1,36 @@
+{
+  "source": "Written for the sample library of Prep Room.",
+  "title": "From Band 6 to Band 7",
+  "author": "Sample Teacher",
+  "intro": "A short sample answer with a teacher’s comments, written for the sample library.",
+  "language": "Band 5 and 6 language is marked one way, band 7 language another.",
+  "caption": "A sample answer",
+  "answer": [
+    "Nowadays [b56]a lot of[/] people [c1]thinks[/] that cities are [b7]increasingly crowded[/].",
+    "[c2]Because of this[/] the government [-]must[/][+]should[/] build more homes."
+  ],
+  "answerNotes": {
+    "1": "The verb should agree with “people”.",
+    "2": "This link needs a comma and a clearer reference."
+  },
+  "cohesion": "The ideas follow on, but the links are thin.",
+  "betterOrder": [
+    "The problem",
+    "Its cause",
+    "One solution",
+    "A second solution"
+  ],
+  "currentOrder": [
+    "The problem",
+    "One solution",
+    "Its cause",
+    "A second solution",
+    "A repeat of the problem"
+  ],
+  "paragraphing": "Each paragraph should hold one main idea.",
+  "check": "Read your answer once for grammar and once for linking.",
+  "corrected": [
+    "Nowadays [b7]many[/] people think that cities are increasingly crowded."
+  ],
+  "correctedNotes": {}
+}

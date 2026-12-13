@@ -1,0 +1,51 @@
+{
+  "note": "Meanings written for the sample library.",
+  "words": {
+    "assess": [
+      {
+        "pos": "verb",
+        "def": "judge the worth or quality of something",
+        "fits": [
+          "evaluate"
+        ]
+      }
+    ],
+    "benefit": [
+      {
+        "pos": "noun",
+        "def": "something that helps or gives an advantage",
+        "fits": [
+          "advantage"
+        ]
+      }
+    ],
+    "create": [
+      {
+        "pos": "verb",
+        "def": "bring something new into being",
+        "fits": [
+          "make"
+        ]
+      }
+    ],
+    "achieve": [
+      {
+        "pos": "verb",
+        "def": "succeed in reaching a goal through effort",
+        "fits": [
+          "accomplish"
+        ]
+      }
+    ],
+    "maintain": [
+      {
+        "pos": "verb",
+        "def": "keep something in good condition",
+        "fits": [
+          "preserve"
+        ]
+      }
+    ]
+  },
+  "fixes": []
+}

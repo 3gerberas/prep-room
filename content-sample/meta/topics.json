@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-sets/verbal/q07": {
+      "questionId": "sample-sets/verbal/q07",
+      "topic": "vocabulary",
+      "topicBasis": "quiz-group",
+      "reason": "A sample vocabulary question."
+    },
+    "sample-sets/verbal/q08": {
+      "questionId": "sample-sets/verbal/q08",
+      "topic": "vocabulary",
+      "topicBasis": "quiz-group",
+      "reason": "A sample vocabulary question."
+    }
+  }
+}

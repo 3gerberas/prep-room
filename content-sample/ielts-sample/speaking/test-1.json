@@ -1,0 +1,30 @@
+{
+  "book": "ielts-sample",
+  "test": 1,
+  "part1": {
+    "topic": "Weather",
+    "questions": [
+      "What kind of weather do you like most?",
+      "Does the weather often change your plans?",
+      "Did you enjoy rainy days when you were a child?"
+    ]
+  },
+  "part2": {
+    "prompt": "Describe a useful object that you own.",
+    "say": [
+      "what the object is",
+      "when you got it",
+      "how often you use it"
+    ],
+    "closing": "and explain why it is so useful to you."
+  },
+  "part3": [
+    {
+      "topic": "Everyday objects",
+      "questions": [
+        "Why do people keep things they no longer use?",
+        "How have household objects changed in your country?"
+      ]
+    }
+  ]
+}

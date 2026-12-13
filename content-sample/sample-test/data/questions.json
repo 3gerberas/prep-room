@@ -1,0 +1,298 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-test/test-1/verbal-1/q01": {
+      "id": "sample-test/test-1/verbal-1/q01",
+      "subject": "verbal",
+      "type": "single_select",
+      "passageIds": [],
+      "promptBlocks": [
+        {
+          "html": "<p>The garden, once neglected, became so ____ under its new owner that neighbours stopped to admire it.</p>",
+          "text": "The garden, once neglected, became so ____ under its new owner that neighbours stopped to admire it."
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "content": {
+            "html": "<p>lush</p>",
+            "text": "lush"
+          }
+        },
+        {
+          "id": "B",
+          "content": {
+            "html": "<p>barren</p>",
+            "text": "barren"
+          }
+        },
+        {
+          "id": "C",
+          "content": {
+            "html": "<p>cramped</p>",
+            "text": "cramped"
+          }
+        },
+        {
+          "id": "D",
+          "content": {
+            "html": "<p>formal</p>",
+            "text": "formal"
+          }
+        },
+        {
+          "id": "E",
+          "content": {
+            "html": "<p>distant</p>",
+            "text": "distant"
+          }
+        }
+      ],
+      "blanks": [],
+      "fingerprint": "065a2e905c55d48bb8bf1d21589eb6e5d7c107dc766fb0f365a7faafa7b30cd0"
+    },
+    "sample-test/test-1/verbal-1/q02": {
+      "id": "sample-test/test-1/verbal-1/q02",
+      "subject": "verbal",
+      "type": "multiple_select",
+      "passageIds": [],
+      "promptBlocks": [
+        {
+          "html": "<p>Her apology seemed ____, as she repeated it word for word to everyone she had offended.</p>",
+          "text": "Her apology seemed ____, as she repeated it word for word to everyone she had offended."
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "content": {
+            "html": "<p>heartfelt</p>",
+            "text": "heartfelt"
+          }
+        },
+        {
+          "id": "B",
+          "content": {
+            "html": "<p>rehearsed</p>",
+            "text": "rehearsed"
+          }
+        },
+        {
+          "id": "C",
+          "content": {
+            "html": "<p>brief</p>",
+            "text": "brief"
+          }
+        },
+        {
+          "id": "D",
+          "content": {
+            "html": "<p>tearful</p>",
+            "text": "tearful"
+          }
+        },
+        {
+          "id": "E",
+          "content": {
+            "html": "<p>scripted</p>",
+            "text": "scripted"
+          }
+        },
+        {
+          "id": "F",
+          "content": {
+            "html": "<p>sudden</p>",
+            "text": "sudden"
+          }
+        }
+      ],
+      "blanks": [],
+      "fingerprint": "1f888ca2b9e3b1b7c9991c827c14800ee8c9206d251bb51a1be6a9b478c85ade"
+    },
+    "sample-test/test-1/verbal-1/q03": {
+      "id": "sample-test/test-1/verbal-1/q03",
+      "subject": "verbal",
+      "type": "single_select",
+      "passageIds": [
+        "sample-test/test-1/verbal-1/passage-1"
+      ],
+      "promptBlocks": [
+        {
+          "html": "<p>The engineers mentioned in the passage most likely argue for a larger reservoir because</p>",
+          "text": "The engineers mentioned in the passage most likely argue for a larger reservoir because"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "content": {
+            "html": "<p>the reservoir has begun to leak</p>",
+            "text": "the reservoir has begun to leak"
+          }
+        },
+        {
+          "id": "B",
+          "content": {
+            "html": "<p>winters have become drier</p>",
+            "text": "winters have become drier"
+          }
+        },
+        {
+          "id": "C",
+          "content": {
+            "html": "<p>more people now draw on the same water</p>",
+            "text": "more people now draw on the same water"
+          }
+        },
+        {
+          "id": "D",
+          "content": {
+            "html": "<p>the dam was badly built</p>",
+            "text": "the dam was badly built"
+          }
+        },
+        {
+          "id": "E",
+          "content": {
+            "html": "<p>summer rain has increased</p>",
+            "text": "summer rain has increased"
+          }
+        }
+      ],
+      "blanks": [],
+      "fingerprint": "38faf6a6407a266e6142fb8f0961fe71dcfdac07179dd53730863f563191746f"
+    },
+    "sample-test/test-1/quant-1/q01": {
+      "id": "sample-test/test-1/quant-1/q01",
+      "subject": "quant",
+      "type": "quantitative_comparison",
+      "passageIds": [],
+      "promptBlocks": [
+        {
+          "html": "<p>A train travels 120 kilometres in 2 hours at a constant speed.</p>",
+          "text": "A train travels 120 kilometres in 2 hours at a constant speed."
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "content": {
+            "html": "<p>Quantity A is greater.</p>",
+            "text": "Quantity A is greater."
+          }
+        },
+        {
+          "id": "B",
+          "content": {
+            "html": "<p>Quantity B is greater.</p>",
+            "text": "Quantity B is greater."
+          }
+        },
+        {
+          "id": "C",
+          "content": {
+            "html": "<p>The two quantities are equal.</p>",
+            "text": "The two quantities are equal."
+          }
+        },
+        {
+          "id": "D",
+          "content": {
+            "html": "<p>The relationship cannot be determined from the information given.</p>",
+            "text": "The relationship cannot be determined from the information given."
+          }
+        }
+      ],
+      "blanks": [],
+      "quantities": [
+        {
+          "label": "Quantity A",
+          "content": {
+            "html": "<p>The train’s speed, in kilometres per hour</p>",
+            "text": "The train’s speed, in kilometres per hour"
+          }
+        },
+        {
+          "label": "Quantity B",
+          "content": {
+            "html": "<p>60</p>",
+            "text": "60"
+          }
+        }
+      ],
+      "fingerprint": "9940c97653612fd074d4fae26dc69476063dea89e0e9289d77cedc10089c04d7"
+    },
+    "sample-test/test-1/quant-1/q02": {
+      "id": "sample-test/test-1/quant-1/q02",
+      "subject": "quant",
+      "type": "single_select",
+      "passageIds": [],
+      "promptBlocks": [
+        {
+          "html": "<p>If 3y − 5 = 16, what is the value of y?</p>",
+          "text": "If 3y − 5 = 16, what is the value of y?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "content": {
+            "html": "<p>3</p>",
+            "text": "3"
+          }
+        },
+        {
+          "id": "B",
+          "content": {
+            "html": "<p>5</p>",
+            "text": "5"
+          }
+        },
+        {
+          "id": "C",
+          "content": {
+            "html": "<p>6</p>",
+            "text": "6"
+          }
+        },
+        {
+          "id": "D",
+          "content": {
+            "html": "<p>7</p>",
+            "text": "7"
+          }
+        },
+        {
+          "id": "E",
+          "content": {
+            "html": "<p>11</p>",
+            "text": "11"
+          }
+        }
+      ],
+      "blanks": [],
+      "fingerprint": "a55f0f4ff084088a6fa3fc6ae669d2ce9c46a133d6138ae431dd03828e3e12c1"
+    },
+    "sample-test/test-1/quant-1/q03": {
+      "id": "sample-test/test-1/quant-1/q03",
+      "subject": "quant",
+      "type": "numeric_entry",
+      "passageIds": [],
+      "promptBlocks": [
+        {
+          "html": "<p>A coat priced at $80 is sold at a 25 percent discount. What is the sale price, in dollars?</p>",
+          "text": "A coat priced at $80 is sold at a 25 percent discount. What is the sale price, in dollars?"
+        },
+        {
+          "html": "<p>Give your answer in dollars.</p>",
+          "text": "Give your answer in dollars."
+        }
+      ],
+      "choices": [],
+      "blanks": [],
+      "entryFormat": "number",
+      "fingerprint": "dd68f8c4b8d1fe2c9d456c83bb02732bbc08763e81c7d3d62e9c16d6f58951e1"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+#!/bin/bash
+# Refuses a commit that would add copyrighted, personal or very large files (see .gitignore).
+# Turned on with: git config core.hooksPath tools/git-hooks
+blocked='^(content|books|temp|archive|downloads|app/mockups|docs)/|^(CLAUDE|AGENTS|PLAN|CHANGELOG|AUDIT-PLAYBOOK|AUDIT-HANDOFF|SCREENSHOT-GUIDE)\.md$|(^|/)(history|\.sync|\.phone-cert|speaking-recordings)/|(^|/)\.env(\..*)?$|\.(key|pem|crt|p12|pfx|ogg|mp3|mp4|m4a|wav|webm|flac|pdf|docx?|epub)$|^tools/data/ielts-(listening-marks|listening-fixes|ocr-fixes)\.json$'
+bad=0
+while IFS= read -r -d '' file; do
+  if [[ "$file" =~ $blocked && ! "$file" =~ ^app/tests/browser/fixtures/ ]]; then echo "Refused (must stay local): $file"; bad=1; continue; fi
+  size=$(git cat-file -s ":$file" 2>/dev/null || echo 0)
+  if [ "$size" -gt 5242880 ]; then echo "Refused (over 5 MB): $file"; bad=1; fi
+done < <(git diff --cached --name-only --diff-filter=AM -z)
+if [ "$bad" = 1 ]; then echo "Nothing was committed. Unstage those files (git rm --cached <file>)."; exit 1; fi

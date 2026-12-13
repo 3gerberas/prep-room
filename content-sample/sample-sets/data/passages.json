@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-sets/quant/figure-06": {
+      "id": "sample-sets/quant/figure-06",
+      "content": {
+        "html": "<img src=\"assets/114a2e74daca2d14ad9e7277243b0b673475d6e03cf8a972057c6ec2c0bf045d.svg\" alt=\"A rectangle 6 units long and 4 units high\">",
+        "text": "A rectangle 6 units long and 4 units high"
+      }
+    },
+    "sample-sets/verbal/passage-1": {
+      "id": "sample-sets/verbal/passage-1",
+      "content": {
+        "html": "<p>Beekeeping has spread quickly through cities over the last twenty years. Rooftops and small gardens give hives shelter, and parks and window boxes offer a long season of flowers. Some researchers worry that too many hives compete with wild bees for the same food. Others note that city bees thrive on the variety of plants that gardeners grow, and that their honey records which flowers bloomed nearby.</p>",
+        "text": "Beekeeping has spread quickly through cities over the last twenty years. Rooftops and small gardens give hives shelter, and parks and window boxes offer a long season of flowers. Some researchers worry that too many hives compete with wild bees for the same food. Others note that city bees thrive on the variety of plants that gardeners grow, and that their honey records which flowers bloomed nearby."
+      }
+    }
+  }
+}

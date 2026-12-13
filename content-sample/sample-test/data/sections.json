@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-test/test-1/verbal-1": {
+      "id": "sample-test/test-1/verbal-1",
+      "kind": "practice_set",
+      "title": "Sample Guide · Practice Test 1 · Verbal 1",
+      "key": "test-1/verbal-1",
+      "subject": "verbal",
+      "stage": 1,
+      "difficulty": "shared",
+      "durationSeconds": null,
+      "positions": [
+        {
+          "id": "sample-test/test-1/verbal-1/q01/position",
+          "number": 1,
+          "questionId": "sample-test/test-1/verbal-1/q01",
+          "explanationId": "sample-test/test-1/verbal-1/q01/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-test/test-1/verbal-1/q02/position",
+          "number": 2,
+          "questionId": "sample-test/test-1/verbal-1/q02",
+          "explanationId": "sample-test/test-1/verbal-1/q02/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-test/test-1/verbal-1/q03/position",
+          "number": 3,
+          "questionId": "sample-test/test-1/verbal-1/q03",
+          "explanationId": "sample-test/test-1/verbal-1/q03/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        }
+      ]
+    },
+    "sample-test/test-1/quant-1": {
+      "id": "sample-test/test-1/quant-1",
+      "kind": "practice_set",
+      "title": "Sample Guide · Practice Test 1 · Quant 1",
+      "key": "test-1/quant-1",
+      "subject": "quant",
+      "stage": 1,
+      "difficulty": "shared",
+      "durationSeconds": null,
+      "positions": [
+        {
+          "id": "sample-test/test-1/quant-1/q01/position",
+          "number": 1,
+          "questionId": "sample-test/test-1/quant-1/q01",
+          "explanationId": "sample-test/test-1/quant-1/q01/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-test/test-1/quant-1/q02/position",
+          "number": 2,
+          "questionId": "sample-test/test-1/quant-1/q02",
+          "explanationId": "sample-test/test-1/quant-1/q02/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-test/test-1/quant-1/q03/position",
+          "number": 3,
+          "questionId": "sample-test/test-1/quant-1/q03",
+          "explanationId": "sample-test/test-1/quant-1/q03/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        }
+      ]
+    }
+  }
+}

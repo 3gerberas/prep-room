@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-test/test-1/verbal-1/q01": {
+      "questionId": "sample-test/test-1/verbal-1/q01",
+      "subject": "verbal",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "text-completion",
+      "topicBasis": "shape"
+    },
+    "sample-test/test-1/verbal-1/q02": {
+      "questionId": "sample-test/test-1/verbal-1/q02",
+      "subject": "verbal",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "sentence-equivalence",
+      "topicBasis": "shape"
+    },
+    "sample-test/test-1/verbal-1/q03": {
+      "questionId": "sample-test/test-1/verbal-1/q03",
+      "subject": "verbal",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "reading-comprehension",
+      "topicBasis": "shape"
+    },
+    "sample-test/test-1/quant-1/q01": {
+      "questionId": "sample-test/test-1/quant-1/q01",
+      "subject": "quant",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "arithmetic",
+      "topicBasis": "classified",
+      "topicConfidence": "clear"
+    },
+    "sample-test/test-1/quant-1/q02": {
+      "questionId": "sample-test/test-1/quant-1/q02",
+      "subject": "quant",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "algebra",
+      "topicBasis": "classified",
+      "topicConfidence": "clear"
+    },
+    "sample-test/test-1/quant-1/q03": {
+      "questionId": "sample-test/test-1/quant-1/q03",
+      "subject": "quant",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "arithmetic",
+      "topicBasis": "classified",
+      "topicConfidence": "clear"
+    },
+    "sample-sets/quant/q01": {
+      "questionId": "sample-sets/quant/q01",
+      "subject": "quant",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "algebra",
+      "topicBasis": "classified",
+      "topicConfidence": "clear"
+    },
+    "sample-sets/quant/q02": {
+      "questionId": "sample-sets/quant/q02",
+      "subject": "quant",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "arithmetic",
+      "topicBasis": "classified",
+      "topicConfidence": "clear"
+    },
+    "sample-sets/quant/q03": {
+      "questionId": "sample-sets/quant/q03",
+      "subject": "quant",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "arithmetic",
+      "topicBasis": "classified",
+      "topicConfidence": "clear"
+    },
+    "sample-sets/quant/q04": {
+      "questionId": "sample-sets/quant/q04",
+      "subject": "quant",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "data-analysis",
+      "topicBasis": "classified",
+      "topicConfidence": "clear"
+    },
+    "sample-sets/quant/q05": {
+      "questionId": "sample-sets/quant/q05",
+      "subject": "quant",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "data-analysis",
+      "topicBasis": "classified",
+      "topicConfidence": "clear"
+    },
+    "sample-sets/quant/q06": {
+      "questionId": "sample-sets/quant/q06",
+      "subject": "quant",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "geometry",
+      "topicBasis": "classified",
+      "topicConfidence": "clear"
+    },
+    "sample-sets/verbal/q01": {
+      "questionId": "sample-sets/verbal/q01",
+      "subject": "verbal",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "text-completion",
+      "topicBasis": "shape"
+    },
+    "sample-sets/verbal/q02": {
+      "questionId": "sample-sets/verbal/q02",
+      "subject": "verbal",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "text-completion",
+      "topicBasis": "shape"
+    },
+    "sample-sets/verbal/q03": {
+      "questionId": "sample-sets/verbal/q03",
+      "subject": "verbal",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "sentence-equivalence",
+      "topicBasis": "shape"
+    },
+    "sample-sets/verbal/q04": {
+      "questionId": "sample-sets/verbal/q04",
+      "subject": "verbal",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "reading-comprehension",
+      "topicBasis": "shape"
+    },
+    "sample-sets/verbal/q05": {
+      "questionId": "sample-sets/verbal/q05",
+      "subject": "verbal",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "reading-comprehension",
+      "topicBasis": "shape"
+    },
+    "sample-sets/verbal/q06": {
+      "questionId": "sample-sets/verbal/q06",
+      "subject": "verbal",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": "reading-comprehension",
+      "topicBasis": "shape"
+    },
+    "sample-sets/verbal/q07": {
+      "questionId": "sample-sets/verbal/q07",
+      "subject": "verbal",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": null,
+      "topicBasis": "unclassified"
+    },
+    "sample-sets/verbal/q08": {
+      "questionId": "sample-sets/verbal/q08",
+      "subject": "verbal",
+      "tier": null,
+      "tierBasis": "unrated",
+      "routes": [],
+      "statedLevel": null,
+      "topic": null,
+      "topicBasis": "unclassified"
+    }
+  }
+}

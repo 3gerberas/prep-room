@@ -1,0 +1,61 @@
+{
+  "note": "Example sentences written for the sample library.",
+  "gaps": {
+    "and": {
+      "sentence": "Buses are cheap and they run every ten minutes.",
+      "gap": "and"
+    },
+    "in addition": {
+      "sentence": "In addition, the town opened two new parks.",
+      "gap": "In addition",
+      "accepted": [
+        "in addition"
+      ],
+      "fits": [
+        "moreover"
+      ]
+    },
+    "but": {
+      "sentence": "The plan was popular, but it cost too much.",
+      "gap": "but"
+    },
+    "however": {
+      "sentence": "Many people drive to work. However, more now cycle.",
+      "gap": "However",
+      "accepted": [
+        "however"
+      ],
+      "fits": [
+        "nevertheless"
+      ]
+    },
+    "nevertheless": {
+      "sentence": "The road was closed. Nevertheless, most people arrived on time.",
+      "gap": "Nevertheless",
+      "accepted": [
+        "nevertheless"
+      ],
+      "fits": [
+        "however"
+      ]
+    },
+    "for example": {
+      "sentence": "Some sports, for example tennis, need little space.",
+      "gap": "for example",
+      "fits": [
+        "for instance"
+      ]
+    },
+    "for instance": {
+      "sentence": "Small changes help; for instance, turning off lights saves energy.",
+      "gap": "for instance",
+      "fits": [
+        "for example"
+      ]
+    },
+    "such as": {
+      "sentence": "Cities such as Leeds have grown quickly.",
+      "gap": "such as"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+body { margin: 0; line-height: 1.5; }
+[hidden] { display: none !important; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--pen); text-underline-offset: 3px; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+button {
+  cursor: pointer;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background 0.12s, border-color 0.12s;
+}
+@media (hover: hover) { button:hover:not(:disabled) { background: var(--pen-tint); border-color: var(--pen); } }   /* only with a real pointer: on a touch screen the last button tapped counts as hovered until you touch elsewhere, and kept its tint (the user, 2026-12-06) */
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+button.primary { background: var(--pen); border-color: var(--pen); color: #fff; }
+button.primary:hover:not(:disabled) { background: var(--pen-strong); border-color: var(--pen-strong); }
+
+button.text-button { border: 0; background: none; padding: 8px 4px; color: var(--ink-2); }
+button.text-button:hover:not(:disabled) { background: none; color: var(--pen); }
+
+h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-family: var(--serif); font-size: 2rem; font-weight: 600; }
+h2 { font-size: 1.25rem; font-weight: 650; }
+h3 { font-size: 1rem; font-weight: 650; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.badge {
+  display: inline-block; padding: 4px 10px; border-radius: 999px;
+  background: var(--pen-tint); color: var(--pen-strong);
+  font-size: 0.8125rem; font-weight: 600; white-space: nowrap;
+}
+
+.hint { color: var(--ink-2); font-size: 0.9375rem; margin: 12px 0 0; }
+.error {
+  padding: 16px 20px; border: 1.5px solid var(--bad); background: var(--bad-tint);
+  border-radius: var(--radius); margin: 0 0 20px; color: var(--ink);
+}
+.error h3, .error strong { color: var(--bad); }
+.error p { margin: 6px 0 12px; }
+
+.save { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--ink-2); white-space: nowrap; }
+.save::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
+/* The saved note is always the same note in the same place: the bottom-left corner of the screen. */
+.save { position: fixed; left: 20px; bottom: 14px; z-index: 6; align-items: flex-start; max-width: 192px; white-space: normal; line-height: 1.35; font-size: 0.8125rem; }
+.save::before { flex: none; margin-top: 0.4em; }
+.is-focus .save { left: 12px; bottom: calc(8px + var(--safe-bottom)); max-width: none; white-space: nowrap; }
+.save.is-saving::before { background: var(--hi-edge); animation: pulse 1s ease-in-out infinite; }
+.save.is-error { color: var(--bad); font-weight: 650; }
+/* The note "Saved on this device" is not drawn (the user, 2026-11-22): it stays a live status for screen readers and, when a save fails, shows in red. */
+.app .save:not(.is-error), .app.is-focus .save:not(.is-error) { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; max-width: none; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; background: none; }
+.app .save:not(.is-error)::before { display: none; }
+.save.is-error::before { background: var(--bad); }
+@keyframes pulse { 50% { opacity: 0.3; } }
+
+dialog {
+  border: 0; border-radius: 14px; padding: 28px; max-width: 460px; width: calc(100% - 32px);
+  background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgb(27 34 48 / 0.35);
+}
+dialog::backdrop { background: rgb(27 34 48 / 0.55); }
+dialog h2 { margin: 0 0 12px; }
+dialog p { margin: 8px 0; color: var(--ink-2); }
+.dialog-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; flex-wrap: wrap; }
+@media (max-width: 640px) { .dialog-actions { flex-wrap: nowrap; gap: 8px; } .dialog-actions > button { flex: 1 1 0; min-width: 0; padding-inline: 8px; font-size: 0.9375rem; white-space: nowrap; } }   /* on a phone a dialog's two buttons sit side by side, the same width */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* In-app toggle: every option visible, no pop-up menu. */
+.field { display: grid; gap: 6px; min-width: 0; align-content: start; align-self: start; }
+.field-label { font-size: 0.9375rem; font-weight: 600; color: var(--ink-2); }
+.toggle { display: flex; flex-wrap: wrap; gap: 6px; }
+.toggle button { padding: 7px 14px; border-radius: 8px; font-weight: 500; font-size: 0.9375rem; }
+.field > .hint { margin: 0; }
+.toggle button[aria-pressed="true"] { background: var(--pen-tint); border-color: var(--pen); color: var(--pen-strong); font-weight: 650; box-shadow: 0 0 0 1px var(--pen); }
+.toggle button:disabled { cursor: not-allowed; }
+.toggle .opt-short { display: none; }   /* a choice's narrow text, shown by a screen's own rule when its row is short of room */
+.field.compact { display: flex; align-items: center; gap: 10px; }
+.field.compact .field-label { font-weight: 500; white-space: nowrap; }
+.field.compact .toggle button { padding: 5px 10px; font-size: 0.875rem; }

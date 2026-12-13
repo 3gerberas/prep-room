@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-test/test-1/verbal-1/q01": {
+      "questionId": "sample-test/test-1/verbal-1/q01",
+      "type": "single_select",
+      "choiceIds": [
+        "A"
+      ]
+    },
+    "sample-test/test-1/verbal-1/q02": {
+      "questionId": "sample-test/test-1/verbal-1/q02",
+      "type": "multiple_select",
+      "choiceIds": [
+        "B",
+        "E"
+      ]
+    },
+    "sample-test/test-1/verbal-1/q03": {
+      "questionId": "sample-test/test-1/verbal-1/q03",
+      "type": "single_select",
+      "choiceIds": [
+        "C"
+      ]
+    },
+    "sample-test/test-1/quant-1/q01": {
+      "questionId": "sample-test/test-1/quant-1/q01",
+      "type": "quantitative_comparison",
+      "choiceIds": [
+        "C"
+      ]
+    },
+    "sample-test/test-1/quant-1/q02": {
+      "questionId": "sample-test/test-1/quant-1/q02",
+      "type": "single_select",
+      "choiceIds": [
+        "D"
+      ]
+    },
+    "sample-test/test-1/quant-1/q03": {
+      "questionId": "sample-test/test-1/quant-1/q03",
+      "type": "numeric_entry",
+      "capturedValues": [
+        "60"
+      ],
+      "rational": {
+        "numerator": "60",
+        "denominator": "1"
+      }
+    }
+  }
+}

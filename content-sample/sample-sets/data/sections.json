@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-sets/quant": {
+      "id": "sample-sets/quant",
+      "kind": "practice_set",
+      "title": "Sample Question Sets · Quantitative Set",
+      "key": "quant",
+      "subject": "quant",
+      "stage": 1,
+      "difficulty": "shared",
+      "durationSeconds": null,
+      "positions": [
+        {
+          "id": "sample-sets/quant/q01/position",
+          "number": 1,
+          "questionId": "sample-sets/quant/q01",
+          "explanationId": "sample-sets/quant/q01/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-sets/quant/q02/position",
+          "number": 2,
+          "questionId": "sample-sets/quant/q02",
+          "explanationId": "sample-sets/quant/q02/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-sets/quant/q03/position",
+          "number": 3,
+          "questionId": "sample-sets/quant/q03",
+          "explanationId": "sample-sets/quant/q03/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-sets/quant/q04/position",
+          "number": 4,
+          "questionId": "sample-sets/quant/q04",
+          "explanationId": "sample-sets/quant/q04/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-sets/quant/q05/position",
+          "number": 5,
+          "questionId": "sample-sets/quant/q05",
+          "explanationId": "sample-sets/quant/q05/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-sets/quant/q06/position",
+          "number": 6,
+          "questionId": "sample-sets/quant/q06",
+          "explanationId": "sample-sets/quant/q06/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        }
+      ]
+    },
+    "sample-sets/verbal": {
+      "id": "sample-sets/verbal",
+      "kind": "practice_set",
+      "title": "Sample Question Sets · Verbal Set",
+      "key": "verbal",
+      "subject": "verbal",
+      "stage": 1,
+      "difficulty": "shared",
+      "durationSeconds": null,
+      "positions": [
+        {
+          "id": "sample-sets/verbal/q01/position",
+          "number": 1,
+          "questionId": "sample-sets/verbal/q01",
+          "explanationId": "sample-sets/verbal/q01/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-sets/verbal/q02/position",
+          "number": 2,
+          "questionId": "sample-sets/verbal/q02",
+          "explanationId": "sample-sets/verbal/q02/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-sets/verbal/q03/position",
+          "number": 3,
+          "questionId": "sample-sets/verbal/q03",
+          "explanationId": "sample-sets/verbal/q03/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-sets/verbal/q04/position",
+          "number": 4,
+          "questionId": "sample-sets/verbal/q04",
+          "explanationId": "sample-sets/verbal/q04/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-sets/verbal/q05/position",
+          "number": 5,
+          "questionId": "sample-sets/verbal/q05",
+          "explanationId": "sample-sets/verbal/q05/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-sets/verbal/q06/position",
+          "number": 6,
+          "questionId": "sample-sets/verbal/q06",
+          "explanationId": "sample-sets/verbal/q06/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-sets/verbal/q07/position",
+          "number": 7,
+          "questionId": "sample-sets/verbal/q07",
+          "explanationId": "sample-sets/verbal/q07/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        },
+        {
+          "id": "sample-sets/verbal/q08/position",
+          "number": 8,
+          "questionId": "sample-sets/verbal/q08",
+          "explanationId": "sample-sets/verbal/q08/explanation",
+          "sourceRecord": "content-sample (written for Prep Room)"
+        }
+      ]
+    }
+  }
+}

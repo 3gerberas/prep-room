@@ -1,0 +1,79 @@
+{
+  "note": "A sentence for each direction; ours where the sheet has none.",
+  "short": {
+    "Buildings": "Buildings",
+    "Roads": "Roads"
+  },
+  "directions": {
+    "north": {
+      "sentence": "The school is to the north of the park.",
+      "gap": "to the north of"
+    },
+    "north-east": {
+      "sentence": "A farm lies to the north-east of the village.",
+      "gap": "to the north-east of",
+      "ours": true
+    },
+    "east": {
+      "sentence": "A farm lies to the east of the village.",
+      "gap": "to the east of",
+      "ours": true
+    },
+    "south-east": {
+      "sentence": "A car park was built to the south-east of the station.",
+      "gap": "to the south-east of"
+    },
+    "south": {
+      "sentence": "A farm lies to the south of the village.",
+      "gap": "to the south of",
+      "ours": true
+    },
+    "south-west": {
+      "sentence": "A farm lies to the south-west of the village.",
+      "gap": "to the south-west of",
+      "ours": true
+    },
+    "west": {
+      "sentence": "A farm lies to the west of the village.",
+      "gap": "to the west of",
+      "ours": true
+    },
+    "north-west": {
+      "sentence": "A farm lies to the north-west of the village.",
+      "gap": "to the north-west of",
+      "ours": true
+    }
+  },
+  "read": {
+    "north-east": [
+      "The harbour is **to the north-east of** the town."
+    ],
+    "east": [
+      "The harbour is **to the east of** the town."
+    ],
+    "south": [
+      "The harbour is **to the south of** the town."
+    ],
+    "south-west": [
+      "The harbour is **to the south-west of** the town."
+    ],
+    "west": [
+      "The harbour is **to the west of** the town."
+    ],
+    "north-west": [
+      "The harbour is **to the north-west of** the town."
+    ]
+  },
+  "fits": {
+    "Buildings/built": [
+      "constructed"
+    ],
+    "Buildings/constructed": [
+      "built"
+    ],
+    "Roads/widened": [
+      "extended"
+    ]
+  },
+  "fixes": []
+}

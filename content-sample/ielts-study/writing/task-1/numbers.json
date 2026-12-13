@@ -1,0 +1,74 @@
+{
+  "source": [
+    "Written for the sample library of Prep Room."
+  ],
+  "fractionsNote": "A percentage can be said as a fraction.",
+  "fractions": [
+    {
+      "n": 25,
+      "say": [
+        "a quarter",
+        "one in four"
+      ],
+      "eg": "A quarter of the visitors came in winter."
+    },
+    {
+      "n": 50,
+      "say": [
+        "half"
+      ]
+    }
+  ],
+  "big": [
+    {
+      "n": "1,000",
+      "say": "a thousand"
+    },
+    {
+      "n": "1,000,000",
+      "say": "a million"
+    }
+  ],
+  "approx": [
+    {
+      "w": "about",
+      "eg": "About 300 people came.",
+      "use": "close to a number"
+    }
+  ],
+  "approxNote": "The Use column is ours.",
+  "rules": [
+    {
+      "title": "Write Numbers in Figures",
+      "text": [
+        "Use figures for exact values."
+      ],
+      "eg": [
+        "Sales reached 480 in autumn."
+      ]
+    }
+  ],
+  "dates": [
+    {
+      "phrase": "in 2020",
+      "eg": [
+        "Visits peaked in 2020."
+      ]
+    },
+    {
+      "phrase": "over the period",
+      "eg": [
+        "Prices rose over the period."
+      ]
+    }
+  ],
+  "prepositions": [
+    {
+      "title": "From and To",
+      "eg": [
+        "Sales rose from 100 to 180."
+      ]
+    }
+  ],
+  "fixes": []
+}

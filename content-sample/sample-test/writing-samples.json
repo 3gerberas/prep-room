@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-test/test-1/writing-issue/sample-4": {
+      "id": "sample-test/test-1/writing-issue/sample-4",
+      "promptId": "sample-test/test-1/writing-issue",
+      "score": 4,
+      "response": {
+        "html": "<p>Shared spaces matter because they give people a reason to meet. When a town keeps its square open, neighbours who would never visit each other’s homes still see one another at the market. Still, a space alone is not enough; it needs events that bring people out.</p>",
+        "text": "Shared spaces matter because they give people a reason to meet. When a town keeps its square open, neighbours who would never visit each other’s homes still see one another at the market. Still, a space alone is not enough; it needs events that bring people out."
+      },
+      "readerCommentary": {
+        "html": "<p>A sample commentary written for the sample library: the essay takes a clear position and gives one relevant example, but its reasoning is brief.</p>",
+        "text": "A sample commentary written for the sample library: the essay takes a clear position and gives one relevant example, but its reasoning is brief."
+      }
+    }
+  }
+}

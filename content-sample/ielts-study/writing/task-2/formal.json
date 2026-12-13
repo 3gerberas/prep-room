@@ -1,0 +1,26 @@
+{
+  "source": "Written for the sample library of Prep Room.",
+  "pairs": [
+    {
+      "n": 1,
+      "informal": "get",
+      "formal": "obtain"
+    },
+    {
+      "n": 2,
+      "informal": "a lot of",
+      "formal": "a great deal of / numerous"
+    },
+    {
+      "n": 3,
+      "informal": "look into",
+      "formal": "investigate"
+    },
+    {
+      "n": 4,
+      "informal": "show",
+      "formal": "demonstrate"
+    }
+  ],
+  "fixes": []
+}

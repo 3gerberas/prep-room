@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-test/test-1/verbal-1/q01": {
+      "questionId": "sample-test/test-1/verbal-1/q01",
+      "tier": "medium",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-test/test-1/verbal-1/q02": {
+      "questionId": "sample-test/test-1/verbal-1/q02",
+      "tier": "medium",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-test/test-1/verbal-1/q03": {
+      "questionId": "sample-test/test-1/verbal-1/q03",
+      "tier": "medium",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-test/test-1/quant-1/q01": {
+      "questionId": "sample-test/test-1/quant-1/q01",
+      "tier": "easy",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-test/test-1/quant-1/q02": {
+      "questionId": "sample-test/test-1/quant-1/q02",
+      "tier": "easy",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-test/test-1/quant-1/q03": {
+      "questionId": "sample-test/test-1/quant-1/q03",
+      "tier": "easy",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/quant/q01": {
+      "questionId": "sample-sets/quant/q01",
+      "tier": "easy",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/quant/q02": {
+      "questionId": "sample-sets/quant/q02",
+      "tier": "easy",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/quant/q03": {
+      "questionId": "sample-sets/quant/q03",
+      "tier": "easy",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/quant/q04": {
+      "questionId": "sample-sets/quant/q04",
+      "tier": "easy",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/quant/q05": {
+      "questionId": "sample-sets/quant/q05",
+      "tier": "easy",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/quant/q06": {
+      "questionId": "sample-sets/quant/q06",
+      "tier": "easy",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/verbal/q01": {
+      "questionId": "sample-sets/verbal/q01",
+      "tier": "medium",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/verbal/q02": {
+      "questionId": "sample-sets/verbal/q02",
+      "tier": "medium",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/verbal/q03": {
+      "questionId": "sample-sets/verbal/q03",
+      "tier": "medium",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/verbal/q04": {
+      "questionId": "sample-sets/verbal/q04",
+      "tier": "medium",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/verbal/q05": {
+      "questionId": "sample-sets/verbal/q05",
+      "tier": "medium",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/verbal/q06": {
+      "questionId": "sample-sets/verbal/q06",
+      "tier": "medium",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/verbal/q07": {
+      "questionId": "sample-sets/verbal/q07",
+      "tier": "medium",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    },
+    "sample-sets/verbal/q08": {
+      "questionId": "sample-sets/verbal/q08",
+      "tier": "medium",
+      "basis": "estimated",
+      "confidence": "clear",
+      "reason": "A sample question; its tier was set for the sample library."
+    }
+  }
+}

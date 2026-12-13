@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-sets/quant/q01/explanation": {
+      "id": "sample-sets/quant/q01/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-sets/quant/q02/explanation": {
+      "id": "sample-sets/quant/q02/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-sets/quant/q03/explanation": {
+      "id": "sample-sets/quant/q03/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-sets/quant/q04/explanation": {
+      "id": "sample-sets/quant/q04/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-sets/quant/q05/explanation": {
+      "id": "sample-sets/quant/q05/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-sets/quant/q06/explanation": {
+      "id": "sample-sets/quant/q06/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-sets/verbal/q01/explanation": {
+      "id": "sample-sets/verbal/q01/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-sets/verbal/q02/explanation": {
+      "id": "sample-sets/verbal/q02/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-sets/verbal/q03/explanation": {
+      "id": "sample-sets/verbal/q03/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-sets/verbal/q04/explanation": {
+      "id": "sample-sets/verbal/q04/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-sets/verbal/q05/explanation": {
+      "id": "sample-sets/verbal/q05/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-sets/verbal/q06/explanation": {
+      "id": "sample-sets/verbal/q06/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-sets/verbal/q07/explanation": {
+      "id": "sample-sets/verbal/q07/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    },
+    "sample-sets/verbal/q08/explanation": {
+      "id": "sample-sets/verbal/q08/explanation",
+      "content": {
+        "html": "<p>A sample explanation written for the sample library: work through the question step by step and check each choice against it.</p>",
+        "text": "A sample explanation written for the sample library: work through the question step by step and check each choice against it."
+      },
+      "videos": []
+    }
+  }
+}

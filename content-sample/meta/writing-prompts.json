@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-test/test-1/writing-issue": {
+      "id": "sample-test/test-1/writing-issue",
+      "sourceId": "sample-test",
+      "task": "issue",
+      "content": {
+        "html": "<p>A town’s shared public spaces do more to build a sense of community than its private clubs do. Write a response in which you discuss the extent to which you agree or disagree with the statement.</p>",
+        "text": "A town’s shared public spaces do more to build a sense of community than its private clubs do. Write a response in which you discuss the extent to which you agree or disagree with the statement."
+      },
+      "durationSeconds": 1800,
+      "label": "Sample Guide Test 1 Issue"
+    },
+    "sample-test/test-1/writing-argument": {
+      "id": "sample-test/test-1/writing-argument",
+      "sourceId": "sample-test",
+      "task": "argument",
+      "content": {
+        "html": "<p>The following appeared in a memo from a town council: “Since the new cycle lane opened, fewer residents have complained about traffic. The council should therefore build cycle lanes on every main road.” Write a response in which you examine the stated and unstated assumptions of the argument.</p>",
+        "text": "The following appeared in a memo from a town council: “Since the new cycle lane opened, fewer residents have complained about traffic. The council should therefore build cycle lanes on every main road.” Write a response in which you examine the stated and unstated assumptions of the argument."
+      },
+      "durationSeconds": 1800,
+      "label": "Sample Guide Test 1 Argument"
+    }
+  }
+}

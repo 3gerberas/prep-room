@@ -1,0 +1,183 @@
+{
+  "book": "ielts-sample",
+  "test": 1,
+  "source": {
+    "note": "Written for the sample library of Prep Room; not from any book."
+  },
+  "answers": {
+    "1": [
+      "F"
+    ],
+    "2": [
+      "F"
+    ],
+    "3": [
+      "T"
+    ],
+    "4": [
+      "NG"
+    ],
+    "5": [
+      "shelters"
+    ],
+    "6": [
+      "dust"
+    ],
+    "7": [
+      "pollution"
+    ],
+    "8": [
+      "E"
+    ],
+    "9": [
+      "A"
+    ],
+    "10": [
+      "B"
+    ],
+    "11": [
+      "A"
+    ],
+    "12": [
+      "C"
+    ]
+  },
+  "eitherOrder": [
+    [
+      11,
+      12
+    ]
+  ],
+  "passages": [
+    {
+      "number": 1,
+      "title": "The Quiet Life of Moss",
+      "standfirst": "Small, slow and easy to overlook, moss has more uses than most people think.",
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "paragraphs": [
+        "Mosses are among the oldest land plants. They have no flowers, no seeds and no true roots; instead they cling to rock, bark and soil with fine threads called rhizoids[1], which hold the plant in place but take up almost no water.",
+        "Because they lack roots, mosses drink through their leaves. A dry moss can lose nearly all of its water and look quite dead, yet within minutes of rain it turns green again and begins to grow.",
+        "This ability makes moss useful to gardeners in shady corners where grass struggles. Several city councils now plant moss on the roofs of bus shelters, where it cools the air and traps dust from traffic.",
+        "Scientists have also used moss to measure pollution. Because it takes everything it needs from rain and air, a sample of moss keeps a record of the metals and chemicals that have fallen on it over several years.",
+        "Not every use has been a success. Moss walls put up indoors often fail within a year, as most homes are too dry and too warm for plants that grew up on cool, damp ground."
+      ],
+      "footnotes": [
+        "rhizoids: thin threads that attach a moss to the surface it grows on"
+      ],
+      "groups": [
+        {
+          "from": 1,
+          "to": 4,
+          "kind": "tfng",
+          "instruction": "Do the following statements agree with the information given in the passage? Write TRUE, FALSE or NOT GIVEN.",
+          "statements": {
+            "1": "Mosses produce seeds in the autumn.",
+            "2": "Rhizoids take up most of the water a moss needs.",
+            "3": "A moss that has dried out can recover after rain.",
+            "4": "Moss roofs on bus shelters cost less to build than ordinary roofs."
+          }
+        },
+        {
+          "from": 5,
+          "to": 7,
+          "kind": "notes",
+          "instruction": "Complete the notes below.",
+          "limit": "Choose ONE WORD ONLY from the passage for each answer.",
+          "maxWords": 1,
+          "title": "Moss in towns and in research",
+          "sections": [
+            {
+              "heading": "Uses",
+              "lines": [
+                "planted on the roofs of bus {5}",
+                "cools the air and traps {6} from traffic",
+                "helps scientists to measure {7}"
+              ]
+            }
+          ]
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "kind": "pick",
+          "instruction": "The passage has five paragraphs, A–E. Which paragraph contains the following information?",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "items": {
+            "8": "a reason why moss kept indoors often dies",
+            "9": "how a moss holds on to the surface it grows on"
+          }
+        },
+        {
+          "from": 10,
+          "to": 10,
+          "kind": "choice",
+          "instruction": "Choose the correct letter, A, B, C or D.",
+          "items": {
+            "10": {
+              "stem": "What does the writer say about moss and pollution?",
+              "options": [
+                {
+                  "letter": "A",
+                  "text": "Moss removes metals from rain water."
+                },
+                {
+                  "letter": "B",
+                  "text": "Moss keeps a record of what falls on it."
+                },
+                {
+                  "letter": "C",
+                  "text": "Moss cannot grow near busy roads."
+                },
+                {
+                  "letter": "D",
+                  "text": "Moss is harmed by most chemicals."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "kind": "choose",
+          "instruction": "Choose TWO letters, A–E.",
+          "stem": "Which TWO of the following are mentioned as features of mosses?",
+          "options": [
+            {
+              "letter": "A",
+              "text": "They have no flowers."
+            },
+            {
+              "letter": "B",
+              "text": "They grow only on rock."
+            },
+            {
+              "letter": "C",
+              "text": "They can survive drying out."
+            },
+            {
+              "letter": "D",
+              "text": "They need warm air."
+            },
+            {
+              "letter": "E",
+              "text": "They are younger than most land plants."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

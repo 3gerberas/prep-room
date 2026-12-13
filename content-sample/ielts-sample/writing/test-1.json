@@ -1,0 +1,54 @@
+{
+  "book": "ielts-sample",
+  "test": 1,
+  "tasks": [
+    {
+      "number": 1,
+      "minutes": 20,
+      "minWords": 150,
+      "figure": "figures/test-1-task-1.svg",
+      "prompt": [
+        "The chart below shows the number of visitors to a town library in each season of one year.",
+        "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+        "Write at least 150 words."
+      ],
+      "sample": {
+        "band": "6",
+        "answer": [
+          "The chart shows how many people visited Elm Street Library in the four seasons of one year.",
+          "The library was busiest in winter, with about 560 visitors, and quietest in summer, when the number fell to about 310. Spring and autumn were in between, at around 420 and 480."
+        ],
+        "comment": [
+          "A sample comment written for the sample library: the answer reports the main figures accurately and compares the seasons.",
+          "It would score higher with a clear overview and a little more detail."
+        ],
+        "overview": [
+          "Overall, visits rose in the colder months and fell in the summer."
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "minutes": 40,
+      "minWords": 250,
+      "prompt": [
+        "Write about the following topic:",
+        "Some people think that every town should have a public library, while others believe that libraries are no longer needed. Discuss both views and give your own opinion.",
+        "Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+        "Write at least 250 words."
+      ],
+      "sample": {
+        "band": "6.5",
+        "answer": [
+          "Many people now read on their phones, so some argue that public libraries have had their day.",
+          "However, a library is more than a room of books. It offers a quiet place to study, free internet for those without it, and events for children and older people.",
+          "In my view every town should keep its library, because it serves the people who have the fewest other places to go."
+        ],
+        "comment": [
+          "A sample comment written for the sample library: both views are discussed and a clear opinion is given.",
+          "The ideas are relevant but could be developed with fuller examples."
+        ]
+      }
+    }
+  ]
+}

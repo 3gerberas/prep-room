@@ -1,0 +1,912 @@
+/* IELTS Study (`features/ielts/Study.tsx`), from the approved preview `mockups/ielts-study.html`: a contents rail and the open sheet. */
+.study-page { max-width: 68rem; }
+
+.task-empty { padding: 36px 32px; text-align: center; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 18px; }
+.task-empty h2 { margin-bottom: 6px; font: 600 1.5rem var(--serif); }
+.task-empty p { max-width: 26rem; margin: 0 auto 18px; color: var(--ink-2); }
+/* Two columns: the contents (a binder's index) and the open sheet. */
+.study-layout { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 32px; align-items: start; }
+.study-rail { position: sticky; top: 24px; }
+.rail-where { display: none; }
+.rail-skill-head { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0; font: 600 1.25rem var(--serif); color: var(--ink); background: none; border: 0; box-shadow: none; }
+@media (hover: hover) { .rail-skill-head:hover:not(:disabled) { background: none; color: var(--pen-strong); } }
+.rail-skill-body { padding: 8px 0 14px; border-top: 1px solid var(--line); }   /* the room under an open skill; a closed one sits right on the next (the user, 2026-12-06) */
+/* The arrows of the contents (its box on a narrow window, and each skill): one icon, centred in its square, so they stand in one column and each
+   sits on its row's middle; turned over when open (the user, 2026-12-06). */
+.rail-skill-head svg, .rail-where svg { flex: none; width: 20px; height: 20px; color: var(--ink-3); transition: transform 0.15s ease; }
+.rail-skill-head[aria-expanded="true"] > svg:last-child, .rail-where[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .rail-skill-head svg, .rail-where svg { transition: none; } }
+.rail-task { height: 2.375rem; margin: 6px 0 12px; }
+.rail-task button { font-size: 0.875rem; }
+.rail-sheets { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.rail-sheets button { display: block; width: 100%; min-height: 40px; padding: 0 12px; text-align: left; font-weight: 500; color: var(--ink-2); background: none; border: 0; border-left: 3px solid transparent; border-radius: 0 var(--radius-sm, 8px) var(--radius-sm, 8px) 0; box-shadow: none; }
+@media (hover: hover) { .rail-sheets button:hover:not(:disabled) { color: var(--ink); background: var(--surface); } }
+.rail-sheets button[aria-current="page"] { color: var(--pen-strong); font-weight: 650; background: var(--pen-tint); border-left-color: var(--pen); }
+.sheet-head { margin-bottom: 16px; }
+.sheet-title { min-width: 0; }
+.sheet-title h2 { margin: 0 0 4px; font: 600 1.75rem / 1.2 var(--serif); }
+.sheet-title p { margin: 0; color: var(--ink-2); }
+/* The modes as tabs, like the GRE page's Quantitative and Verbal (the user, 2026-12-06): serif names on a line, the chosen one underlined and
+   pale blue; the learned count at the row's right end. A narrow row puts the count above, and the tabs share the row in equal parts. */
+/* its own name: it was .mode-row, the GRE and IELTS setups' row of choices, which then took this line and spread to the row's ends (2026-12-06) */
+.study-modes { container-type: inline-size; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; margin-bottom: 22px; border-bottom: 1.5px solid var(--line); }
+.mode-tabs { display: flex; gap: 6px; }
+.mode-tabs button { flex: none; height: 3rem; min-height: 0; box-sizing: border-box; padding: 0 16px; margin-bottom: -1.5px; border: none; border-bottom: 3px solid transparent; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: transparent; color: var(--ink); font: 650 1.125rem var(--serif); letter-spacing: -0.01em; white-space: nowrap; }
+.mode-tabs button:hover:not(:disabled) { border-color: transparent; }
+.mode-tabs button[aria-checked="true"], .mode-tabs button[aria-checked="true"]:hover:not(:disabled) { border-bottom-color: var(--pen); background: var(--pen-tint); color: var(--pen-strong); }
+.study-modes .known-count { flex: 1 1 12rem; max-width: 17rem; margin: 0 0 10px; }   /* gives way down to 12rem before it would wrap under the tabs */
+@container (max-width: 559px) {
+  .study-modes .known-count { order: -1; flex: 1 1 100%; max-width: none; margin: 0; }
+  .mode-tabs { width: 100%; gap: 4px; }
+  .mode-tabs button { flex: 1 1 0; min-width: 0; padding: 0 6px; }
+}
+@container (max-width: 359px) { .mode-tabs button { font-size: 1rem; padding: 0 2px; } }
+.sublists { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 12px; margin-bottom: 16px; }   /* as wide as the card under it (the user, 2026-12-06) */
+.sublists .field-label { margin: 0; }
+.sublist-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.sublists .sublist-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.sublists .sublist-row button { width: auto; }
+.sublist-row button { width: 2.375rem; height: 2.375rem; min-height: 0; padding: 0; font-variant-numeric: tabular-nums; font-weight: 500; color: var(--ink-2); }
+.sublist-row button[aria-checked="true"], .sublist-row button[aria-checked="true"]:hover:not(:disabled) { color: #fff; background: var(--pen); border-color: var(--pen); font-weight: 650; }
+/* The learned count (2026-12-05 redesign): a key line (learned at the left, learning at the right), then under it a slim bar as wide as the mode switch. */
+.known-count { display: grid; grid-template-columns: 1fr auto; justify-self: stretch; gap: 6px 12px; margin-top: 4px; color: var(--ink-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.known-count .meter { grid-row: 2; grid-column: 1 / -1; display: flex; height: 6px; overflow: hidden; border-radius: 999px; background: var(--line); }
+.meter .k, .meter .n { border-radius: 999px; }   /* each part rounded like the track */
+.meter .k { background: var(--ok); }
+.meter .n { background: var(--hi-edge); }
+.meter .k:not([style*="width: 0"]) + .n:not([style*="width: 0"]) { margin-left: 2px; }   /* a notch of track where learned ends and learning begins */
+.known-count .tally { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.known-count .tally::before { content: ""; width: 8px; height: 8px; border-radius: 2px; }
+.known-count .tally.k::before { background: var(--ok); }
+.known-count .tally.n::before { background: var(--hi-edge); }
+.known-count .tally strong { color: var(--ink); font-weight: 650; }
+.study-card { padding: 26px 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.study-card > :last-child { margin-bottom: 0; }
+
+/* Read: Word List families, Formal Words pairs. */
+.families { display: grid; margin: 0; padding: 0; list-style: none; }
+.families li { display: grid; grid-template-columns: minmax(0, 1fr) 1.25rem; gap: 6px 16px; align-items: baseline; padding: 12px 0 14px; border-bottom: 1px solid var(--line); }   /* the headword above its table of forms, as a dictionary entry */
+.families .forms-wrap, .families .forms-none, .families .study-pack-inside { grid-column: 1; min-width: 0; }
+.families .study-tick { grid-row: 1; grid-column: 2; }
+.families li:last-child { border-bottom: 0; }
+.families .head { font: 600 1.125rem var(--serif); }
+.families .forms-wrap, .forms-none { font-size: 0.9375rem; }
+.forms-none { margin: 0; color: var(--ink-3); }
+.flash:has(.forms-wrap) { grid-template-columns: minmax(0, 1fr); }   /* the card keeps its width; a table too wide for it scrolls sideways */
+.flash-back:has(> .forms-wrap) { width: 100%; min-width: 0; max-width: none; }
+.flash:has(.forms-wrap) .flash-face { min-width: 0; }
+.flash-back .forms-wrap { font-size: 1rem; line-height: 1.55; }
+.flash-back .forms-table { margin: 0 auto; }
+.study-tick { width: 1.1rem; height: 1.1rem; color: var(--ok); }
+.study-tick.not { color: var(--hi-edge); }
+.search, .b6 textarea { box-sizing: border-box; padding: 9px 12px; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); }
+.search { display: block; width: 100%; min-height: 44px; padding-left: 40px; }
+/* A search box with a magnifying glass inside it, at the left (the user, 2026-12-05). */
+.search-box { position: relative; display: block; margin-bottom: 16px; }   /* as wide as what it searches (the user, 2026-12-06) */
+.search-box svg { position: absolute; left: 13px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+.search:focus-visible, .b6 textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.formal-pairs { width: 100%; border-collapse: collapse; }
+.formal-pairs th, .formal-pairs td { overflow-wrap: anywhere; padding: 11px 14px 11px 0; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--line); }
+.formal-pairs thead th { font-size: 0.9375rem; font-weight: 600; color: var(--ink-2); border-bottom-color: var(--line-strong); }
+.formal-pairs td:first-child { width: 42%; color: var(--ink-2); }
+.formal-pairs td:nth-child(2) { font-weight: 600; }
+.formal-pairs td:last-child, .formal-pairs th:last-child { width: 1.25rem; padding-right: 0; }
+.formal-pairs tbody tr:last-child td { border-bottom: 0; }
+.empty-note { margin: 8px 0 0; color: var(--ink-2); }
+
+/* The flashcard: the one bold thing. The answer is set in navy serif under the line and rises into place as the card turns (no highlighter: the user, 2026-12-05). */
+.deck { display: grid; gap: 18px; justify-items: center; }
+.flash { box-sizing: border-box; display: grid; grid-template-rows: auto 1fr auto; width: 100%; max-width: 36rem; min-height: 21rem; padding: 18px 26px 22px; text-align: center; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 20px; box-shadow: 0 1px 0 var(--line), 0 12px 28px -18px rgba(27, 34, 48, 0.35); cursor: pointer; }
+.flash:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.flash-top { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-3); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.flash-face { display: grid; align-content: center; justify-items: center; gap: 22px; padding: 18px 0 8px; }
+.flash-front { margin: 0; font: 600 clamp(1.875rem, 5.5vw, 2.75rem) / 1.15 var(--serif); color: var(--ink); overflow-wrap: anywhere; }
+.flash-back { max-width: 30rem; margin: 0; font-size: 1.125rem; line-height: 1.7; color: var(--ink); }
+.flash-back .answer { margin: 0; font: 600 clamp(1.25rem, 3.4vw, 1.5rem) / 1.35 var(--serif); color: var(--pen-strong); overflow-wrap: anywhere; }
+.jobs-answer { display: grid; gap: 14px; margin: 0; }
+.jobs-answer dd { margin: 2px 0 0; color: var(--ink-2); font-size: 0.9375rem; }
+.flash.turning .flash-back { animation: rise 0.32s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .flash.turning .flash-back { animation: none; } }
+.flash-hint { margin: 0; color: var(--ink-3); font-size: 0.875rem; }
+.flash-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 36rem; }
+.flash-actions.one { grid-template-columns: 1fr; }
+.flash-actions button { min-height: 48px; font-size: 1rem; font-weight: 600; }
+.flash-actions .not-yet { color: var(--ink); background: var(--surface); }
+.flash-actions kbd { margin-left: 8px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 5px; font: 500 0.75rem var(--sans); color: var(--ink-3); }
+.flash-actions .primary kbd { color: inherit; border-color: currentColor; opacity: 0.7; }
+.deck-done { max-width: 36rem; text-align: center; }
+.deck-done h2 { margin-bottom: 8px; }
+.deck-done .flash-actions { margin-top: 18px; }
+
+/* Linking Words: a job per card, its words from basic to most formal. */
+.jobs { display: grid; gap: 16px; }
+.job { padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); container-type: inline-size; }
+.job h2 { margin-bottom: 14px; font-size: 1.125rem; }
+.levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@container (max-width: 38rem) { .levels { grid-template-columns: 1fr; gap: 12px; } }   /* three columns too narrow for a phrase: the levels stack */
+.levels h3 { margin: 0 0 8px; font: 600 0.875rem var(--sans); color: var(--ink-3); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chips li { padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 0.9375rem; line-height: 1.35; background: var(--surface); }   /* a soft box, not a pill: a long marker wraps to two lines and still keeps its shape */
+.levels > div:nth-child(2) .chips li { background: var(--pen-tint); border-color: color-mix(in srgb, var(--pen) 25%, transparent); }
+.levels > div:nth-child(3) .chips li { color: var(--pen-strong); background: var(--pen-tint); border-color: var(--pen); font-weight: 600; }
+.job blockquote { margin: 14px 0 0; padding: 0 0 0 14px; border-left: 3px solid var(--line-strong); color: var(--ink-2); font-style: italic; }
+.job blockquote p { margin: 0 0 6px; }
+
+/* Quiz. */
+.quiz { max-width: 36rem; margin: 0 auto; }
+.quiz .flash { max-width: none; min-height: 0; cursor: default; }   /* as wide as the answers under it */
+.quiz .flash-face { padding: 26px 0 10px; }
+.quiz-ask { margin: 0; color: var(--ink-2); }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.options button { min-height: 52px; font-weight: 600; }
+.options button.right, .options button.right:disabled { color: var(--ok); background: var(--ok-tint); border-color: var(--ok); opacity: 1; }
+.options button.wrong, .options button.wrong:disabled { color: var(--bad); background: var(--bad-tint); border-color: var(--bad); opacity: 1; }
+.options button:disabled { opacity: 0.55; }
+.verdict { margin: 16px 0 0; padding: 14px 16px; border-radius: var(--radius); background: var(--surface); }
+.verdict strong { display: block; margin-bottom: 4px; }
+.verdict p { margin: 0; color: var(--ink-2); }
+.verdict ol { margin: 0; padding-left: 20px; color: var(--ink-2); }
+.quiz .flash-actions { max-width: none; margin-top: 16px; }   /* as wide as the card and the answers (the user, 2026-12-06: the button was narrower) */
+
+/* Essay Rules: one closed card per rule. */
+.rules-tools { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }   /* Open All stays on the search box's line (the user, 2026-12-05) */
+.rules-tools .search-box { flex: 1 1 auto; min-width: 0; margin: 0; }
+.rules-tools .open-all { flex: none; min-height: 44px; padding: 0 18px; white-space: nowrap; }   /* a button of the search box's height, at the rules' right edge */
+.rules { display: grid; gap: 10px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.rule summary { display: grid; grid-template-columns: 4.25rem 1fr auto; gap: 12px; align-items: baseline; padding: 14px 18px; cursor: pointer; list-style: none; font-weight: 600; }
+.rule summary::-webkit-details-marker { display: none; }
+.rule summary::after { content: ""; align-self: center; width: 8px; height: 8px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); transform: rotate(45deg) translateY(-3px); transition: transform 0.15s; }
+.rule[open] summary::after { transform: rotate(-135deg) translate(-2px, -1px); }
+.rule summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: var(--radius); }
+.rule-n { color: var(--ink-3); font: 500 0.875rem var(--sans); font-variant-numeric: tabular-nums; }
+.rule-body { padding: 0 18px 16px calc(18px + 4.25rem + 12px); color: var(--ink-2); }
+.rule-body p { margin: 0 0 10px; }
+.rule-body ul { margin: 0 0 6px; padding-left: 18px; color: var(--ink); }
+
+/* Linking Words, read: the file's parts one under another. */
+.sheet-part { margin-top: 26px; }
+.sheet-part:first-child { margin-top: 0; }
+.sheet-part > h3 { margin: 0 0 12px; font: 600 1.25rem var(--serif); }
+.sheet-part > .part-note { margin: -6px 0 12px; color: var(--ink-2); font-size: 0.9375rem; }
+.marker-group { padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--radius); }
+.marker-group + .marker-group { margin-top: 12px; }
+.marker-group h4 { margin: 0 0 6px; font-size: 1.0625rem; }
+.marker-group > p { margin: 0 0 10px; color: var(--ink-2); }
+.marker-group ul, .job-examples { margin: 0; padding: 0 0 0 14px; list-style: none; border-left: 3px solid var(--line-strong); color: var(--ink-2); font-style: italic; }
+.marker-group li + li { margin-top: 6px; }
+.connectors + .connectors { margin-top: 12px; }
+.study-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.study-table th, .study-table td { padding: 9px 12px 9px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.study-table thead th { color: var(--ink-2); font-weight: 600; border-bottom-color: var(--line-strong); }
+.study-table tbody tr:last-child > * { border-bottom: 0; }
+.study-table td.strong { font-weight: 600; }
+.study-table td.eg { color: var(--ink-2); font-style: italic; }
+.study-table-scroll { overflow-x: auto; }
+
+/* Essay Rules: the rules' own paragraphs, lists, examples and tables. */
+.rule .aside { display: block; margin-top: 2px; color: var(--ink-2); font-weight: 400; font-size: 0.9375rem; }
+.rule-body h4 { margin: 14px 0 8px; font-size: 1rem; color: var(--ink); }
+.rule-body .eg { margin: 0 0 8px; padding: 8px 12px; border-left: 3px solid var(--line-strong); background: var(--paper); color: var(--ink); }
+.rule-body .rule-from { margin: 12px 0 0; color: var(--ink-3); font-size: 0.875rem; }
+.rule-body .study-table { margin: 4px 0 12px; }
+.word-table { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: 4px 16px; margin: 4px 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.word-table h5 { grid-column: 1 / -1; margin: 0 0 4px; font-size: 0.9375rem; }
+.word-table ul { margin: 0; padding: 0; list-style: none; }
+.word-table .w li { font-weight: 600; color: var(--ink); }
+.word-table .x { font-style: italic; }
+.word-table li + li { margin-top: 4px; }
+.rules-empty { margin: 8px 0 0; color: var(--ink-2); }
+/* Example sentences are justified and hyphenated (the user, 2026-12-05), like the reading passages: Linking Words' examples and connector table, and every example in Essay Rules. A line on its own stays left-aligned. */
+.marker-group li, .study-table td.eg, .rule-body .eg, .rule-body .study-table td, .word-table .x li, .b6-text p { text-align: justify; hyphens: auto; }   /* .b6-text: the sample answer and her corrected text */
+
+/* Band 6 to 7: four steps, in order. */
+.b6 { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.b6 > li { counter-increment: step; }
+.b6 > li > h2 { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 1.1875rem; }
+.b6 > li > h2::before { content: counter(step); display: grid; place-items: center; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; color: #fff; background: var(--pen); font: 650 0.9375rem var(--sans); }
+.b6 .by { margin: 0 0 14px; color: var(--ink-2); }
+.b6 .by cite { font-style: normal; font-weight: 600; color: var(--ink); }
+.study-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 16px; padding: 0; list-style: none; font-size: 0.875rem; color: var(--ink-2); }
+.study-legend li { display: flex; align-items: center; gap: 7px; }
+.study-legend i { display: inline-block; width: 1.6rem; height: 0.85rem; border-radius: 3px; }
+.b6-text p { margin: 0 0 6px; font: 1.0625rem / 1.75 var(--serif); }
+.b6-text mark { padding: 1px 0; color: inherit; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.b6-text mark.b56, .study-legend .b56 { background: color-mix(in srgb, var(--hi) 70%, white); }
+.b6-text mark.b7, .study-legend .b7 { background: color-mix(in srgb, var(--ok) 28%, white); }
+.b6-text .said, .study-legend .said { background: var(--bad-tint); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--bad) 55%, transparent); -webkit-box-decoration-break: clone; box-decoration-break: clone; }   /* clone: a comment over two lines is underlined on each line; without it Firefox draws one box across both and its line runs off the text */
+.b6-text sup { margin-left: 1px; color: var(--bad); font: 700 0.75rem / 1 var(--sans); vertical-align: 0.5em; }   /* her comment's number: red type, no disc */
+.study-notes { display: grid; gap: 8px; margin: 10px 0 20px; padding: 0; list-style: none; }
+.study-notes li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 8px; padding: 10px 14px; border-left: 3px solid var(--bad); border-radius: 0 var(--radius-sm, 8px) var(--radius-sm, 8px) 0; background: var(--paper); font-size: 0.9375rem; color: var(--ink-2); }
+.study-notes li b { color: var(--bad); font-variant-numeric: tabular-nums; }
+.order-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.order-cols h3 { margin: 0 0 8px; font: 600 0.9375rem var(--sans); color: var(--ink-2); }
+.order-cols ol { margin: 0; padding-left: 22px; }
+.order-cols li { margin-bottom: 6px; }
+.order-cols .order-cards { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }   /* her four ideas, dragged into order */
+.order-cols .order-cards li { margin: 0; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 6px 8px 12px; background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); cursor: grab; user-select: none; -webkit-user-select: none; }
+.order-cards li:hover { border-color: var(--pen); }
+.order-cards .place { font: 600 1.25rem / 1 var(--serif); color: var(--pen); text-align: center; font-variant-numeric: tabular-nums; }
+.order-cards .idea { font-weight: 500; line-height: 1.4; }
+.order-cards .grip { display: grid; place-items: center; width: 34px; min-height: 40px; padding: 0; color: var(--ink-3); font-size: 1.25rem; background: none; border: 0; box-shadow: none; cursor: grab; touch-action: none; }
+.order-cards .grip:hover:not(:disabled) { color: var(--pen); background: var(--pen-tint); }
+.order-cards.sorting, .order-cards.sorting * { cursor: grabbing; }
+.order-cards li.lifted { position: relative; z-index: 1; border-color: var(--pen); background: var(--pen-tint); box-shadow: 0 10px 24px -12px rgba(27, 34, 48, 0.45); }
+.order-cards li.right, .order-cards li.wrong { cursor: default; grid-template-columns: 1.5rem minmax(0, 1fr); padding-right: 12px; }
+.order-cards li.right { background: var(--ok-tint); border-color: var(--ok); }
+.order-cards li.right .place { color: var(--ok); }
+.order-cards li.wrong { background: var(--bad-tint); border-color: var(--bad); }
+.order-cards li.wrong .place { color: var(--bad); }
+.order-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.b6 textarea { box-sizing: border-box; width: 100%; min-height: 6rem; margin: 4px 0 12px; }
+.b6-text del { color: var(--bad); text-decoration-thickness: 1.5px; }
+.b6-text ins { color: var(--ok); font-weight: 650; text-decoration: none; }
+.b6-text.final del { display: none; }
+.b6-text.final ins { color: inherit; font-weight: inherit; }
+.b6-text.final .said { background: none; box-shadow: none; }
+.b6-text.final sup { display: none; }
+.view-seg { max-width: 19rem; margin-bottom: 16px; }
+
+/* The two buttons beside the IELTS title move together when the row is too narrow for them. */
+
+
+@media (max-width: 760px) {
+  .study-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .study-rail { position: static; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .rail-where { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 8px 14px; text-align: left; background: none; border: 0; box-shadow: none; }
+  .rail-where-text { display: grid; min-width: 0; }
+  .rail-where-text span { color: var(--ink-3); font-size: 0.8125rem; font-weight: 500; }
+  .rail-where strong { font-size: 1.0625rem; }
+  .study-rail .rail-body { display: none; padding: 0 14px 2px; border-top: 1px solid var(--line); }
+  .study-rail.open .rail-body { display: block; }
+}
+@media (max-width: 640px) {
+  .study-card { padding: 18px 16px; border-radius: 14px; }
+  .formal-pairs td:first-child { width: 44%; }
+  .flash { min-height: 17rem; padding: 14px 16px 18px; border-radius: 16px; }
+  .levels { grid-template-columns: 1fr; gap: 12px; }
+  .job { padding: 16px; }
+  .options { grid-template-columns: 1fr; }
+  .rule summary { grid-template-columns: 1fr auto; gap: 2px 10px; padding: 13px 14px; }
+  .rule-n { grid-column: 1; }
+  .rule summary .t { grid-column: 1; }
+  .rule summary::after { grid-row: 1 / span 2; grid-column: 2; }
+  .rule-body { padding: 0 14px 14px; }
+  .word-table { grid-template-columns: 1fr; }
+  .marker-group { padding: 14px 16px; }
+    .order-cols { grid-template-columns: 1fr; }
+  .b6-text p { font-size: 1rem; }
+  .view-seg { max-width: none; }
+  .flash-actions kbd { display: none; }
+  .flash { min-height: 15rem; }
+  .sheet-title h2 { font-size: 1.5rem; }
+  .sublists { grid-template-columns: minmax(0, 1fr); }   /* the label above, the buttons in two even rows of five */
+  .sublists .field-label { display: block; margin-bottom: 0; }
+  .sublists .sublist-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .sublist-row button { width: auto; height: 2.75rem; }
+  .task-empty { padding: 28px 18px; }
+}
+
+/* Practise, Anki-style (2026-12-05, from the approved preview `mockups/ielts-study-anki.html`): the counts, the Today panel, Word List's decks, the review and its four buttons. */
+.counts { display: flex; gap: 14px; margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.counts span { padding-bottom: 2px; border-bottom: 2px solid transparent; }
+.counts .new { color: var(--pen); }
+.counts .lrn { color: var(--bad); }
+.counts .due { color: var(--ok); }
+.counts .on { border-bottom-color: currentColor; }
+.counts .zero { color: var(--ink-3); font-weight: 500; }
+
+/* The deck's Today panel: three counts like a ledger, then Study Now. */
+.today { box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: 26px 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.today h3 { margin: 0 0 14px; font: 600 1.375rem var(--serif); }
+.today dl { display: grid; grid-template-columns: 1fr auto; margin: 0 0 18px; }
+.today dt, .today dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.today dt { color: var(--ink-2); }
+.today dt small { display: block; color: var(--ink-3); font-size: 0.8125rem; }
+.today dd { font: 650 1.25rem var(--sans); font-variant-numeric: tabular-nums; text-align: right; }
+.today dd.new { color: var(--pen); } .today dd.lrn { color: var(--bad); } .today dd.due { color: var(--ok); }
+.today dd.zero { color: var(--ink-3); font-weight: 500; }
+.today .primary { width: 100%; min-height: 50px; font-size: 1.0625rem; }
+.today .per-day { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0 0 18px; color: var(--ink-2); font-size: 0.9375rem; }
+.today .per-day .speak-seg { width: 10.5rem; height: 2.25rem; }
+.today .per-day .speak-seg button { font-size: 0.875rem; }
+
+/* Word List: Anki's deck list, a row per sublist. */
+/* Fixed columns: the deck's name takes what is left, the three counts share one width and stand centred under their names. */
+.deck-list { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.deck-list th, .deck-list td { padding: 10px 8px; text-align: center; border-bottom: 1px solid var(--line); }
+.deck-list th:first-child, .deck-list td:first-child { padding-left: 0; text-align: left; }
+.deck-list th.n { width: 5.25rem; }
+.deck-list th.go { width: 5.5rem; }
+.deck-list td:last-child, .deck-list th:last-child { padding-right: 0; text-align: right; }
+.deck-list thead th { color: var(--ink-2); font-size: 0.875rem; font-weight: 600; border-bottom-color: var(--line-strong); }
+.deck-list tbody tr:last-child td { border-bottom: 0; }
+.deck-list td.name { font: 600 1.0625rem var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The columns follow the card's own width, not the window's: at half a screen the card was too narrow for five columns and "Sublist 10" ran into its count (2026-12-05). */
+.deck-list button { min-height: 36px; padding: 4px 14px; font-size: 0.875rem; }
+.study-card.decks { container-type: inline-size; }
+/* A narrow card keeps all four figures (the user, 2026-12-05: the Learning column must stay): the deck's number alone ("Sublist" is still read out), tighter columns. */
+@container (max-width: 27rem) {
+  .deck-list th:first-child { width: 2rem; }
+  .deck-list th.n { width: auto; }
+  .deck-list th.go { width: 3.75rem; }
+  .deck-list th, .deck-list td { padding-inline: 2px; }
+  .deck-list thead th { padding-inline: 0; font-size: 0.75rem; }
+  .deck-list td.name .deck-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .deck-list button { padding: 4px 8px; }
+}
+.deck-list .new { color: var(--pen); font-weight: 650; } .deck-list .lrn { color: var(--bad); font-weight: 650; } .deck-list .due { color: var(--ok); font-weight: 650; }
+.deck-list .zero { color: var(--ink-3); font-weight: 400; }
+
+/* The review: counts, All Decks and Undo over the card; the answer under a rule, the question kept above it, as in Anki. */
+.review-top { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 36rem; }
+.review-links { display: flex; gap: 16px; }
+.review-top .text-button { min-height: 36px; font-size: 0.9375rem; }
+.flash .rule-line { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--line-strong); }
+.flash.shown { cursor: default; }
+.flash.shown .flash-face { gap: 18px; }
+.ease { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 36rem; }
+.ease button { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 74px; padding: 8px 4px; font-size: 1rem; font-weight: 650; background: var(--surface); }   /* three lines: the key, the word, when it comes back (the user, 2026-12-05) */
+.ease button small { color: var(--ink-3); font: 500 0.8125rem var(--sans); font-variant-numeric: tabular-nums; }
+.ease .again { color: var(--bad); } .ease .hard { color: var(--ink-2); } .ease .good { color: var(--ok); } .ease .easy { color: var(--pen); }
+.ease .again:hover:not(:disabled) { background: var(--bad-tint); } .ease .good:hover:not(:disabled) { background: var(--ok-tint); } .ease .easy:hover:not(:disabled) { background: var(--pen-tint); }
+.ease kbd { margin-bottom: 2px; min-width: 1.25rem; padding: 0 5px; border: 1px solid var(--line-strong); border-radius: 5px; font: 500 0.6875rem / 1.35 var(--sans); color: var(--ink-3); }
+.show-answer kbd { margin-left: 6px; padding: 0 5px; border: 1px solid var(--line-strong); border-radius: 5px; font: 500 0.6875rem var(--sans); color: var(--ink-3); }
+.answer-bar { width: 100%; max-width: 36rem; }
+.show-answer { width: 100%; min-height: 52px; font-size: 1.0625rem; font-weight: 650; }
+.show-answer kbd { color: inherit; border-color: currentColor; opacity: 0.7; }
+.done-next { margin: 4px 0 0; color: var(--ink-2); }
+
+@media (max-width: 640px) {
+  .today { padding: 18px 16px; border-radius: 16px; }
+  /* the card's buttons sit right under the card, not pinned at the screen's foot: it is a flash card (the user, 2026-12-06) */
+  .deck > .ease { gap: 6px; }
+  .deck > .ease button { min-height: 54px; padding: 4px 2px; font-size: 0.9375rem; }
+  .show-answer { min-height: 50px; font-size: 1rem; }
+  .ease kbd, .show-answer kbd { display: none; }
+}
+
+/* Write mode (Word List, Formal Words, Linking Words), from the approved preview mockups/ielts-study-write.html. */
+
+/* The round's progress: a segment per question, in order. */
+.write-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 36rem; }
+.write-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; flex: 1; height: 6px; margin: 0; padding: 0; list-style: none; }
+.write-track li { border-radius: 999px; background: var(--line); }
+.write-track li.right { background: var(--ok); }
+.write-track li.wrong { background: var(--bad); }
+.write-track li.now { background: var(--pen); }
+.write-top .write-tally { color: var(--ink-3); font-size: 0.875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* The question: the prompt in serif, what to write under it, then the answer line, where you write in the same serif. */
+.write .flash { cursor: default; min-height: 0; }
+.write .flash-face { gap: 10px; padding: 22px 0 6px; }
+.write-ask { margin: 0; color: var(--ink-2); font-size: 1rem; }
+.write-ask b { color: var(--ink); font-weight: 650; }
+.answer-line { display: grid; gap: 6px; width: 100%; margin-top: 18px; text-align: left; }
+.answer-line label { color: var(--ink-3); font-size: 0.875rem; }
+.answer-line input { box-sizing: border-box; width: 100%; padding: 6px 2px 8px; font: 500 1.5rem / 1.3 var(--serif); color: var(--ink); background: transparent; border: 0; border-bottom: 2px solid var(--line-strong); border-radius: 0; box-shadow: none; }
+.answer-line input:focus { outline: none; border-bottom-color: var(--pen); }
+.answer-line input:focus-visible { outline: none; box-shadow: 0 1px 0 var(--pen); }
+.answer-line.right input { border-bottom-color: var(--ok); color: var(--ok); }
+.answer-line.missed input { border-bottom-color: var(--bad); }
+
+/* After checking: the verdict, your answer corrected letter by letter (struck red: not in the answer; green: missing), and the answer. */
+.write-result { display: grid; gap: 10px; width: 100%; margin-top: 16px; text-align: left; }
+.write-result .says { margin: 0; font-weight: 650; }
+.write-result .says.right { color: var(--ok); }
+.write-result .says.missed { color: var(--bad); }
+.write-result dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; align-items: baseline; }
+.write-result dt { color: var(--ink-3); font-size: 0.875rem; }
+.write-result dd { margin: 0; font: 1.25rem / 1.4 var(--serif); overflow-wrap: anywhere; }
+.write-result dd.correct { color: var(--ok); font-weight: 600; }
+.write-result del { padding: 0 1px; color: var(--bad); background: var(--bad-tint); border-radius: 3px; text-decoration-thickness: 2px; }
+.write-result ins { padding: 0 1px; color: var(--ok); background: var(--ok-tint); border-radius: 3px; font-weight: 700; text-decoration: none; }
+.write-result .also { margin: 0; color: var(--ink-2); font-size: 0.9375rem; }
+
+.write-actions { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; max-width: 36rem; }
+.write-actions button { min-height: 48px; padding: 0 18px; font-size: 1rem; font-weight: 600; }
+.write-actions .primary { flex: 1; }
+.write-actions kbd { margin-left: 8px; padding: 0 5px; border: 1px solid currentColor; border-radius: 5px; font: 500 0.6875rem var(--sans); opacity: 0.7; }
+.write-actions .quiet { color: var(--ink-2); background: var(--surface); }
+
+/* The setup and the end of a round use the Today panel's frame. */
+.write-setup p.about { margin: -4px 0 16px; color: var(--ink-2); }
+.write-setup p.about.count { margin-top: -10px; color: var(--ink-3); font-size: 0.9375rem; }
+.write-setup .opt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.9375rem; }
+.write-setup .opt:last-of-type { border-bottom: 1px solid var(--line); }
+.write-start { margin-top: 18px; text-align: left; }
+.today .today-start { margin-top: 0; }   /* Study Now is in the Start bar at every width, like Start Quiz and Start Writing (the user, 2026-12-06) */
+.write-start > div:first-child { flex: 1 1 10rem; min-width: 0; }
+:is(.write-setup, .today) :is(.write-start, .today-start) button { flex: none; width: auto; min-height: 0; padding: 10px 16px; font-size: 1rem; }   /* the same button as the GRE and IELTS pages' Start bar (42 px, 16 px type), not the card's 50 px one (the user, 2026-12-07) */   /* not the card's full-width button: the bar's text stands beside it */
+.write-start strong { font-size: 1rem; }
+.write-setup .opt .speak-seg { width: 13.5rem; height: 2.25rem; }
+.write-setup .opt .speak-seg button { font-size: 0.875rem; }
+.write-score { margin: 0 0 4px; font: 600 2.75rem / 1.1 var(--serif); color: var(--ink); text-align: center; font-variant-numeric: tabular-nums; }
+.write-score small { display: block; margin-top: 4px; font: 500 1rem var(--sans); color: var(--ink-2); }
+.missed-list { display: grid; margin: 16px 0 18px; padding: 0; list-style: none; text-align: left; }
+.missed-list li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line); }
+.missed-list .q { font: 600 1.0625rem var(--serif); }
+.missed-list .a { font-size: 0.9375rem; color: var(--ink-2); }
+.missed-list .a del { color: var(--bad); }
+.missed-list .a b { color: var(--ok); }
+
+/* Word List: the word's own part of speech under it, as a dictionary prints it; then which form to write. */
+.write .pos { margin: -6px 0 4px; font: italic 1.0625rem var(--serif); color: var(--ink-3); }
+.write-ask b { color: var(--pen-strong); }
+.write-setup .opt.grid { display: grid; justify-content: stretch; }   /* the sublists and the kinds to ask for: the label above, the choices under it */
+.write-setup .sublist-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.write-setup .sublist-row button { width: auto; }
+.write-score:focus { outline: none; }   /* focused only so a screen reader reads the result */
+/* Each kind a box of one size in even columns, like the sublists above it (the user, 2026-12-05); a ticked one pale blue. */
+.kind-boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; }
+.kind-boxes label { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 40px; padding: 0 12px; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 8px; cursor: pointer; }
+.kind-boxes label.on { background: var(--pen-tint); border-color: var(--pen); }
+.kind-boxes label.none { color: var(--ink-3); }   /* a kind the chosen packs have no question for */
+.kind-boxes label:hover { border-color: var(--pen); }
+.kind-boxes input { width: 18px; height: 18px; margin: 0; accent-color: var(--pen); cursor: pointer; }
+.write .reroll { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin-top: -2px; padding: 0 10px; font-size: 0.875rem; font-weight: 600; color: var(--pen); }
+.write .reroll:disabled { color: var(--ink-3); }
+
+/* A word family as a table of forms (the cards and Read): a group of rows per part, its name heading the base forms' column and each
+   kind of form heading its own; opposites and other spellings on rows of their own, named in the narrow column at the left. */
+.forms-wrap { min-width: 0; overflow-x: auto; }   /* always columns (the user, 2026-12-05); a table wider than its box scrolls sideways inside it */
+.forms-wrap.more { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }   /* more of the table to the right */
+.forms-wrap:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; border-radius: 4px; }
+.forms-table { width: max-content; border-collapse: collapse; text-align: left; }
+.forms-table th, .forms-table td { padding: 2px 18px 2px 0; vertical-align: baseline; white-space: nowrap; }
+.forms-table tr > :last-child { padding-right: 0; }
+.forms-table tbody + tbody tr:first-child > * { padding-top: 10px; border-top: 1px solid var(--line); }
+.forms-table tbody tr:last-child > * { padding-bottom: 8px; }
+.forms-table tbody:last-child tr:last-child > * { padding-bottom: 0; }
+.forms-table .part { color: var(--ink-3); font: 600 0.8125rem var(--sans); }
+.forms-table .col { color: var(--ink-3); font: italic 400 0.875rem var(--serif); }
+.forms-table .base { color: var(--ink); font-weight: 550; }
+.forms-table .form { color: var(--ink-2); }
+.forms-table strong { color: var(--ink); font-weight: 700; }
+/* "opposite", "US" and "also" name their row at its end, after the forms, so every table starts under its headword. */
+.forms-table .tag { color: var(--ink-3); font: italic 0.875rem var(--serif); }
+.forms-table:not(.tagged) .tag { display: none; }
+.forms-table tr.spelling .base, .forms-table tr.spelling .form { color: var(--ink-3); font-weight: 400; }
+.forms-table td > :is(span, strong) + :is(span, strong)::before { content: ' / '; color: var(--ink-3); font-weight: 400; }
+.forms-table .of { margin-left: 2px; color: var(--ink-3); font: italic 400 0.875rem var(--serif); }
+@media (max-width: 640px) { .forms-table th, .forms-table td { padding-right: 12px; } .families .forms-wrap { font-size: 0.875rem; } }
+
+
+@media (max-width: 640px) {
+  .answer-line input { font-size: 1.3125rem; }
+  .write-actions { flex-wrap: nowrap; }   /* the two buttons on one line (the user, 2026-12-05) */
+  .write-actions > button { flex: 1 1 0; min-width: 0; padding-inline: 10px; }
+  .write-actions kbd { display: none; }
+  /* A tighter card, so the word, the answer box and the buttons fit above the keyboard. */
+  .write .flash { padding: 12px 16px 14px; }
+  .write .flash-face { gap: 6px; padding: 12px 0 2px; }
+  .write .flash-front { font-size: 2rem; }
+  .answer-line { margin-top: 8px; gap: 2px; }
+  .write-setup .opt .speak-seg { width: 100%; }
+  .kind-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* a thumb's size on a phone: the switches at the app's own pill height, each box's row and Random Form at least 42 px */
+  .write-setup .opt .speak-seg, .today .per-day .speak-seg { height: 2.75rem; }
+  .kind-boxes label { min-height: 44px; }
+  .write .reroll { min-height: 42px; }
+}
+@media (max-width: 480px) {
+}
+@media (max-width: 400px) {
+  .write-setup .sublist-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* A phone (with the tab bar): Start Writing in the pinned Start bar, and no tab bar while a round is open (the user, 2026-12-05). */
+@media (max-width: 820px) {
+  .write-setup.starting, .today { margin-bottom: calc(var(--start-bar-room) - 1rem); }
+  .write-start, .today-start { position: fixed; z-index: 4; left: 0; right: 0; bottom: calc(var(--tabbar-h) + var(--safe-bottom)); margin: 0; gap: 6px 12px; flex-wrap: nowrap; padding: 8px max(16px, var(--safe-right)) 8px max(16px, var(--safe-left)); border-radius: 0; box-shadow: 0 -6px 16px rgb(27 34 48 / 0.16); }
+  :is(.write-start, .today-start) > div:first-child { flex: 1 1 8rem; min-width: 0; }
+  :is(.write-start, .today-start) :is(strong, p) { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  :is(.write-start, .today-start) strong { font-size: 0.9375rem; }
+  :is(.write-start, .today-start) p { margin: 0; font-size: 0.8125rem; }
+  :is(.write-setup, .today) :is(.write-start, .today-start) button { min-height: 42px; padding: 6px 12px; }
+  .today .today-start .primary { width: auto; min-height: 42px; font-size: 1rem; }   /* the bar's button, not the card's full-width one: its text stands beside it */
+}
+
+/* Practise, Write and Quiz, full screen (the user, 2026-12-05): the top bar, then a stage that scrolls on its own, the cards centred in it.
+   --keyboard is the height an open phone keyboard covers (set by Write's useAboveKeyboard), so the stage can scroll the buttons above it. */
+.study-focus .study-stage { flex: 1; min-height: 0; overflow-y: auto; padding: 32px max(20px, var(--safe-right)) calc(32px + var(--keyboard, 0px)) max(20px, var(--safe-left)); }
+.study-stage > .deck, .study-stage > .quiz { width: 100%; max-width: 40rem; margin: 0 auto; }
+.study-stage .write-setup { max-width: 36rem; }   /* a round's result */
+@media (max-width: 640px) {
+  .study-focus .study-stage { padding: 18px max(16px, var(--safe-right)) calc(18px + var(--safe-bottom) + var(--keyboard, 0px)) max(16px, var(--safe-left)); }
+}
+
+/* Previous Sessions (`StudySessions.tsx`, from `mockups/ielts-study-sessions.html`): its rows are the app's own `.session-row` (as My Sessions'). */
+/* The contents' three heads (Writing, Speaking, Previous Sessions) are one row: an icon, the name in the serif, and an arrow if it folds. Pointed at, a white box
+   comes round the row, as round the sheets below; Previous Sessions, last under Speaking and as big, is pale blue while open (the user, 2026-12-06). */
+.rail-skill-head { justify-content: flex-start; gap: 10px; width: calc(100% + 20px); margin-inline: -10px; padding: 0 10px; border-radius: var(--radius-sm, 8px); }
+.rail-skill-head > span { flex: 1; min-width: 0; text-align: left; }
+.rail-skill-head .rail-icon { width: 22px; height: 22px; color: var(--ink-2); }
+@media (hover: hover) { .rail-skill-head:hover:not(:disabled) { background: var(--surface); } }
+.rail-skill-head.study-history[aria-current="page"] { color: var(--pen-strong); background: var(--pen-tint); }
+.rail-skill-head.study-history[aria-current="page"] .rail-icon { color: var(--pen-strong); }
+.study-history-group { margin-top: 2px; margin: 0; padding-top: 8px; border-top: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+.study-empty { padding: 24px 20px; }
+.study-empty h2 { font-size: 1.375rem; }
+.study-empty p { margin-bottom: 14px; }
+.study-week { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; padding: 16px 20px; margin-bottom: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.study-week h3 { margin: 0; font: 600 1.125rem var(--serif); }
+.study-week p { grid-column: 1; margin: 0; color: var(--ink-2); }
+.study-week p span { white-space: nowrap; }   /* a line breaks between the facts, never inside one */
+.study-days { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-auto-flow: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.study-days li { display: grid; justify-items: center; gap: 4px; min-width: 2.5rem; font-size: 0.8125rem; color: var(--ink-3); }
+.study-days i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--surface); }
+.study-days .on i { background: var(--ok); border-color: var(--ok); }
+.study-days .now i { box-shadow: 0 0 0 3px var(--pen-tint); border-color: var(--pen); }
+.study-days b { font-weight: 650; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.study-days .off b { color: var(--ink-3); font-weight: 500; }
+.study-filter { margin: 0 0 16px; }
+.study-filter .speak-seg { max-width: 24rem; height: 2.375rem; }
+.study-filter .speak-seg button { font-size: 0.875rem; }
+.study-day { margin: 22px 0 8px; font: 600 1.0625rem var(--serif); color: var(--ink); }
+.study-day small { margin-left: 8px; font: 500 0.875rem var(--sans); color: var(--ink-3); }
+.study-session-text { display: grid; gap: 2px; }
+.study-session-text strong { font-weight: 650; }
+.study-sessions > .session-row > button { width: 7rem; min-width: 7rem; }   /* Retry is one size on every row */
+.study-mix { display: flex; width: 9rem; height: 6px; gap: 2px; margin: 8px 0 0; padding: 0; list-style: none; }
+.study-mix li { border-radius: 999px; min-width: 4px; }
+.study-mix .a { background: var(--bad); } .study-mix .h { background: var(--hi); } .study-mix .g { background: var(--pen); } .study-mix .e { background: var(--ok); }
+.study-sessions p.study-mixtext { margin: 2px 0 0; color: var(--ink-3); font-size: 0.8125rem; }
+.study-sessions p.study-missed { margin: 6px 0 0; color: var(--ink-2); font-size: 0.9375rem; }
+.study-missed b { color: var(--bad); font-weight: 650; }
+.study-sessions .badge.pill { min-width: 7rem; justify-content: center; text-align: center; }   /* every pill one width, so they stand in one column */
+.study-sessions .badge.pill.quiet { border-color: var(--line-strong); background: var(--paper); color: var(--ink-2); }
+.study-more { display: block; margin: 18px auto 0; }
+@media (max-width: 640px) {
+  .study-week { grid-template-columns: minmax(0, 1fr); }
+  .study-days { grid-column: 1; grid-row: auto; justify-content: space-between; }
+}
+
+/* Writing Task 1 (the user, 2026-12-06; the approved preview mockups/ielts-study-task1.html): every class starts with t1-. */
+/* Report Structure: a real sequence, so its steps are numbered and joined by a line. */
+.t1-budget { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 10px; }
+.t1-budget > div { display: grid; align-content: start; gap: 3px; padding: 14px 18px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line-strong); }
+.t1-budget b { font: 600 1.0625rem var(--serif); color: var(--ink); }
+.t1-budget span { color: var(--ink); font-size: 0.9375rem; font-weight: 600; }
+.t1-budget em { color: var(--ink-2); font-size: 0.875rem; font-style: normal; }
+.t1-budget-note { margin: 0 0 22px; color: var(--ink-2); font-size: 0.9375rem; }
+.t1-steps { display: grid; margin: 0; padding: 0; list-style: none; }
+.t1-step { position: relative; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0 16px; padding-bottom: 26px; }
+.t1-step::before { content: ""; position: absolute; left: calc(1.125rem - 1px); top: 2.5rem; bottom: 4px; width: 2px; background: var(--line); }
+.t1-step:last-child { padding-bottom: 0; }
+.t1-step:last-child::before { display: none; }
+.t1-no { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--pen-strong); color: #fff; font: 600 1.0625rem var(--serif); }
+.t1-step.none .t1-no { background: var(--paper); color: var(--ink-3); border: 1.5px dashed var(--ink-3); }
+.t1-step.none h3 { color: var(--ink-2); }
+.t1-step h3 { margin: 4px 0 2px; font: 600 1.25rem var(--serif); }
+.t1-step h3 small { margin-left: 10px; font: 500 0.875rem var(--sans); color: var(--ink-3); }
+.t1-step > div > p { margin: 0 0 12px; color: var(--ink-2); }
+.t1-step .chips { margin: 0 0 12px; }
+.t1-pair { display: grid; gap: 8px; margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.t1-pair p { margin: 0; color: var(--ink-2); font-style: italic; }
+.t1-pair b { font-style: normal; font-weight: 650; color: var(--ink); }
+.t1-pair s { text-decoration-color: var(--bad); }
+
+/* The introduction builder: one word from each column makes the sentence. */
+.t1-build { margin: 4px 0 14px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.t1-build-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 14px; }
+.t1-build h4 { margin: 0 0 8px; font: 600 0.875rem var(--sans); color: var(--ink-3); }
+.t1-build ul { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.t1-build button { width: 100%; min-height: 32px; padding: 3px 8px; font-size: 0.9rem; font-weight: 500; text-align: left; border-radius: var(--radius-sm); }
+.t1-build button[aria-pressed="true"] { background: var(--pen-tint); border-color: var(--pen); color: var(--pen-strong); font-weight: 650; }
+.t1-sentence { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font: 600 1.375rem / 1.4 var(--serif); color: var(--pen-strong); }
+.t1-sentence i { font-style: normal; color: var(--ink-3); font-weight: 500; }
+
+/* Trend Words: each direction is a card with a small picture of the line it describes. */
+.t1-groups { display: grid; gap: 16px; }
+.t1-group { container-type: inline-size; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); }
+.t1-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.t1-cols h3 { margin: 0 0 8px; font: 600 0.875rem var(--sans); color: var(--ink-3); }
+.t1-cols .chips li { background: var(--surface); }
+.t1-cols > div:nth-child(2) .chips li { background: var(--pen-tint); border-color: color-mix(in srgb, var(--pen) 25%, transparent); }
+.t1-patterns { display: grid; gap: 16px; }
+.t1-ptable { container-type: inline-size; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow-x: auto; }
+.t1-ptable:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.t1-ptable table { width: 100%; min-width: calc(var(--cols) * 7.25rem); border-collapse: collapse; table-layout: fixed; }
+.t1-ptable caption { padding: 14px 18px 10px; text-align: left; font: 600 1rem var(--serif); color: var(--ink); }
+.t1-ptable th { padding: 10px 14px; text-align: left; font: 600 0.9375rem var(--sans); color: var(--ink); background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line-strong); }
+.t1-ptable th { vertical-align: top; }
+.t1-ptable th b { display: grid; place-items: center; width: fit-content; min-width: 1.5rem; height: 1.5rem; margin: 0 0 6px; padding: 0 4px; font: 700 0.8125rem var(--sans); color: #fff; background: var(--pen); border-radius: 0.75rem; }
+.t1-ptable th + th, .t1-ptable td + td { border-left: 1px solid var(--line); }
+.t1-ptable td { padding: 4px 14px 10px; vertical-align: top; }
+.t1-ptable ul { margin: 0; padding: 0; list-style: none; }
+.t1-ptable li { padding: 8px 0; color: var(--ink); font-size: 0.9375rem; line-height: 1.45; border-top: 1px dashed var(--line); }
+.t1-ptable li:first-child { border-top: 0; }
+.t1-ptable li span { white-space: nowrap; }
+.t1-ptable li i { margin: 0 2px; color: var(--ink-3); font-style: normal; }
+@container (max-width: 34rem) {
+  .t1-ptable caption { padding: 12px 12px 8px; }
+  .t1-ptable th { padding: 8px 8px; font-size: 0.875rem; }
+  .t1-ptable td { padding: 2px 8px 8px; }
+  .t1-ptable li { font-size: 0.875rem; }
+}
+.t1-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.t1-chart { margin: 0; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.t1-chart svg { display: block; width: 100%; height: auto; margin-bottom: 10px; }
+.t1-chart .axis { stroke: var(--ink-3); stroke-width: 1.2; fill: none; }
+.t1-chart .grid { stroke: var(--line); stroke-width: 1; }
+.t1-chart .line { fill: none; stroke: var(--pen); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.t1-chart .dot { fill: var(--pen-strong); }
+.t1-chart text { fill: var(--ink-3); font: 500 11px var(--sans); }
+.t1-chart .val { fill: var(--ink); font-weight: 650; }
+.t1-chart figcaption { display: grid; gap: 6px; font-size: 0.9375rem; color: var(--ink-2); }
+.t1-chart figcaption strong { color: var(--ink); font-weight: 650; }
+.t1-chart figcaption p { margin: 0; }
+.t1-chart figcaption em { font-style: italic; }
+.t1-caveat { margin: 10px 0 0; color: var(--ink-3); font-size: 0.8125rem; }
+
+/* Numbers and Dates: each number sits against a bar of its own size, so the phrase and the amount are seen together. */
+.study-card + .t1-two { margin-top: 14px; }   /* the preposition cards under the dates table */
+.t1-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.t1-rule { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.t1-rule h4 { margin: 0 0 8px; font: 600 1rem var(--serif); }
+.t1-rule p { margin: 0 0 8px; color: var(--ink-2); font-size: 0.9375rem; }
+.t1-rule .eg { margin: 0 0 6px; }
+
+/* Describing Maps: a compass of the eight directions beside the sentences that use them. */
+.t1-compass { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 22px; align-items: center; }
+:is(.t1-compass, .study-dial) svg { display: block; width: 100%; height: auto; }
+:is(.t1-compass, .study-dial) .ring { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
+:is(.t1-compass, .study-dial) .spoke { stroke: var(--line-strong); stroke-width: 1.2; }
+:is(.t1-compass, .study-dial) .arrow { fill: var(--pen-strong); }
+:is(.t1-compass, .study-dial) .tail { fill: var(--line-strong); }
+:is(.t1-compass, .study-dial) .tip { fill: var(--surface); stroke: var(--pen-strong); stroke-width: 2.5; }
+:is(.t1-compass, .study-dial) .hub { fill: var(--ink); }
+:is(.t1-compass, .study-dial) .needle { transform-origin: 110px 110px; transition: transform 0.18s ease-out; cursor: grab; }
+:is(.t1-compass, .study-dial) .needle.drag { transition: none; cursor: grabbing; }
+:is(.t1-compass, .study-dial) text.on { fill: var(--pen-strong); font-size: 15px; }
+.t1-dial { border-radius: var(--radius); outline-offset: 4px; }
+.t1-dial:focus-visible { outline: 3px solid var(--focus); }
+.t1-dial svg { touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.t1-dial-box { display: grid; gap: 6px; justify-items: center; }
+.t1-dial-hint { margin: 0; color: var(--ink-3); font-size: 0.875rem; }
+.t1-point { display: grid; gap: 12px; align-content: center; min-height: 14rem; }
+.t1-phrase { margin: 0; font: 600 clamp(1.5rem, 4vw, 2rem) / 1.2 var(--serif); color: var(--pen-strong); }
+.t1-frame { margin: 0; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { :is(.t1-compass, .study-dial) .needle { transition: none; } }
+:is(.t1-compass, .study-dial) text { fill: var(--ink); font: 650 13px var(--sans); text-anchor: middle; dominant-baseline: central; }
+:is(.t1-compass, .study-dial) .minor { fill: var(--ink-2); font-weight: 600; }
+.t1-compass ul, .t1-sentences { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--ink-2); font-style: italic; }
+.t1-compass mark { background: var(--hi); font-style: normal; font-weight: 650; color: var(--ink); padding: 0 3px; border-radius: 3px; }
+.t1-sentences { padding: 0; list-style: none; display: grid; gap: 8px; color: var(--ink-2); font-style: italic; }
+.t1-fixed th:first-child, .t1-fixed td:first-child { width: 10.5rem; }
+.t1-fixed.three { min-width: 36rem; }
+.t1-fixed.three th:first-child, .t1-fixed.three td:first-child { width: 8.5rem; }
+.t1-fixed.three th:nth-child(2), .t1-fixed.three td:nth-child(2) { width: 14rem; }
+.t1-fixed.three td:nth-child(2) { font-style: normal; color: var(--ink); }
+.t1-table-note { margin: 8px 0 0; color: var(--ink-3); font-size: 0.8125rem; }
+@media (max-width: 640px) { .t1-fixed th:first-child, .t1-fixed td:first-child { width: 7.5rem; } .t1-fixed.three th:first-child, .t1-fixed.three td:first-child { width: 7rem; } }
+@media (max-width: 760px) { .t1-charts, .t1-two, .t1-cols { grid-template-columns: minmax(0, 1fr); } .t1-compass { grid-template-columns: minmax(0, 1fr); } :is(.t1-compass, .study-dial) svg { max-width: 14rem; margin: 0 auto; } }
+@media (max-width: 640px) {
+  .t1-budget { grid-template-columns: minmax(0, 1fr); }
+  .t1-step { grid-template-columns: 2rem minmax(0, 1fr); gap: 0 12px; }
+  .t1-no { width: 2rem; height: 2rem; font-size: 1rem; }
+  .t1-step::before { left: calc(1rem - 1px); top: 2.25rem; }
+  .t1-group { padding: 16px 14px; }
+      .t1-build-cols { grid-template-columns: minmax(0, 1fr); }
+  .t1-build ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .t1-build button { width: auto; min-height: 36px; padding: 3px 10px; }
+      }
+.t1-examples { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.t1-examples summary { cursor: pointer; color: var(--pen-strong); font-weight: 600; font-size: 0.9375rem; }
+.t1-examples ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.t1-examples li { color: var(--ink-2); font-style: italic; }
+.t1-examples li b { font-style: normal; font-weight: 650; color: var(--ink); }
+.t1-axis { color: var(--ink-3); font-size: 0.8125rem; }
+.t1-sep { margin-left: 4px; font-weight: 500; color: var(--ink-3); }
+.t1-meanings { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 8px 18px; margin: 0; }
+.t1-meanings div { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.t1-meanings dt { min-width: 6.5rem; font-weight: 650; }
+.t1-meanings dd { margin: 0; color: var(--ink-2); }
+
+/* The Word List's Meanings cards: a definition to read, the word to give, and at the back the word's other meanings. */
+.flash-front.study-sentence { max-width: 28rem; font: 500 clamp(1.25rem, 3.4vw, 1.625rem) / 1.45 var(--serif); text-wrap: balance; }
+.study-mean-def { margin: 0; max-width: 28rem; font: 500 clamp(1.25rem, 3.4vw, 1.625rem) / 1.45 var(--serif); color: var(--ink); text-align: center; text-wrap: balance; }
+.study-mean-pos { margin-right: 10px; color: var(--ink-3); font: 500 1rem var(--sans); }
+.study-mean-back { display: grid; gap: 12px; justify-items: center; width: 100%; text-align: center; }
+.study-mean-back p { margin: 0; }
+.study-mean-also { color: var(--pen-strong); font-weight: 650; }
+.study-mean-line { width: 100%; margin: 4px 0; border: 0; border-top: 1px solid var(--line); }
+.study-mean-list { display: grid; gap: 6px; width: 100%; margin: 0; padding: 0; list-style: none; text-align: left; }
+.study-mean-list li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink-2); font-size: 0.9375rem; line-height: 1.45; }
+.study-mean-list b { color: var(--ink-3); font-size: 0.8125rem; font-weight: 600; padding-top: 1px; }
+.study-mean-list li.here { background: var(--pen-tint); border-color: var(--pen); color: var(--pen-strong); }
+.study-mean-list li.here b { color: var(--pen-strong); }
+@media (max-width: 640px) { .study-mean-list li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* Cards on Task 1's sheets: which side comes first, and the small line under the front. */
+.study-gear-host { position: relative; }   /* the gear sits inside the card under it, at its top right corner */
+.study-gear-corner { position: absolute; z-index: 3; top: 16px; right: 20px; }
+@media (max-width: 640px) { .study-gear-corner { top: 10px; right: 12px; } }
+.flash-sub { margin: -8px 0 0; color: var(--ink-3); font-size: 1rem; }
+
+/* Trend Words' gap cards: the picture of the movement, a sentence with a box for the missing word, then what you wrote. */
+.ease button.suggest { box-shadow: 0 0 0 2px var(--pen); }
+
+/* Trend Words' pictures (`TrendFigure.tsx`, from `mockups/ielts-study-diagrams.html`): each movement as a line graph, a bar chart, two pies or a table, one box of one shape,
+   so switching the view never moves what is under it; the words below in equal boxes in equal columns. */
+.t1-views { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; margin: 0 auto; }
+.t1-views button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 2.5rem; padding: 0 6px; font: 600 0.875rem var(--sans); color: var(--ink-2); background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); }
+.t1-views svg { flex: none; width: 18px; height: 18px; }
+.t1-views button[aria-checked="true"], .t1-views button[aria-checked="true"]:hover:not(:disabled) { color: var(--pen-strong); background: var(--pen-tint); border-color: var(--pen); }
+.t1-views button:disabled { opacity: 0.45; cursor: not-allowed; }
+.t1-figure { container-type: inline-size; display: grid; gap: 10px; width: 100%; }
+.t1-fig { box-sizing: border-box; display: grid; place-items: center; width: 100%; aspect-ratio: 320 / 190; margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+.t1-fig svg { display: block; width: 100%; height: 100%; }
+.t1-cap { margin: 0; color: var(--ink-2); font-size: 0.875rem; line-height: 1.45; text-align: left; }
+.t1-note-line { margin: 0; color: var(--ink-3); font-size: 0.8125rem; text-align: center; }
+.t1-fig .ax { stroke: var(--line); stroke-width: 1; }
+.t1-fig .ax.base { stroke: var(--line-strong); stroke-width: 1.5; }
+.t1-fig .tx { fill: var(--ink-3); font: 500 11px var(--sans); }
+.t1-fig .chip { fill: var(--surface); }
+.t1-fig .in { fill: var(--pen-strong); font: 700 12.5px var(--sans); }
+.t1-fig .yr { fill: var(--ink); font: 600 12px var(--sans); }
+.t1-fig .ln { fill: none; stroke: var(--pen); stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
+.t1-fig .dot { fill: var(--surface); stroke: var(--pen); stroke-width: 2; }
+.t1-fig .dot.on { fill: var(--pen); }
+.t1-fig .dot.hi { fill: var(--hi); stroke: var(--hi-edge); stroke-width: 2.5; }
+.t1-fig .bar { fill: color-mix(in srgb, var(--pen) 24%, var(--surface)); }
+.t1-fig .bar.on { fill: var(--pen); }
+.t1-fig .s0 { fill: var(--pen); stroke: var(--surface); stroke-width: 1.5; }
+.t1-fig .s1 { fill: var(--line-strong); stroke: var(--surface); stroke-width: 1.5; }
+.t1-fig .s2 { fill: var(--line); stroke: var(--surface); stroke-width: 1.5; }
+.t1-fig .arrow { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; }
+.t1-table { box-sizing: border-box; width: calc(100% - 32px); margin: 0 auto; border-collapse: collapse; table-layout: fixed; font-size: 0.875rem; border: 1.5px solid var(--line-strong); }
+.t1-table tr { height: 3rem; }
+.t1-table th, .t1-table td { padding: 4px 6px; text-align: center; vertical-align: middle; border: 1px solid var(--line-strong); font-variant-numeric: tabular-nums; }
+.t1-table thead th { font-weight: 650; color: var(--ink); background: var(--surface); }
+.t1-table th:first-child { width: 38%; text-align: left; font-weight: 600; color: var(--ink-2); }
+.t1-table td { font-weight: 650; color: var(--ink); }
+.t1-table.wide { font-size: 0.8125rem; }
+.t1-table.wide th, .t1-table.wide td { padding: 4px 2px; }
+.t1-table.wide th:first-child { width: 22%; padding-left: 6px; }
+.t1-words { display: grid; gap: 14px; container-type: inline-size; }
+.t1-part { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 6px 12px; align-items: start; }
+.t1-part h4 { margin: 0; padding-top: 7px; font: 600 0.875rem var(--sans); color: var(--ink-3); text-align: left; }
+.t1-part h4 small { display: block; font-weight: 500; font-size: 0.75rem; }
+.t1-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.t1-chips li { display: flex; align-items: center; justify-content: center; min-height: 2.25rem; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); font-size: 0.9375rem; line-height: 1.3; text-align: center; overflow-wrap: anywhere; }
+.t1-chips li.on { background: var(--pen-tint); border-color: var(--pen); color: var(--pen-strong); font-weight: 650; }
+@container (max-width: 25rem) { .t1-part { grid-template-columns: minmax(0, 1fr); } .t1-part h4 { padding-top: 0; } .t1-part h4 small { display: inline; margin-left: 6px; } }
+.t1-gnote { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--line-strong); color: var(--ink-2); font-size: 0.9375rem; text-align: left; }
+.t1-group > h3 { margin: 0 0 14px; font: 600 1.375rem var(--serif); }
+.t1-body { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 22px; align-items: start; }
+@container (max-width: 40rem) { .t1-body { grid-template-columns: minmax(0, 1fr); } .t1-body .t1-pic { width: 100%; max-width: 24rem; margin-inline: auto; } }   /* the words drop below: the picture stands centred */
+
+/* The flip card and the gap card of Trend Words: the picture, its four views, then the name or the sentence. */
+.flash.t1-card .flash-face, .t1-gap-face { gap: 14px; width: 100%; padding-top: 10px; }
+.flash.t1-card .t1-figure, .t1-gap-face .t1-figure { max-width: 21rem; }
+.flash.t1-card .flash-sub { margin-top: -6px; }
+.flash.t1-card .flash-back { max-width: none; width: 100%; text-align: left; font-size: 1rem; }
+.t1-gap-sentence { margin: 0; max-width: 31rem; font: 500 clamp(1.25rem, 3.4vw, 1.5rem) / 1.7 var(--serif); color: var(--ink); text-align: center; overflow-wrap: anywhere; }
+.t1-gap-input { box-sizing: content-box; max-width: 100%; padding: 0 2px; font: inherit; color: var(--pen-strong); text-align: left; background: transparent; border: 0; border-bottom: 2px solid var(--ink-3); border-radius: 0; outline: 0; }
+.t1-gap-input:focus { border-bottom-color: var(--pen); box-shadow: 0 1px 0 var(--pen); }
+.t1-gap-filled { padding: 0 6px; font-weight: 700; font-style: italic; color: var(--pen-strong); background: var(--pen-tint); border-radius: 4px; }
+.t1-gap-back { display: grid; gap: 8px; width: 100%; justify-items: center; text-align: center; }
+.t1-gap-back p { margin: 0; }
+.t1-gap-back .t1-words { width: 100%; text-align: left; }
+.t1-says { font-weight: 650; }
+.t1-says.right { color: var(--ok); } .t1-says.fits { color: var(--pen-strong); } .t1-says.missed { color: var(--bad); }
+.t1-wrote del { color: var(--bad); }
+.t1-wrote ins { color: var(--ok); font-weight: 650; text-decoration: none; }
+.t1-which { color: var(--ink-2); }
+.t1-rule { width: 100%; margin: 6px 0 4px; border: 0; border-top: 1px solid var(--line); }
+.t1-gap-copy { padding: 0 0 4px; }
+.gap-bar { display: flex; gap: 12px; }
+.gap-bar button { flex: 1; min-height: 48px; font-size: 1rem; font-weight: 600; }
+.gap-bar kbd { margin-left: 8px; padding: 0 5px; border: 1px solid currentColor; border-radius: 5px; font: 500 0.75rem / 1.35 var(--sans); opacity: 0.7; }
+.ease button.suggest { box-shadow: 0 0 0 2px var(--pen); }
+@media (max-width: 640px) {
+  .t1-views button { flex-direction: column; gap: 2px; min-height: 3.25rem; font-size: 0.75rem; }
+  .gap-bar kbd { display: none; }
+}
+
+/* Describing Maps' cards: the compass on a card, a word in its sentence, and the needle to point. */
+.study-dial { width: 11.5rem; margin: 0 auto; }
+.study-point { display: grid; justify-items: center; gap: 6px; width: 100%; }
+.study-point p { margin: 0; text-align: center; }
+.t1-gap-face .study-dial { width: 8.5rem; }
+.study-map-sentence { margin: 0; max-width: 31rem; font: 500 clamp(1.25rem, 3.4vw, 1.5rem) / 1.6 var(--serif); color: var(--ink); }
+.study-map-sentence strong { font-weight: 700; font-style: italic; }
+.study-map-frame { color: var(--ink-3); }
+.study-map-group { color: var(--ink-3); font-size: 0.9375rem; }
+/* Describing Maps' Write: six deck buttons in a row while the card holds them, then two rows of three (the card's own width, not the window's: at half a screen the six ran together). */
+.study-deck-opt { container-type: inline-size; }
+@container (max-width: 36rem) { .write-setup .study-deck-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Describing Maps' deck names are sentences of words, not "Sublist 1": they wrap, and a narrow card gives them the room the numbers need not have. */
+.deck-list.names td.name { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+@container (max-width: 27rem) {
+  .deck-list.names th:first-child { width: auto; }
+  .deck-list.names th.n { width: 3.1rem; }
+  .deck-list.names thead th { font-size: 0.6875rem; }
+  .deck-list.names td.name { font-size: 0.9375rem; }
+}
+.study-pack-line { margin: 0; color: var(--ink-2); font-size: 1rem; }
+.study-pack-line i { margin-right: 6px; color: var(--ink-3); font: italic 400 0.9375rem var(--serif); }
+/* The packs as a deck card (the user, 2026-12-07): search and gear on top, then the deck table's rows. */
+.study-pack-card { padding-bottom: 12px; }
+.study-pack-card.bare { padding: 0; background: none; border: 0; box-shadow: none; }
+.study-pack-row.sum:last-child { border-bottom: 0; }   /* no line under All Packs when no pack is listed */
+.study-pack-row.head > :nth-child(n+3) { text-align: center; }   /* the counts' headings stand over their numbers */
+.study-pack-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.study-pack-top .search-box { flex: 1 1 auto; margin: 0; }
+.study-pack-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; min-height: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink-3); cursor: pointer; }
+.study-pack-icon svg { width: 19px; height: 19px; }
+@media (hover: hover) { .study-pack-icon:hover { background: var(--pen-tint); color: var(--pen); } }
+.study-pack-list { container-type: inline-size; }
+.study-pack-list ul { margin: 0; padding: 0; list-style: none; }
+.study-pack-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) 3rem 4.25rem 3rem 2.25rem 4.5rem; align-items: center; gap: 0 6px; padding: 10px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; text-align: center; }
+.study-pack-row > * { min-width: 0; }
+.study-pack-list.pick .study-pack-row { grid-template-columns: 1.5rem minmax(0, 1fr) 2.25rem; }
+.study-pack-row.head { padding: 8px 0; border-bottom-color: var(--line-strong); color: var(--ink-2); font-size: 0.875rem; font-weight: 600; }
+.study-pack-row.head, .study-pack-row .name { text-align: left; }
+.study-pack-row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 1.0625rem var(--serif); color: var(--ink); }
+.study-pack-row .name small { margin-left: 10px; color: var(--ink-3); font: 400 0.875rem var(--sans); }
+.study-pack-row.sum .name { font-size: 1.1875rem; }
+.study-pack-row .sum-name { display: flex; align-items: baseline; min-width: 0; }
+.study-pack-row .sum-name > * { flex: none; }
+.study-pack-row .sum-name .sum-title { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.study-pack-row .sum-name small { overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 0; }
+.study-pack-row input[type="checkbox"] { accent-color: var(--pen); width: 18px; height: 18px; margin: 0; }
+.study-pack-row .new { color: var(--pen); font-weight: 650; } .study-pack-row .lrn { color: var(--bad); font-weight: 650; } .study-pack-row .due { color: var(--ok); font-weight: 650; } .study-pack-row .zero { color: var(--ink-3); font-weight: 400; }
+.study-pack-row button.study { min-height: 36px; padding: 4px 14px; font-size: 0.875rem; }
+.study-pack-row .kw { display: grid; place-items: center; }
+.study-pack-row .counts3 { display: contents; }
+.study-pack-row .counts3 > span { text-align: center; }
+.study-pack-scroll { max-height: 26rem; overflow: auto; margin: 0 -18px; padding: 0 18px; }
+.study-pack-scroll li:last-child { border-bottom: 0; }
+.study-pack-scroll li.none { padding: 18px 0; color: var(--ink-2); display: block; text-align: left; }
+.study-pack-clear { margin-left: 10px; padding: 0; min-height: 0; border: 0; background: none; color: var(--pen); font: 400 0.875rem var(--sans); text-decoration: underline; cursor: pointer; }
+@container (max-width: 34rem) {
+  .study-pack-row { grid-template-columns: 1.5rem minmax(0, 1fr) 2.25rem auto; grid-template-areas: "c n w s" ". k k k"; row-gap: 2px; text-align: left; }
+  .study-pack-list.pick .study-pack-row { grid-template-columns: 1.5rem minmax(0, 1fr) 2.25rem; grid-template-areas: "c n w"; }
+  .study-pack-row.head { display: none; }
+  .study-pack-row > :nth-child(1) { grid-area: c; } .study-pack-row > :nth-child(2) { grid-area: n; }
+  .study-pack-list.pick .study-pack-row > :nth-child(3) { grid-area: w; }
+  .study-pack-row .kw { grid-area: w; } .study-pack-row .ks { grid-area: s; }
+  .study-pack-row .counts3 { grid-area: k; display: flex; gap: 14px; font-size: 0.875rem; color: var(--ink-3); }
+  .study-pack-row .counts3 > span { text-align: left; }
+  .study-pack-row .counts3 > span::after { content: attr(data-l); margin-left: 4px; }
+  .study-pack-row .name small { display: none; }
+  .study-pack-row:not(.sum) .name { font-size: 1rem; }
+}
+.study-pack-menu { position: relative; flex: none; }
+.study-pack-menu-btn { display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0; border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink-2); cursor: pointer; }   /* the search box's own shape */
+.study-pack-menu-btn svg { width: 22px; height: 22px; }
+/* The gear's window: a small centred dialog with the pack window's own header and X (the user, 2026-12-08). */
+dialog.study-pack-window.study-settings { max-width: 22rem; height: fit-content; }
+.study-settings header h2 { font-size: 1.375rem; }
+dialog.study-settings .body { display: grid; gap: 14px; background: var(--surface); }
+.study-settings .field { display: grid; gap: 6px; }
+.study-settings .field > span { color: var(--ink-2); font-weight: 600; font-size: 0.875rem; }
+.study-settings .speak-seg { width: 100%; height: 2.25rem; }
+.study-settings .speak-seg button { padding: 0 12px; font-size: 0.875rem; }
+@media (max-width: 560px) { dialog.study-pack-window.study-settings { width: calc(100% - 24px); max-width: 22rem; height: fit-content; border-radius: var(--radius); } }
+/* A pack's window. */
+dialog.study-pack-window { max-width: 46rem; width: calc(100% - 24px); max-height: calc(100dvh - 24px); padding: 0; overflow: hidden; }
+dialog.study-pack-window[open] { display: flex; flex-direction: column; }
+.study-pack-window header { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.study-pack-window header h2 { flex: 1; margin: 0; font: 600 1.625rem var(--serif); }
+.study-pack-window header h2 small { margin-left: 10px; color: var(--ink-3); font: 400 0.9375rem var(--sans); }
+.study-pack-window .body { flex: 1 1 auto; overflow: auto; padding: 18px 20px 24px; background: var(--paper); }
+.study-pack-window h3 { margin: 18px 0 10px; font: 600 1.125rem var(--serif); } .study-pack-window h3:first-child { margin-top: 0; }
+.study-pack-window footer { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--line); }
+.study-pack-forms { padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+@media (max-width: 560px) { dialog.study-pack-window { width: 100%; max-width: none; height: 100dvh; max-height: none; border-radius: 0; } }
+.study-pack-inside { display: grid; gap: 10px; margin: 12px 0 16px; container-type: inline-size; }
+.study-pack-member { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); gap: 6px 22px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.study-pack-member .who { display: grid; gap: 2px; align-content: start; min-width: 0; }
+.study-pack-member .who b { font: 600 1.375rem var(--serif); overflow-wrap: anywhere; }
+.study-pack-member .who i { color: var(--ink-3); font: italic 400 0.9375rem var(--serif); }
+.study-pack-member .what p { margin: 0; }
+.study-pack-member .def { color: var(--ink); line-height: 1.5; }
+.study-pack-member .sib { text-decoration: underline dotted var(--ink-3); text-underline-offset: 3px; }
+.study-pack-member .rel { margin-top: 4px; color: var(--ink-2); font-size: 0.9375rem; }
+.study-pack-member .rel i { margin-right: 8px; color: var(--ink-3); font-family: var(--serif); }
+@container (max-width: 34rem) { .study-pack-member { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .study-pack-member .who { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 10px; } }

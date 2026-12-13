@@ -1,0 +1,66 @@
+{
+  "source": "Written for the sample library of Prep Room.",
+  "sublists": [
+    {
+      "sublist": 1,
+      "words": [
+        {
+          "word": "assess",
+          "family": [
+            "assessed",
+            "assesses",
+            "assessing",
+            "assessment",
+            "assessments"
+          ]
+        },
+        {
+          "word": "benefit",
+          "family": [
+            "beneficial",
+            "benefited",
+            "benefiting",
+            "benefits"
+          ]
+        },
+        {
+          "word": "create",
+          "family": [
+            "created",
+            "creates",
+            "creating",
+            "creation",
+            "creative",
+            "creatively"
+          ]
+        }
+      ]
+    },
+    {
+      "sublist": 2,
+      "words": [
+        {
+          "word": "achieve",
+          "family": [
+            "achievable",
+            "achieved",
+            "achievement",
+            "achievements",
+            "achieves",
+            "achieving",
+            "unachievable"
+          ]
+        },
+        {
+          "word": "maintain",
+          "family": [
+            "maintained",
+            "maintaining",
+            "maintains",
+            "maintenance"
+          ]
+        }
+      ]
+    }
+  ]
+}

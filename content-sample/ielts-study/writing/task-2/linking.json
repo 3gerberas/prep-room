@@ -1,0 +1,78 @@
+{
+  "source": "Written for the sample library of Prep Room.",
+  "title": "Linking Words",
+  "intro": [
+    "Linking words show how one idea leads to the next."
+  ],
+  "examples": [
+    {
+      "markers": "moreover, furthermore",
+      "note": "to add a stronger point",
+      "examples": [
+        "The park is free; moreover, it is open every day.",
+        "Cycling is cheap; furthermore, it keeps people fit."
+      ]
+    }
+  ],
+  "connectors": [
+    [
+      {
+        "type": "Addition",
+        "connectors": "also",
+        "example": "The library also lends games."
+      }
+    ]
+  ],
+  "levels": [
+    "Basic Form and Formal Use",
+    "More Formal",
+    "Most Formal"
+  ],
+  "table": [
+    {
+      "meaning": "Addition",
+      "levels": [
+        [
+          "and",
+          "also"
+        ],
+        [
+          "in addition"
+        ],
+        [
+          "moreover",
+          "furthermore"
+        ]
+      ]
+    },
+    {
+      "meaning": "Contrast",
+      "levels": [
+        [
+          "but"
+        ],
+        [
+          "however"
+        ],
+        [
+          "nevertheless"
+        ]
+      ]
+    },
+    {
+      "meaning": "Example",
+      "levels": [
+        [
+          "for example"
+        ],
+        [
+          "for instance"
+        ],
+        [
+          "such as"
+        ]
+      ]
+    }
+  ],
+  "fixes": []
+}

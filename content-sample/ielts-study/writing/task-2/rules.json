@@ -1,0 +1,63 @@
+{
+  "source": "Written for the sample library of Prep Room.",
+  "title": "Sample Essay Rules",
+  "fixes": [],
+  "rules": [
+    {
+      "n": 1,
+      "title": "Avoid contractions.",
+      "blocks": [
+        {
+          "p": "Write “do not” and “cannot” in full."
+        },
+        {
+          "example": "**Instead of:** It isn’t clear. **Write:** It is not clear."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Prefer the third person.",
+      "aside": "Most of the time.",
+      "blocks": [
+        {
+          "p": "Write about people in general rather than “you”."
+        },
+        {
+          "list": [
+            "people",
+            "many students",
+            "one"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Choose precise verbs.",
+      "blocks": [
+        {
+          "h": "Some Pairs"
+        },
+        {
+          "table": {
+            "head": [
+              "Instead of",
+              "Write"
+            ],
+            "rows": [
+              [
+                "get",
+                "obtain"
+              ],
+              [
+                "show",
+                "demonstrate"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

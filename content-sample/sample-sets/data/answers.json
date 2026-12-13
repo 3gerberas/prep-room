@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-sets/quant/q01": {
+      "questionId": "sample-sets/quant/q01",
+      "type": "quantitative_comparison",
+      "choiceIds": [
+        "B"
+      ]
+    },
+    "sample-sets/quant/q02": {
+      "questionId": "sample-sets/quant/q02",
+      "type": "single_select",
+      "choiceIds": [
+        "C"
+      ]
+    },
+    "sample-sets/quant/q03": {
+      "questionId": "sample-sets/quant/q03",
+      "type": "multiple_select",
+      "choiceIds": [
+        "B",
+        "D"
+      ]
+    },
+    "sample-sets/quant/q04": {
+      "questionId": "sample-sets/quant/q04",
+      "type": "numeric_entry",
+      "capturedValues": [
+        "14"
+      ],
+      "rational": {
+        "numerator": "14",
+        "denominator": "1"
+      }
+    },
+    "sample-sets/quant/q05": {
+      "questionId": "sample-sets/quant/q05",
+      "type": "numeric_entry",
+      "capturedValues": [
+        "3",
+        "8"
+      ],
+      "rational": {
+        "numerator": "3",
+        "denominator": "8"
+      }
+    },
+    "sample-sets/quant/q06": {
+      "questionId": "sample-sets/quant/q06",
+      "type": "single_select",
+      "choiceIds": [
+        "C"
+      ]
+    },
+    "sample-sets/verbal/q01": {
+      "questionId": "sample-sets/verbal/q01",
+      "type": "single_select",
+      "choiceIds": [
+        "B"
+      ]
+    },
+    "sample-sets/verbal/q02": {
+      "questionId": "sample-sets/verbal/q02",
+      "type": "multi_blank",
+      "selections": {
+        "blank-1": "A",
+        "blank-2": "E"
+      }
+    },
+    "sample-sets/verbal/q03": {
+      "questionId": "sample-sets/verbal/q03",
+      "type": "multiple_select",
+      "choiceIds": [
+        "A",
+        "B"
+      ]
+    },
+    "sample-sets/verbal/q04": {
+      "questionId": "sample-sets/verbal/q04",
+      "type": "single_select",
+      "choiceIds": [
+        "D"
+      ]
+    },
+    "sample-sets/verbal/q05": {
+      "questionId": "sample-sets/verbal/q05",
+      "type": "multiple_select",
+      "choiceIds": [
+        "A",
+        "C"
+      ]
+    },
+    "sample-sets/verbal/q06": {
+      "questionId": "sample-sets/verbal/q06",
+      "type": "single_select",
+      "choiceIds": [
+        "sentence-3"
+      ]
+    },
+    "sample-sets/verbal/q07": {
+      "questionId": "sample-sets/verbal/q07",
+      "type": "synonym_pairs",
+      "selections": {
+        "w0": "w3",
+        "w1": "w4",
+        "w2": "none",
+        "w3": "w0",
+        "w4": "w1",
+        "w5": "none"
+      }
+    },
+    "sample-sets/verbal/q08": {
+      "questionId": "sample-sets/verbal/q08",
+      "type": "multi_blank",
+      "selections": {
+        "w0": "b",
+        "w1": "c",
+        "w2": "a"
+      }
+    }
+  }
+}

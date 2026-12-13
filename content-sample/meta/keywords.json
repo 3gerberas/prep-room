@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "items": {
+    "sample-sets/verbal/q04": {
+      "questionId": "sample-sets/verbal/q04",
+      "kind": "vocabulary",
+      "targets": [
+        {
+          "region": "passage",
+          "text": "thrive",
+          "occurrence": 1
+        },
+        {
+          "region": "question",
+          "text": "thrive",
+          "occurrence": 1
+        }
+      ]
+    }
+  }
+}
