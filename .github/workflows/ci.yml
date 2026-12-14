@@ -28,6 +28,13 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
+      - name: Public repository holds no working documents
+        if: github.repository == '3gerberas/prep-room'
+        working-directory: .
+        run: |
+          for path in CLAUDE.md AGENTS.md PLAN.md CHANGELOG.md docs tools/publish; do
+            if [ -e "$path" ]; then echo "$path must not be in the public repository"; exit 1; fi
+          done
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint

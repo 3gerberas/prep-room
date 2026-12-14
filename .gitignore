@@ -19,7 +19,7 @@
 *.wav
 *.webm
 *.flac
-!/app/tests/browser/fixtures/*.mp3
+!/app/tests/browser/fixtures/tone-2s.mp3
 
 # Working documents: local only (they describe the owner's setup and the books).
 /CLAUDE.md
@@ -32,7 +32,6 @@
 /docs/
 /.claude/
 
-# Tests and tools that quote the books: listed in .git/info/exclude (local only, never published).
 
 # Notes, audits and backups quote book questions: local only.
 history/
